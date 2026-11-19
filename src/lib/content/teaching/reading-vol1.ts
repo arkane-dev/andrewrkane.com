@@ -233,6 +233,12 @@ export const readingVol1: ReadingSection[] = [
 						chapters: [10]
 					},
 					{
+						cite: 'Data Science Process Alliance, "What is TDSP?"',
+						note: "Microsoft's Team Data Science Process, explained. The closest published match to Chapter 10's stages.",
+						chapters: [10],
+						url: 'https://www.datascience-pm.com/tdsp/'
+					},
+					{
 						cite: 'Kaufman, Rosset, Perlich and Stitelman, "Leakage in Data Mining: Formulation, Detection, and Avoidance", *ACM TKDD* 6(4) (2012)',
 						note: 'Leakage defined and sorted into types. Chapters 2, 7, 10, 14, 20 all warn about it.',
 						chapters: [2, 7, 10, 14, 20]

@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { books } from '#lib';
 import { getBook, quizNumbers } from '#lib/books/index.js';
 import { course, semesters, semesterBySlug, type Reading } from '#lib/content/teaching/index.js';
+import { deckWeeks } from '#lib/server/slides.js';
 
 // A semester page exists once it has a weekly plan.
 export const entries = () => semesters.filter((s) => s.weeks.length).map((s) => ({ semester: s.slug }));
@@ -23,8 +24,10 @@ export function load({ params }) {
 			.flatMap((s) => s.groups.flatMap((g) => g.items))
 			.filter((i: Reading) => i.chapters.some((n) => chs.includes(n)));
 
+	const decks = deckWeeks(semester.slug);
 	const weeks = semester.weeks.map((w) => ({
 		...w,
+		slides: decks.includes(w.week),
 		items: w.chapters.map((n) => ({
 			n,
 			...chapters[n],

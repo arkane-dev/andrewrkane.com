@@ -30,7 +30,12 @@
 				<p class="num nd-mono" aria-hidden="true">W{String(w.week).padStart(2, '0')}</p>
 				<div class="main">
 					<h2 class="visually-hidden">Week {w.week}</h2>
-					{#if w.note}<p class="extra"><Tag tone="accent">{w.note}</Tag></p>{/if}
+					{#if w.note || w.slides}
+						<p class="extra">
+							{#if w.note}<Tag tone="accent">{w.note}</Tag>{/if}
+							{#if w.slides}<a class="slides" href="/teaching/{semester.slug}/slides/{w.week}">Slides<span class="visually-hidden"> for week {w.week}</span> →</a>{/if}
+						</p>
+					{/if}
 					<ul class="chs">
 						{#each w.items as c (c.n)}
 							<li>
@@ -65,7 +70,9 @@
 	.weeks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nd-line); }
 	.week { display: grid; grid-template-columns: 4rem 1fr auto; gap: var(--nd-space-5); align-items: baseline; padding: var(--nd-space-4) 0; border-bottom: 1px solid var(--nd-line); }
 	.num { margin: 0; color: var(--nd-accent); font-size: var(--nd-text-lg); }
-	.extra { margin: 0 0 var(--nd-space-2); }
+	.extra { display: flex; flex-wrap: wrap; gap: var(--nd-space-4); align-items: center; margin: 0 0 var(--nd-space-2); }
+	.slides { font-family: var(--nd-font-mono); font-size: var(--nd-text-sm); letter-spacing: 0.06em; text-transform: uppercase; color: var(--nd-accent); text-decoration: none; padding: 2px 0; }
+	.slides:hover { text-decoration: underline; }
 	.chs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nd-space-2); }
 	.chs li { display: flex; flex-wrap: wrap; gap: var(--nd-space-2) var(--nd-space-4); align-items: baseline; }
 	.title { color: var(--nd-text); font-family: var(--nd-font-display); font-weight: 600; font-size: var(--nd-text-lg); text-decoration: none; }

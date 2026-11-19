@@ -5,7 +5,7 @@
 
 	const cols = [
 		{ title: 'Explore', zh: '探索', links: [{ label: 'Blog', href: '/blog' }, { label: 'Lab', href: '/lab' }, { label: 'Now', href: '/now' }] },
-		{ title: 'Build', zh: '构建', links: [{ label: 'Projects', href: '/projects' }, { label: 'Tools', href: '/tools' }, { label: 'Books', href: '/books' }] },
+		{ title: 'Build', zh: '构建', links: [{ label: 'Projects', href: '/projects' }, { label: 'Tools', href: '/tools' }, { label: 'Books', href: '/books' }, { label: 'Teaching', href: '/teaching' }] },
 		{ title: 'Connect', zh: '联系', links: [{ label: 'About', href: '/about' }, { label: 'Work with me', href: '/work' }, ...site.socials] }
 	];
 </script>

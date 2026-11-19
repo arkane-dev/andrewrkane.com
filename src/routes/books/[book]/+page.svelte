@@ -33,6 +33,7 @@
 				{#if meta.pdfHref}<Button variant="outline" href={meta.pdfHref} target="_blank" rel="noopener">Download PDF</Button>{:else}<Button variant="outline" disabled>Download PDF</Button>{/if}
 				{#if meta.buyHref}<span class="buy"><Button variant="outline" arrow href={meta.buyHref} rel="external sponsored noopener">Buy on Amazon</Button><span class="paid nd-meta">(paid link)</span></span>{:else}<Button variant="outline" disabled>Buy on Amazon</Button>{/if}
 				{#if meta.quizHref}<Button variant="ghost" href={meta.quizHref}>Chapter quizzes</Button>{/if}
+				{#if meta.courseHref}<Button variant="ghost" href={meta.courseHref}>Course materials</Button>{/if}
 			</div>
 			{#if meta.payHref}
 				<p class="pay">

@@ -10,6 +10,7 @@ import type { Book } from './types';
 //            affiliate link, so the pages show "paid link" next to it.
 //   pdfHref: the PDF, in static/pdf/ (the importer clears static/books/, so not there)
 //   payHref: the pay-what-you-want page (Ko-fi, Gumroad, Stripe Payment Link, …)
+//   courseHref: the course semester that teaches this volume (src/lib/content/teaching/)
 export const series = {
 	title: "A Solutions Architect's Field Guide",
 	zh: '架构师手册',
@@ -30,7 +31,8 @@ export const books: Book[] = [
 		readHref: '/books/classical-data-science',
 		buyHref: 'https://link.amazon/B05SJEgHH', // affiliate link: the pages label it as a paid link
 		pdfHref: '/pdf/classical-data-science.pdf', // copied from the book's _book/ output
-		quizHref: '/books/classical-data-science/quiz'
+		quizHref: '/books/classical-data-science/quiz',
+		courseHref: '/teaching/semester-1'
 	},
 	{
 		slug: 'modern-ai',

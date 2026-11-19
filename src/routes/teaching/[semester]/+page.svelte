@@ -1,0 +1,86 @@
+<!-- One semester: the weekly plan. Chapters to read, a quiz per chapter, notebooks, and further reading per week. -->
+<script lang="ts">
+	import { Button, SectionHeader, Tag } from '@cyberpunk-apps/neondeck';
+	import Seo from '#lib/components/Seo.svelte';
+	import ReadingItem from '#lib/components/ReadingItem.svelte';
+
+	let { data } = $props();
+	const { semester, meta, weeks } = $derived(data);
+	const chapterCount = $derived(weeks.reduce((n, w) => n + w.chapters.length, 0));
+	const k = (words: number) => `${Math.round(words / 100) / 10}k words`;
+</script>
+
+<Seo title="Semester {semester.n} · {meta.title}" description="Semester {semester.n} of a four-semester data science course: {meta.title} in {weeks.length} weeks. Chapters, quizzes, notebooks and further reading for each week." />
+
+<div class="content">
+	<nav class="crumbs nd-meta" aria-label="Breadcrumb"><a href="/teaching">/teaching</a> / <span>Semester {semester.n}</span></nav>
+	<SectionHeader index="0{semester.n}" zh="学期" title="Semester {semester.n}: {meta.title}" meta="{weeks.length} weeks · {chapterCount} chapters" />
+	<p class="lede">
+		Volume {meta.volume} of the Field Guide, in {weeks.length} weeks. Each week: read the chapters, take the quiz, then run the notebooks. Further reading is optional.
+	</p>
+	<div class="actions">
+		{#if meta.readHref}<Button href={meta.readHref}>Read online</Button>{/if}
+		{#if meta.pdfHref}<Button variant="outline" href={meta.pdfHref} target="_blank" rel="noopener">Download PDF</Button>{/if}
+		{#if semester.hasReading}<Button variant="ghost" href="/teaching/{semester.slug}/reading">Extended reading</Button>{/if}
+	</div>
+
+	<ol class="weeks">
+		{#each weeks as w (w.week)}
+			<li class="week">
+				<p class="num nd-mono" aria-hidden="true">W{String(w.week).padStart(2, '0')}</p>
+				<div class="main">
+					<h2 class="visually-hidden">Week {w.week}</h2>
+					{#if w.note}<p class="extra"><Tag tone="accent">{w.note}</Tag></p>{/if}
+					<ul class="chs">
+						{#each w.items as c (c.n)}
+							<li>
+								<a class="title" href="/books/{meta.slug}/{c.slug}"><span class="cn nd-mono">Ch {c.n}</span> {c.title}</a>
+								<span class="links nd-meta">
+									{#if c.quiz}<a href="/books/{meta.slug}/quiz/{c.n}">quiz<span class="visually-hidden"> for chapter {c.n}</span></a>{/if}
+									<a href={c.notebooks} target="_blank" rel="external noopener">notebooks<span class="visually-hidden"> for chapter {c.n} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+								</span>
+							</li>
+						{/each}
+					</ul>
+					{#if w.further.length}
+						<details>
+							<summary class="nd-meta">Further reading · {w.further.length}</summary>
+							<ul class="further">
+								{#each w.further as item (item.cite)}<ReadingItem {item} compact />{/each}
+							</ul>
+						</details>
+					{/if}
+				</div>
+				<p class="words nd-meta">{k(w.words)}</p>
+			</li>
+		{/each}
+	</ol>
+</div>
+
+<style>
+	.content { max-width: var(--nd-content-max); margin: 0 auto; padding: var(--nd-space-12) var(--nd-gutter) 0; }
+	.crumbs a { text-decoration: none; }
+	.lede { max-width: 65ch; color: var(--nd-text-dim); }
+	.actions { display: flex; flex-wrap: wrap; gap: var(--nd-space-3); margin: var(--nd-space-6) 0 var(--nd-space-10); }
+	.weeks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nd-line); }
+	.week { display: grid; grid-template-columns: 4rem 1fr auto; gap: var(--nd-space-5); align-items: baseline; padding: var(--nd-space-4) 0; border-bottom: 1px solid var(--nd-line); }
+	.num { margin: 0; color: var(--nd-accent); font-size: var(--nd-text-lg); }
+	.extra { margin: 0 0 var(--nd-space-2); }
+	.chs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nd-space-2); }
+	.chs li { display: flex; flex-wrap: wrap; gap: var(--nd-space-2) var(--nd-space-4); align-items: baseline; }
+	.title { color: var(--nd-text); font-family: var(--nd-font-display); font-weight: 600; font-size: var(--nd-text-lg); text-decoration: none; }
+	.title:hover { color: var(--nd-accent); text-shadow: none; }
+	.cn { color: var(--nd-text-mute); font-size: var(--nd-text-sm); font-weight: 400; }
+	.links { display: inline-flex; gap: var(--nd-space-3); }
+	.links a { color: var(--nd-accent-2); text-decoration: none; padding: 2px 0; min-height: 24px; }
+	.links a:hover { text-decoration: underline; }
+	details { margin-top: var(--nd-space-3); }
+	summary { cursor: pointer; color: var(--nd-text-dim); padding: 2px 0; min-height: 24px; }
+	summary:hover { color: var(--nd-accent-2); }
+	.further { margin: var(--nd-space-2) 0 0; padding: 0; max-width: 75ch; }
+	.words { margin: 0; white-space: nowrap; }
+	@media (max-width: 720px) {
+		.week { grid-template-columns: 1fr; gap: var(--nd-space-2); }
+		.num { display: flex; }
+	}
+</style>

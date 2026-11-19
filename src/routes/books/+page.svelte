@@ -32,6 +32,7 @@
 							{#if b.readHref}<Button size="sm" variant="outline" href={b.readHref}>Read online</Button>{:else}<Button size="sm" variant="outline" disabled>Read online</Button>{/if}
 							{#if b.pdfHref}<Button size="sm" variant="outline" href={b.pdfHref} target="_blank" rel="noopener">PDF</Button>{:else}<Button size="sm" variant="outline" disabled>PDF</Button>{/if}
 							{#if b.quizHref}<Button size="sm" variant="ghost" href={b.quizHref}>Quizzes</Button>{/if}
+							{#if b.courseHref}<Button size="sm" variant="ghost" href={b.courseHref}>Course</Button>{/if}
 						</div>
 					</div>
 				</article>

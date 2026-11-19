@@ -58,6 +58,7 @@ export interface Book {
 	buyHref?: string; // store page, e.g. Amazon
 	payHref?: string; // pay what you want: the book is free to read, this is for readers who want to pay
 	quizHref?: string; // chapter quizzes
+	courseHref?: string; // the course semester built on this volume, under /teaching
 	tone: 'magenta' | 'cyan' | 'violet' | 'gold';
 }
 

@@ -3,7 +3,7 @@
 	import StatusTag from './StatusTag.svelte';
 	import type { Project } from '#lib';
 	let { project, index }: { project: Project; index?: string } = $props();
-	const kindLabel = { web: 'web', desktop: 'desktop', library: 'library', book: 'book' };
+	const kindLabel = { web: 'web', desktop: 'desktop', library: 'library', book: 'book', course: 'course' };
 </script>
 
 <Panel title={project.name} {index} meta={project.zh}>

@@ -57,6 +57,23 @@ export const projects: Project[] = [
 		url: '/books'
 	},
 	{
+		// Teaching branch only. Ships with /teaching when Semester 1 is complete.
+		slug: 'course',
+		name: 'Field Guide course',
+		zh: '课程',
+		kind: 'course',
+		status: 'live',
+		summary: 'A four-semester data science course built on the Field Guide. Semester 1 is live.',
+		description: [
+			'One volume per semester, 15 weeks each. Semester 1 teaches Volume 1, Classical Data Science. Semesters 2 to 4 follow the other volumes.',
+			'Each week links its chapters, a quiz per chapter and the companion notebooks. Each week has a slide deck with speaker notes, built for the browser: arrow keys, full screen, a link to every slide.',
+			'The extended reading list has over 100 entries in three tiers: core texts, deep dives and general reading. Each entry is tied to the chapters it supports. Free copies are linked where they exist.',
+			'Written for learners and instructors. The quizzes are the knowledge checks. The capstones are the coursework.'
+		],
+		stack: ['SvelteKit', 'Quarto', 'Jupyter'],
+		url: '/teaching'
+	},
+	{
 		slug: 'zettelkasten',
 		name: 'Zettelkasten',
 		zh: '卡片盒',

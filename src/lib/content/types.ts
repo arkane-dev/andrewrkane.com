@@ -7,7 +7,7 @@ export interface Project {
 	slug: string;
 	name: string;
 	zh?: string; // optional Chinese name for headers
-	kind: 'web' | 'desktop' | 'library' | 'book';
+	kind: 'web' | 'desktop' | 'library' | 'book' | 'course';
 	status: Status;
 	summary: string; // one line, shows on cards
 	description: string[]; // paragraphs on the detail page

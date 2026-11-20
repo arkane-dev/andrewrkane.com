@@ -8,6 +8,7 @@
 		{ kind: 'desktop', title: 'Desktop apps', zh: '桌面应用', meta: 'local install · linux / windows / macos' },
 		{ kind: 'web', title: 'Web', zh: '网页', meta: 'runs in the browser' },
 		{ kind: 'book', title: 'Books', zh: '书籍', meta: 'writing' },
+		{ kind: 'course', title: 'Courses', zh: '课程', meta: 'teaching' },
 		{ kind: 'library', title: 'Libraries', zh: '库', meta: 'building blocks' }
 	] as const;
 </script>

@@ -56,7 +56,8 @@ export const readingVol1: ReadingSection[] = [
 						cite: 'Kuhn and Johnson, *Feature Engineering and Selection* (CRC, 2019)',
 						note: 'The full treatment of Chapters 14 and 15. Free online.',
 						chapters: [7, 14, 15],
-						url: 'https://www.feat.engineering/'
+						url: 'https://www.feat.engineering/',
+						buy: 'https://link.amazon/B0gjbVcW8'
 					},
 					{
 						cite: "Provost and Fawcett, *Data Science for Business* (O'Reilly, 2013)",
@@ -75,7 +76,8 @@ export const readingVol1: ReadingSection[] = [
 						cite: 'Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed. (OTexts, 2021)',
 						note: 'The standard modern forecasting text. Free online.',
 						chapters: [20],
-						url: 'https://otexts.com/fpp3/'
+						url: 'https://otexts.com/fpp3/',
+						buy: 'https://link.amazon/A04Ly0WhV'
 					}
 				]
 			},
@@ -167,7 +169,8 @@ export const readingVol1: ReadingSection[] = [
 						cite: 'Boyd and Vandenberghe, *Convex Optimization* (Cambridge, 2004)',
 						note: 'The theory behind why some losses are easy to minimise. Chapters 4, 18. Free online.',
 						chapters: [4, 18],
-						url: 'https://web.stanford.edu/~boyd/cvxbook/'
+						url: 'https://web.stanford.edu/~boyd/cvxbook/',
+						buy: 'https://link.amazon/B0iWiGCcF'
 					},
 					{
 						cite: 'Cover and Thomas, *Elements of Information Theory*, 2nd ed. (Wiley, 2006)',
@@ -399,10 +402,10 @@ export const readingVol1: ReadingSection[] = [
 						buy: 'https://link.amazon/B0fQXWOtx'
 					},
 					{
-						cite: 'Hughes, *Strategic Database Marketing* (1994)',
-						note: 'The source of RFM features. Chapter 14.',
+						cite: 'Hughes, *Strategic Database Marketing*, 4th ed. (McGraw-Hill, 2012)',
+						note: 'The source of RFM features, first published in 1994. Chapter 14.',
 						chapters: [14],
-						buy: 'https://link.amazon/B05qumL8l'
+						buy: 'https://link.amazon/B06hyDpCg'
 					},
 					{
 						cite: 'Guyon and Elisseeff, "An Introduction to Variable and Feature Selection", *JMLR* 3 (2003)',

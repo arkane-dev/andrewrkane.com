@@ -17,6 +17,7 @@
 	<p class="note">{item.note}</p>
 	{#if item.buy}
 		<p class="buy nd-meta">
+			{#if item.url}<a href={item.url} target="_blank" rel="external noopener">Free online<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a><span class="sep" aria-hidden="true">·</span>{/if}
 			<a href={item.buy} target="_blank" rel="external sponsored noopener">Buy on Amazon<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
 			<span class="paid">(paid link)</span>
 		</p>
@@ -38,7 +39,8 @@
 	.cite a { color: var(--nd-text); text-decoration: underline; text-decoration-color: var(--nd-line); text-underline-offset: 3px; }
 	.cite a:hover { color: var(--nd-accent); text-decoration-color: currentColor; text-shadow: none; }
 	.note { margin: var(--nd-space-1) 0 0; color: var(--nd-text-dim); font-size: var(--nd-text-sm); }
-	.buy { margin: var(--nd-space-1) 0 0; }
+	.buy { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--nd-space-2); margin: var(--nd-space-1) 0 0; }
+	.sep { color: var(--nd-text-mute); }
 	.buy a { color: var(--nd-accent-2); text-decoration: none; padding: 2px 0; }
 	.buy a:hover { text-decoration: underline; }
 	.paid { color: var(--nd-text-mute); }

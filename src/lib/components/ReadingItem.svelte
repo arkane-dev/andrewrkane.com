@@ -1,4 +1,4 @@
-<!-- One reading-list entry: the citation (linked when a free or official copy exists), a note and its chapters. -->
+<!-- One reading-list entry: the citation (linked when a free or official copy exists), a note, an Amazon link and its chapters. -->
 <script lang="ts">
 	import Cite from './Cite.svelte';
 	import type { Reading } from '#lib/content/teaching/index.js';
@@ -15,6 +15,12 @@
 		{/if}
 	</p>
 	<p class="note">{item.note}</p>
+	{#if item.buy}
+		<p class="buy nd-meta">
+			<a href={item.buy} target="_blank" rel="external sponsored noopener">Buy on Amazon<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+			<span class="paid">(paid link)</span>
+		</p>
+	{/if}
 	{#if !compact && item.chapters.length}
 		<p class="chs nd-meta">
 			<span class="visually-hidden">Chapters:</span>
@@ -32,6 +38,10 @@
 	.cite a { color: var(--nd-text); text-decoration: underline; text-decoration-color: var(--nd-line); text-underline-offset: 3px; }
 	.cite a:hover { color: var(--nd-accent); text-decoration-color: currentColor; text-shadow: none; }
 	.note { margin: var(--nd-space-1) 0 0; color: var(--nd-text-dim); font-size: var(--nd-text-sm); }
+	.buy { margin: var(--nd-space-1) 0 0; }
+	.buy a { color: var(--nd-accent-2); text-decoration: none; padding: 2px 0; }
+	.buy a:hover { text-decoration: underline; }
+	.paid { color: var(--nd-text-mute); }
 	.chs { display: flex; flex-wrap: wrap; gap: var(--nd-space-2); margin: var(--nd-space-2) 0 0; }
 	.chs a { color: var(--nd-accent-2); text-decoration: none; padding: 2px 0; min-height: 24px; }
 	.chs a:hover { text-decoration: underline; }

@@ -3,6 +3,7 @@
 	import { Button, SectionHeader, Tag } from '@cyberpunk-apps/neondeck';
 	import Seo from '#lib/components/Seo.svelte';
 	import ReadingItem from '#lib/components/ReadingItem.svelte';
+	import { about } from '#lib';
 
 	let { data } = $props();
 	const { semester, meta, weeks } = $derived(data);
@@ -60,11 +61,13 @@
 			</li>
 		{/each}
 	</ol>
+	<p class="affiliate nd-meta">Some further reading links go to Amazon. {about.affiliate}</p>
 </div>
 
 <style>
 	.content { max-width: var(--nd-content-max); margin: 0 auto; padding: var(--nd-space-12) var(--nd-gutter) 0; }
 	.crumbs a { text-decoration: none; }
+	.affiliate { margin: var(--nd-space-6) 0 0; color: var(--nd-text-mute); }
 	.lede { max-width: 65ch; color: var(--nd-text-dim); }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--nd-space-3); margin: var(--nd-space-6) 0 var(--nd-space-10); }
 	.weeks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nd-line); }

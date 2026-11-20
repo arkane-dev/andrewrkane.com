@@ -18,33 +18,39 @@ export const readingVol1: ReadingSection[] = [
 						cite: 'James, Witten, Hastie, Tibshirani and Taylor, *An Introduction to Statistical Learning, with Applications in Python* (Springer, 2023)',
 						note: 'The closest match in level and scope. Python labs. Free online.',
 						chapters: [3, 11, 12, 13, 14, 15, 16, 17, 18, 19],
-						url: 'https://www.statlearning.com/'
+						url: 'https://www.statlearning.com/',
+						buy: 'https://link.amazon/B008ELz2F'
 					},
 					{
 						cite: 'Murphy, *Probabilistic Machine Learning: An Introduction* (MIT Press, 2022)',
 						note: "The formal companion. Almost every chapter's Further Reading points here. Free online.",
 						chapters: [1, 3, 4, 5, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19],
-						url: 'https://probml.github.io/pml-book/book1.html'
+						url: 'https://probml.github.io/pml-book/book1.html',
+						buy: 'https://link.amazon/B07mmcV6H'
 					},
 					{
 						cite: "Géron, *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow*, 3rd ed. (O'Reilly, 2022)",
 						note: 'The code-first companion. Each method in the book, run end to end in Scikit-Learn.',
-						chapters: [4, 7, 11, 12, 15, 16, 17, 18, 19]
+						chapters: [4, 7, 11, 12, 15, 16, 17, 18, 19],
+						buy: 'https://link.amazon/B05eM8Jo6'
 					},
 					{
 						cite: 'Burkov, *The Hundred-Page Machine Learning Book* (2019)',
 						note: 'The short pass. Good for a second angle on any chapter in an evening.',
-						chapters: [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 15, 18, 19]
+						chapters: [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 15, 18, 19],
+						buy: 'https://link.amazon/B0gDqNHLO'
 					},
 					{
 						cite: 'Thakur, *Approaching (Almost) Any Machine Learning Problem* (2020)',
 						note: "The practitioner's view. Cross-validation, encoding and tuning as a Kaggle grandmaster does them.",
-						chapters: [2, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17]
+						chapters: [2, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17],
+						buy: 'https://link.amazon/B07JjUUdp'
 					},
 					{
 						cite: 'Kuhn and Johnson, *Applied Predictive Modeling* (Springer, 2013)',
 						note: 'The applied modelling book. Strong on preprocessing, resampling and honest evaluation.',
-						chapters: [7, 11, 12, 13, 14, 15, 16]
+						chapters: [7, 11, 12, 13, 14, 15, 16],
+						buy: 'https://link.amazon/B0iI94SmS'
 					},
 					{
 						cite: 'Kuhn and Johnson, *Feature Engineering and Selection* (CRC, 2019)',
@@ -55,13 +61,15 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: "Provost and Fawcett, *Data Science for Business* (O'Reilly, 2013)",
 						note: 'The business side. Framing, expected value and evaluation in terms a sponsor cares about.',
-						chapters: [2, 10, 16]
+						chapters: [2, 10, 16],
+						buy: 'https://link.amazon/B0hfwPqyI'
 					},
 					{
 						cite: "McKinney, *Python for Data Analysis*, 3rd ed. (O'Reilly, 2022)",
 						note: 'pandas from its author. Free online.',
 						chapters: [6, 7, 9],
-						url: 'https://wesmckinney.com/book/'
+						url: 'https://wesmckinney.com/book/',
+						buy: 'https://link.amazon/B0bIUQQiU'
 					},
 					{
 						cite: 'Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed. (OTexts, 2021)',
@@ -121,32 +129,39 @@ export const readingVol1: ReadingSection[] = [
 						cite: 'Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed. (Springer, 2009)',
 						note: 'The graduate version of the core texts. Chapters 3, 11–19. Free online.',
 						chapters: [3, 11, 12, 13, 14, 15, 16, 17, 18, 19],
-						url: 'https://hastie.su.domains/ElemStatLearn/'
+						url: 'https://hastie.su.domains/ElemStatLearn/',
+						buy: 'https://link.amazon/B0eRaPZ5n'
 					},
 					{
 						cite: 'Bishop, *Pattern Recognition and Machine Learning* (Springer, 2006)',
 						note: 'The probabilistic view. Priors as regularisers (Chapter 18) start here.',
-						chapters: [18]
+						chapters: [18],
+						buy: 'https://link.amazon/B0gJ5g7le'
 					},
 					{
 						cite: 'Murphy, *Probabilistic Machine Learning: Advanced Topics* (MIT Press, 2023)',
 						note: 'State-space models under ARIMA and exponential smoothing (Chapter 20), and much more.',
-						chapters: [20]
+						chapters: [20],
+						url: 'https://probml.github.io/pml-book/book2.html',
+						buy: 'https://link.amazon/B01iGxc0B'
 					},
 					{
 						cite: 'Wasserman, *All of Statistics* (Springer, 2004)',
 						note: 'Estimation, testing and the bootstrap, fast and rigorous. Chapter 3.',
-						chapters: [3]
+						chapters: [3],
+						buy: 'https://link.amazon/B0cuvkdKB'
 					},
 					{
 						cite: 'Strang, *Linear Algebra and Learning from Data* (Wellesley-Cambridge, 2019)',
 						note: 'Linear algebra aimed at machine learning: SVD, PCA, least squares. Chapters 3, 15.',
-						chapters: [3, 15]
+						chapters: [3, 15],
+						buy: 'https://link.amazon/B0fzlGAqb'
 					},
 					{
 						cite: 'Humpherys, Jarvis and Evans, *Foundations of Applied Mathematics, Volume 1* (SIAM, 2017)',
 						note: "Vector spaces built from axioms. The contrast with Chapter 3's concrete start.",
-						chapters: [3]
+						chapters: [3],
+						buy: 'https://link.amazon/B04Vl6Epm'
 					},
 					{
 						cite: 'Boyd and Vandenberghe, *Convex Optimization* (Cambridge, 2004)',
@@ -157,13 +172,15 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: 'Cover and Thomas, *Elements of Information Theory*, 2nd ed. (Wiley, 2006)',
 						note: 'The standard text. Entropy, KL divergence and mutual information in full. Chapter 5.',
-						chapters: [5]
+						chapters: [5],
+						buy: 'https://link.amazon/B033hQIRN'
 					},
 					{
 						cite: 'MacKay, *Information Theory, Inference, and Learning Algorithms* (Cambridge, 2003)',
 						note: 'Information theory and inference in one book, with good exercises. Chapter 5. Free online.',
 						chapters: [5],
-						url: 'https://www.inference.org.uk/itila/'
+						url: 'https://www.inference.org.uk/itila/',
+						buy: 'https://link.amazon/B0dtDYLp5'
 					},
 					{
 						cite: 'Shannon, "A Mathematical Theory of Communication", *Bell System Technical Journal* (1948)',
@@ -189,23 +206,28 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: 'Little and Rubin, *Statistical Analysis with Missing Data*, 3rd ed. (Wiley, 2019)',
 						note: 'The source of MCAR, MAR and MNAR. Chapter 7.',
-						chapters: [7]
+						chapters: [7],
+						buy: 'https://link.amazon/B0aOPubL0'
 					},
 					{
 						cite: 'van Buuren, *Flexible Imputation of Missing Data*, 2nd ed. (CRC, 2018)',
 						note: 'Multiple imputation in practice. Chapter 7. Free online.',
 						chapters: [7],
-						url: 'https://stefvanbuuren.name/fimd/'
+						url: 'https://stefvanbuuren.name/fimd/',
+						buy: 'https://link.amazon/B0aSzwVpW'
 					},
 					{
 						cite: "Beaulieu, *Learning SQL*, 3rd ed. (O'Reilly, 2020)",
 						note: 'The SQL-only reference. Chapter 8.',
-						chapters: [8]
+						chapters: [8],
+						buy: 'https://link.amazon/B09PM48j5'
 					},
 					{
-						cite: 'Tukey, *Exploratory Data Analysis* (Addison-Wesley, 1977)',
+						cite: 'Tukey, *Exploratory Data Analysis* (Addison-Wesley, 1977; Pearson classic reissue, 2019)',
 						note: 'The book that named EDA. Chapter 9.',
-						chapters: [9]
+						chapters: [9],
+						url: 'https://archive.org/details/exploratorydataa0000tuke_7616/page/n5/mode/2up',
+						buy: 'https://link.amazon/B04G7HCtW'
 					},
 					{
 						cite: 'Anscombe, "Graphs in Statistical Analysis", *The American Statistician* 27(1) (1973)',
@@ -223,9 +245,10 @@ export const readingVol1: ReadingSection[] = [
 				title: 'Framing and the lifecycle',
 				items: [
 					{
-						cite: 'Robertson and Robertson, *Mastering the Requirements Process*, 3rd ed. (Addison-Wesley, 2012)',
+						cite: 'Robertson, Robertson and Reed, *Mastering the Requirements Process*, 4th ed. (Addison-Wesley, 2024)',
 						note: "Chapter 2's goal-writing method comes from requirements engineering. This is that field's standard reference.",
-						chapters: [2]
+						chapters: [2],
+						buy: 'https://link.amazon/B045a5UwZ'
 					},
 					{
 						cite: 'Wirth and Hipp, "CRISP-DM: Towards a Standard Process Model for Data Mining" (2000)',
@@ -303,10 +326,11 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://arxiv.org/abs/1705.07874'
 					},
 					{
-						cite: 'Molnar, *Interpretable Machine Learning*, 2nd ed. (2022)',
+						cite: 'Molnar, *Interpretable Machine Learning*, 3rd ed. (2025)',
 						note: 'Model explanation methods, one per chapter. Chapters 12, 16. Free online.',
 						chapters: [12, 16],
-						url: 'https://christophm.github.io/interpretable-ml-book/'
+						url: 'https://christophm.github.io/interpretable-ml-book/',
+						buy: 'https://link.amazon/B00AKCSqE'
 					}
 				]
 			},
@@ -371,12 +395,14 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: "Zheng and Casari, *Feature Engineering for Machine Learning* (O'Reilly, 2018)",
 						note: 'A full book on Chapter 14.',
-						chapters: [14]
+						chapters: [14],
+						buy: 'https://link.amazon/B0fQXWOtx'
 					},
 					{
 						cite: 'Hughes, *Strategic Database Marketing* (1994)',
 						note: 'The source of RFM features. Chapter 14.',
-						chapters: [14]
+						chapters: [14],
+						buy: 'https://link.amazon/B05qumL8l'
 					},
 					{
 						cite: 'Guyon and Elisseeff, "An Introduction to Variable and Feature Selection", *JMLR* 3 (2003)',
@@ -420,7 +446,8 @@ export const readingVol1: ReadingSection[] = [
 						cite: 'Hastie, Tibshirani and Wainwright, *Statistical Learning with Sparsity* (CRC, 2015)',
 						note: 'The lasso and its family in one book. Free online.',
 						chapters: [18],
-						url: 'https://hastie.su.domains/StatLearnSparsity/'
+						url: 'https://hastie.su.domains/StatLearnSparsity/',
+						buy: 'https://link.amazon/B0eJa6Kob'
 					}
 				]
 			},
@@ -455,7 +482,8 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: 'Box, Jenkins, Reinsel and Ljung, *Time Series Analysis: Forecasting and Control*, 5th ed. (Wiley, 2015)',
 						note: 'The rigorous Box-Jenkins treatment.',
-						chapters: [20]
+						chapters: [20],
+						buy: 'https://link.amazon/B0dbXGf2e'
 					},
 					{
 						cite: 'Holt, "Forecasting Seasonals and Trends by Exponentially Weighted Moving Averages" (1957), and Winters, "Forecasting Sales by Exponentially Weighted Moving Averages", *Management Science* (1960)',
@@ -528,12 +556,15 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: 'Pearl and Mackenzie, *The Book of Why* (Basic Books, 2018)',
 						note: "Causation, which the book's predictive methods don't claim to give.",
-						chapters: []
+						chapters: [],
+						buy: 'https://link.amazon/B012hrj0m'
 					},
 					{
 						cite: 'Sayama, *Introduction to the Modeling and Analysis of Complex Systems* (2024)',
 						note: 'Machine learning placed inside the wider study of complex systems. Chapter 1.',
-						chapters: [1]
+						chapters: [1],
+						url: 'https://open.umn.edu/opentextbooks/textbooks/233',
+						buy: 'https://link.amazon/B03nzL7Rx'
 					}
 				]
 			},
@@ -543,37 +574,44 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: 'Spiegelhalter, *The Art of Statistics* (Pelican, 2019)',
 						note: 'Statistical thinking without the formulas.',
-						chapters: []
+						chapters: [],
+						buy: 'https://link.amazon/B00UGjP2t'
 					},
 					{
 						cite: 'Silver, *The Signal and the Noise* (Penguin, 2012)',
 						note: 'Forecasting across fields, and why most of it fails.',
-						chapters: []
+						chapters: [],
+						buy: 'https://link.amazon/B0gMuUZqC'
 					},
 					{
 						cite: 'Kahneman, *Thinking, Fast and Slow* (2011)',
 						note: 'The biases that EDA and validation exist to catch.',
-						chapters: []
+						chapters: [],
+						buy: 'https://link.amazon/B03qv6bO3'
 					},
 					{
 						cite: 'Huff, *How to Lie with Statistics* (1954)',
 						note: 'Short and old, and still right.',
-						chapters: []
+						chapters: [],
+						buy: 'https://link.amazon/B0c5Wj9Zu'
 					},
 					{
 						cite: 'Tufte, *The Visual Display of Quantitative Information*, 2nd ed. (Graphics Press, 2001)',
 						note: 'The case for honest, dense charts. Chapter 9.',
-						chapters: [9]
+						chapters: [9],
+						buy: 'https://link.amazon/B0j3uixPy'
 					},
 					{
 						cite: 'Muller, *The Tyranny of Metrics* (Princeton, 2018)',
 						note: 'What happens when a metric becomes a target. Chapters 2, 16.',
-						chapters: [2, 16]
+						chapters: [2, 16],
+						buy: 'https://link.amazon/B07zOyn0y'
 					},
 					{
 						cite: 'Chu-Carroll, *Good Math* (Pragmatic, 2013)',
 						note: 'A narrative tour of the maths under Chapter 3.',
-						chapters: [3]
+						chapters: [3],
+						buy: 'https://link.amazon/B0g2i2iJr'
 					}
 				]
 			},
@@ -588,17 +626,20 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: "Huyen, *Designing Machine Learning Systems* (O'Reilly, 2022)",
 						note: "Chapter 10's later stages, in full.",
-						chapters: [10]
+						chapters: [10],
+						buy: 'https://link.amazon/B0edWZVl2'
 					},
 					{
 						cite: 'Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments* (Cambridge, 2020)',
 						note: 'How to prove a model helped after it ships. Chapters 2, 10.',
-						chapters: [2, 10]
+						chapters: [2, 10],
+						buy: 'https://link.amazon/B0eJpIoq8'
 					},
 					{
 						cite: "Kleppmann and Riccomini, *Designing Data-Intensive Applications*, 2nd ed. (O'Reilly, 2026)",
 						note: "The data systems under Chapter 8's queries.",
-						chapters: [8]
+						chapters: [8],
+						buy: 'https://link.amazon/B0054JyU0'
 					},
 					{
 						cite: 'Mitchell et al., "Model Cards for Model Reporting", FAT* (2019)',
@@ -613,13 +654,15 @@ export const readingVol1: ReadingSection[] = [
 					{
 						cite: "O'Neil, *Weapons of Math Destruction* (Crown, 2016)",
 						note: 'What goes wrong when models score people.',
-						chapters: []
+						chapters: [],
+						buy: 'https://link.amazon/B0aWJdSLB'
 					},
 					{
 						cite: 'Barocas, Hardt and Narayanan, *Fairness and Machine Learning* (MIT Press, 2023)',
 						note: 'The standard text. Free online.',
 						chapters: [],
-						url: 'https://fairmlbook.org/'
+						url: 'https://fairmlbook.org/',
+						buy: 'https://link.amazon/B09HgxaLu'
 					},
 					{
 						cite: 'Rudin, "Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead", *Nature Machine Intelligence* (2019)',

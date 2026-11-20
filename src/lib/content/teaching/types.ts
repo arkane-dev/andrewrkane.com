@@ -3,6 +3,7 @@ export interface Reading {
 	note: string;
 	chapters: number[]; // chapters of the semester's book this supports
 	url?: string;
+	buy?: string; // Amazon affiliate link: the pages label it as a paid link
 }
 
 export interface ReadingSection {

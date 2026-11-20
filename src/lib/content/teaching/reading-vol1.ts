@@ -583,9 +583,10 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1145/2347736.2347755'
 					},
 					{
-						cite: 'Wickham, "The Data Science Process"',
-						note: "An iterative framing to read against Chapter 2's sequence.",
-						chapters: [2]
+						cite: 'Wickham, Çetinkaya-Rundel and Grolemund, "Introduction", *R for Data Science*, 2nd ed. (O\'Reilly, 2023)',
+						note: "The data science process as a loop: import, tidy, explore, communicate. An iterative framing to read against Chapter 2's sequence. Free online.",
+						chapters: [2],
+						url: 'https://r4ds.hadley.nz/intro'
 					},
 					{
 						cite: 'Pearl and Mackenzie, *The Book of Why* (Basic Books, 2018)',

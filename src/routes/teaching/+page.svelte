@@ -17,6 +17,13 @@
 		{#each course.intro as p, i (i)}<p>{p}</p>{/each}
 	</div>
 
+	<section class="overview" aria-labelledby="about-course">
+		<h2 id="about-course" class="visually-hidden">About the course</h2>
+		<dl>
+			{#each course.overview as o (o.title)}<div><dt class="nd-label">{o.title}</dt><dd>{o.text}</dd></div>{/each}
+		</dl>
+	</section>
+
 	<ol class="sems">
 		{#each rows as s (s.slug)}
 			<li class="sem" class:planned={s.status !== 'live'}>
@@ -27,10 +34,12 @@
 						{#if s.status === 'live'}<a href="/teaching/{s.slug}">{s.book.title}</a>{:else}{s.book.title}{/if}
 					</h2>
 					<p class="sum">{s.book.summary}</p>
+					{#if course.after[s.n]}<p class="after"><span class="nd-label">You'll be able to</span> {course.after[s.n]}</p>{/if}
 					<div class="links">
 						{#if s.status === 'live'}
 							<Tag tone="success" dot>live</Tag>
 							<a href="/teaching/{s.slug}">Weekly plan →</a>
+							{#if s.assessment}<a href="/teaching/{s.slug}/syllabus">Syllabus →</a>{/if}
 							{#if s.reading}<a href="/teaching/{s.slug}/reading">Extended reading →</a>{/if}
 						{:else}
 							<Tag tone="muted">planned</Tag>
@@ -46,6 +55,11 @@
 <style>
 	.content { max-width: var(--nd-content-max); margin: 0 auto; padding: var(--nd-space-12) var(--nd-gutter) 0; }
 	.intro { max-width: 65ch; color: var(--nd-text-dim); }
+	.overview dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--nd-space-5) var(--nd-space-8); margin: var(--nd-space-8) 0 0; max-width: 80rem; }
+	.overview dt { margin-bottom: var(--nd-space-1); }
+	.overview dd { margin: 0; color: var(--nd-text-dim); font-size: var(--nd-text-sm); }
+	.after { margin: 0 0 var(--nd-space-4); color: var(--nd-text); font-size: var(--nd-text-sm); }
+	.after .nd-label { display: block; margin-bottom: var(--nd-space-1); }
 	.sems { list-style: none; margin: var(--nd-space-10) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nd-space-8); }
 	.sem { display: flex; gap: var(--nd-space-5); align-items: flex-start; padding-top: var(--nd-space-5); border-top: 1px solid var(--nd-line); }
 	.planned :global(.nd-sign) { opacity: 0.6; }

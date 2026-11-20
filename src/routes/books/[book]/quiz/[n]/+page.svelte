@@ -30,7 +30,7 @@
 	</Panel>
 
 	{#if quiz.exercises.length}
-		<section class="exercises">
+		<section class="exercises" id="exercises">
 			<SectionHeader index="02" zh="练习" title="From the book" meta="{quiz.exercises.length} exercises" level={3} />
 			<p>The chapter's own exercises are open questions. Try one, then compare with the model answer.</p>
 			{#each quiz.exercises as ex (ex.id)}
@@ -58,7 +58,7 @@
 	h1 { margin: var(--nd-space-2) 0 var(--nd-space-3); font-size: clamp(2rem, 5vw, var(--nd-text-4xl)); }
 	.lede { font-size: var(--nd-text-lg); color: var(--nd-text-dim); max-width: 65ch; }
 	.head a { color: var(--nd-accent-2); }
-	.exercises { display: grid; gap: var(--nd-space-5); }
+	.exercises { display: grid; gap: var(--nd-space-5); scroll-margin-top: calc(var(--nd-topbar-h) + var(--nd-space-4)); }
 	.ex { padding: var(--nd-space-4) 0; border-top: 1px solid var(--nd-line); }
 	.tag { color: var(--nd-accent); }
 	.ex-prompt :global(p:last-child) { margin-bottom: var(--nd-space-2); }

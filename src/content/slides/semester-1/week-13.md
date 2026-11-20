@@ -131,6 +131,16 @@ Train on growing subsets. Plot training and validation error.
 
 ---
 
+## Reading learning curves
+
+![Two plots of RMSE against training set size, from about 30 to 320 samples. Left, linear regression: training error climbs from 2.01 to about 2.2, and validation error stays near 2.22. The two lines meet early and stay together, both high. Right, unconstrained decision tree: training error stays at 0 throughout. Validation error falls from about 0.94 to about 0.71, then levels off near 0.75. The wide gap between the two lines never closes.](/books/classical-data-science/images/ch18/learning-curves-bias-variance.png)
+
+Left: both errors high and close, so high bias. Right: a wide gap, so high variance.
+
+Note: Chapter 18. Ask for the diagnosis in words before revealing it.
+
+---
+
 ## Ridge (L2)
 
 $$\text{Loss}_{\text{ridge}} = \text{Loss}(y,\hat y) + \alpha \sum w_i^2$$

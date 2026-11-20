@@ -18,6 +18,14 @@ export interface Week {
 	week: number;
 	chapters: number[];
 	note?: string; // extra session content, e.g. the course introduction
+	outcomes?: string[]; // what a learner can do after this week. Each one testable.
+	milestone?: string; // capstone milestone due at the end of this week
+}
+
+export interface Assessment {
+	quizPass: number; // percent, per chapter quiz
+	examPass: number; // percent, end-of-semester exam
+	capstonePass: string; // the rubric rule, in words
 }
 
 export interface Semester {
@@ -27,4 +35,5 @@ export interface Semester {
 	status: 'live' | 'planned';
 	weeks: Week[]; // empty until the weekly plan exists
 	reading?: ReadingSection[];
+	assessment?: Assessment;
 }

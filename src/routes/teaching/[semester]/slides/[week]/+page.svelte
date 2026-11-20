@@ -198,6 +198,8 @@
 	.body :global(th) { color: var(--nd-accent); font-family: var(--nd-font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85em; }
 	.body :global(blockquote) { margin: 0 0 1.6cqi; padding-left: 2cqi; border-left: 3px solid var(--nd-accent); color: var(--nd-text-dim); }
 	.body :global(.katex-display) { margin: 1.4cqi 0; overflow-x: auto; overflow-y: hidden; }
+	/* Book figures are dark-on-white charts: show them on a white card, sized to leave room for the title and one line. */
+	.body :global(img) { display: block; max-width: 100%; max-height: 26cqi; width: auto; height: auto; margin: 0 auto 1.6cqi; padding: 1cqi; background: #fff; border: 1px solid var(--nd-line); }
 
 	.section { display: flex; align-items: center; }
 	.section .body :global(h1) { font-size: 6.4cqi; }

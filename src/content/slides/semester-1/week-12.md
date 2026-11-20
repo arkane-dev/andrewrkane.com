@@ -52,6 +52,16 @@ Every metric is a formula on this table.
 
 ---
 
+## ROC and precision-recall curves
+
+![Two plots. Left, ROC curve: the line climbs straight up to a true positive rate of about 0.8, steps right a little, rises to 1.0, then runs flat along the top. The diagonal line for a random classifier sits far below it. Right, precision-recall curve: precision stays at 1.0 until recall reaches about 0.8, dips slightly to about 0.98, then drops straight down at recall 1.0 to the no-skill baseline of 0.63.](/books/classical-data-science/images/ch16/roc-pr-curves.png)
+
+The same model, two views. The PR curve shows the cost of finding the last positives.
+
+Note: Chapter 16. On rare events the ROC curve looks flattering. The PR curve does not.
+
+---
+
 ## The threshold, again
 
 - A classifier outputs a probability. A threshold turns it into a decision.

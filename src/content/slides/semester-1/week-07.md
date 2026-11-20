@@ -66,6 +66,16 @@ Note: Show the figure from the chapter here if presenting live. A summary table 
 
 ---
 
+## Four datasets, one set of statistics
+
+![Four scatter plots, labelled A to D. Each has the same fitted straight line, rising from about 4 to about 20. A, linear: the points scatter loosely around the line. B, curved: the points rise, then bend back down in an arch the line can't follow. C, linear plus outlier: the points sit almost exactly on a line, except one point far above it. D, high-leverage point: all points but one sit in a vertical column at x of about 10. A single point far to the right, near x of 30, sets the slope on its own.](/books/classical-data-science/images/ch09/matched-stats-quartet.png)
+
+Same means, variances, correlation and fitted line. Only the plot shows the difference.
+
+Note: Chapter 9. Cover the plots and show only the summary table first. Ask which dataset suits a linear model.
+
+---
+
 ## How much EDA is enough?
 
 Enough to answer:

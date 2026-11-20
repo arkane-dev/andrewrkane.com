@@ -81,6 +81,16 @@ $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\righ
 
 ---
 
+## The bell curve
+
+![A smooth, symmetric bell curve. It peaks in the middle and falls away evenly on both sides, to near zero in the tails.](/books/classical-data-science/images/ch03/gaussian.png)
+
+Symmetric, set by its mean and standard deviation. Sums of many small effects end up here.
+
+Note: Chapter 3. Ask the room for something they measure that is not bell-shaped: incomes, waiting times, counts.
+
+---
+
 # Statistics
 
 ---

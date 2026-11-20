@@ -1,0 +1,1136 @@
+{
+ "semester": "semester-1",
+ "book": "classical-data-science",
+ "title": "Semester 1 exam",
+ "blurb": "Forty questions across all twenty chapters of Classical Data Science. No feedback until you submit.",
+ "minutes": 90,
+ "passMark": 80,
+ "ideas": [
+  {
+   "id": "ch01",
+   "title": "Chapter 1: History and landscape",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch01-history-and-landscape",
+     "label": "Chapter 1"
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "Chapter 2: Business problem framing",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch02-business-problem-framing",
+     "label": "Chapter 2"
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "Chapter 3: Statistics, probability and linear algebra",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch03-math-stats-probability-linear-algebra",
+     "label": "Chapter 3"
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "Chapter 4: Calculus and optimisation",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch04-math-calculus-optimization",
+     "label": "Chapter 4"
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "Chapter 5: Information theory",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch05-information-theory",
+     "label": "Chapter 5"
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "Chapter 6: The Python ecosystem",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch06-python-ecosystem",
+     "label": "Chapter 6"
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "Chapter 7: Data cleaning and wrangling",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch07-data-cleaning-wrangling",
+     "label": "Chapter 7"
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "Chapter 8: SQL for data science",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch08-sql-for-data-science",
+     "label": "Chapter 8"
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "title": "Chapter 9: Exploratory data analysis",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch09-exploratory-data-analysis",
+     "label": "Chapter 9"
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "Chapter 10: The data science lifecycle",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch10-data-science-lifecycle",
+     "label": "Chapter 10"
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "Chapter 11: Supervised learning",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch11-supervised-learning-overview",
+     "label": "Chapter 11"
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "title": "Chapter 12: Ensemble methods",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch12-ensemble-methods",
+     "label": "Chapter 12"
+    }
+   ]
+  },
+  {
+   "id": "ch13",
+   "title": "Chapter 13: Cross-validation and model selection",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch13-cross-validation-model-selection",
+     "label": "Chapter 13"
+    }
+   ]
+  },
+  {
+   "id": "ch14",
+   "title": "Chapter 14: Feature engineering",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch14-feature-engineering",
+     "label": "Chapter 14"
+    }
+   ]
+  },
+  {
+   "id": "ch15",
+   "title": "Chapter 15: Feature selection and dimensionality reduction",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch15-feature-selection-dimensionality-reduction",
+     "label": "Chapter 15"
+    }
+   ]
+  },
+  {
+   "id": "ch16",
+   "title": "Chapter 16: Model evaluation",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch16-model-evaluation",
+     "label": "Chapter 16"
+    }
+   ]
+  },
+  {
+   "id": "ch17",
+   "title": "Chapter 17: Hyperparameter optimisation",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch17-hyperparameter-optimization",
+     "label": "Chapter 17"
+    }
+   ]
+  },
+  {
+   "id": "ch18",
+   "title": "Chapter 18: Regularisation",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch18-regularization",
+     "label": "Chapter 18"
+    }
+   ]
+  },
+  {
+   "id": "ch19",
+   "title": "Chapter 19: Unsupervised learning",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch19-unsupervised-learning",
+     "label": "Chapter 19"
+    }
+   ]
+  },
+  {
+   "id": "ch20",
+   "title": "Chapter 20: Time series",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch20-time-series",
+     "label": "Chapter 20"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e1-c01-1",
+   "chapter": 1,
+   "idea": "ch01",
+   "level": 1,
+   "type": "single",
+   "prompt": "A 1980s hospital system diagnoses blood infections from hand-written *if/then* rules supplied by specialists. Which era does it belong to, and what limited systems like it?",
+   "options": [
+    "Statistical machine learning. It needed more labelled examples than hospitals had",
+    "Rules and expert systems. Writing down everything an expert knows took longer than training the expert",
+    "Rules and expert systems. The computers of the time were too slow to run the rules",
+    "Deep learning. It needed GPUs that didn't exist yet"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "It's an expert system, the first era. Engineers wrote the rules by hand instead of learning them from data. The chapter's point is that this didn't scale: capturing a domain expert's knowledge as rules takes longer than training the expert. Speed of hardware wasn't the limit.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch01-history-and-landscape#the-three-eras",
+     "label": "Ch 1: The Three Eras"
+    }
+   ]
+  },
+  {
+   "id": "e1-c01-2",
+   "chapter": 1,
+   "idea": "ch01",
+   "level": 1,
+   "type": "single",
+   "prompt": "Which event does the chapter use to mark the start of the deep learning era?",
+   "options": [
+    "Rumelhart, Hinton and Williams popularising backpropagation in 1986",
+    "Rosenblatt's Mark I Perceptron reading images in 1960",
+    "AlexNet winning the ImageNet competition in 2012 by a wide margin",
+    "The Transformer architecture, published in 2017"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "The chapter dates Era 3 from 2012, when AlexNet won ImageNet by a margin that shocked the field. Backpropagation belongs to the statistical era, the perceptron to the first era, and the Transformer came five years into the deep learning era.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch01-history-and-landscape#the-three-eras",
+     "label": "Ch 1: The Three Eras"
+    }
+   ]
+  },
+  {
+   "id": "e1-c02-1",
+   "chapter": 2,
+   "idea": "ch02",
+   "level": 2,
+   "type": "numeric",
+   "prompt": "A missed fraud case costs £200. A manual review of a false alarm costs £5. At threshold A, a model has 40 false negatives and 300 false positives. At threshold B, it has 10 false negatives and 1,400 false positives. How many pounds cheaper is the better threshold?",
+   "options": [],
+   "answer": 500,
+   "tolerance": 0,
+   "unit": "£",
+   "explanation": "Price each mistake (Procedure 2.4).\n\n- A: $40 \\times 200 + 300 \\times 5 = 8{,}000 + 1{,}500 = 9{,}500$\n- B: $10 \\times 200 + 1{,}400 \\times 5 = 2{,}000 + 7{,}000 = 9{,}000$\n\nB is £500 cheaper, even though it raises over four times as many false alarms. When a miss costs 40 times a false alarm, a low threshold usually wins.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch02-business-problem-framing#the-precision-recall-trade-off-as-a-business-decision",
+     "label": "Ch 2: The Precision-Recall Trade-off as a Business Decision"
+    }
+   ]
+  },
+  {
+   "id": "e1-c02-2",
+   "chapter": 2,
+   "idea": "ch02",
+   "level": 1,
+   "type": "single",
+   "prompt": "A telecom asks you to \"predict unhappy customers\". Which label is ready to model?",
+   "options": [
+    "A customer satisfaction score, per customer",
+    "Whether the customer has ever called support",
+    "Whether the customer submits a cancellation request within 30 days of the end of a billing cycle, per customer",
+    "The churn-risk rating the marketing team assigns each quarter"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Procedure 2.2 turns a vague goal into an event, a time window, a way to know it happened and a unit. Only the cancellation label has all four. Satisfaction and support calls are proxies with no window. A team's rating is an opinion, not an observed event.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch02-business-problem-framing#defining-the-ml-problem",
+     "label": "Ch 2: Defining the ML Problem"
+    }
+   ]
+  },
+  {
+   "id": "e1-c03-1",
+   "chapter": 3,
+   "idea": "ch03",
+   "level": 2,
+   "type": "numeric",
+   "prompt": "A condition affects 2% of people. A test detects it 90% of the time when it's present, and gives a false positive 5% of the time when it isn't. Someone tests positive. What's the probability they have the condition? Give it to 2 decimal places.",
+   "options": [],
+   "answer": 0.27,
+   "tolerance": 0.005,
+   "unit": "",
+   "explanation": "Bayes' rule.\n\n$$P(C \\mid +) = \\frac{0.90 \\times 0.02}{0.90 \\times 0.02 + 0.05 \\times 0.98} = \\frac{0.018}{0.067} \\approx 0.269$$\n\nAbout 27%. The base rate is low, so most positives are false alarms, even with an accurate test.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch03-math-stats-probability-linear-algebra#probability",
+     "label": "Ch 3: Probability"
+    }
+   ]
+  },
+  {
+   "id": "e1-c03-2",
+   "chapter": 3,
+   "idea": "ch03",
+   "level": 2,
+   "type": "single",
+   "prompt": "Two variables have a Pearson correlation of 0.02. What can you conclude?",
+   "options": [
+    "They're independent",
+    "There's almost no linear relationship. A strong non-linear relationship is still possible",
+    "One can't be used to predict the other",
+    "The sample is too small to measure a correlation"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Pearson's $r$ measures linear relationships only (Procedure 3.1). $y = x^2$ on a range symmetric about zero has $r \\approx 0$ and is perfectly predictable. Look at the scatter plot before ruling a feature out.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch03-math-stats-probability-linear-algebra#statistics",
+     "label": "Ch 3: Statistics"
+    }
+   ]
+  },
+  {
+   "id": "e1-c04-1",
+   "chapter": 4,
+   "idea": "ch04",
+   "level": 2,
+   "type": "numeric",
+   "prompt": "Minimise $f(w) = (w - 3)^2$ by gradient descent, starting at $w = 0$ with learning rate 0.1. What is $w$ after two steps?",
+   "options": [],
+   "answer": 1.08,
+   "tolerance": 0.001,
+   "unit": "",
+   "explanation": "The gradient is $f'(w) = 2(w - 3)$.\n\n- Step 1: $f'(0) = -6$, so $w = 0 - 0.1 \\times (-6) = 0.6$\n- Step 2: $f'(0.6) = -4.8$, so $w = 0.6 + 0.48 = 1.08$\n\nEach step closes 20% of the remaining gap to the minimum at 3.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch04-math-calculus-optimization#gradient-descent",
+     "label": "Ch 4: Gradient Descent"
+    }
+   ]
+  },
+  {
+   "id": "e1-c04-2",
+   "chapter": 4,
+   "idea": "ch04",
+   "level": 1,
+   "type": "single",
+   "prompt": "A training loss zigzags up and down, and the swings grow larger each epoch. What's the most likely cause?",
+   "options": [
+    "The learning rate is too small",
+    "The learning rate is too large, so each step overshoots the minimum",
+    "The model has too few parameters",
+    "The loss function isn't convex"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Growing oscillation is the signature of overshooting (Procedure 4.2). Each step jumps past the minimum and lands further up the other side. Cut the learning rate, often by a factor of 10. A rate that's too small gives a smooth, slow curve instead.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch04-math-calculus-optimization#the-learning-rate",
+     "label": "Ch 4: The Learning Rate"
+    }
+   ]
+  },
+  {
+   "id": "e1-c05-1",
+   "chapter": 5,
+   "idea": "ch05",
+   "level": 2,
+   "type": "numeric",
+   "prompt": "A source sends three symbols with probabilities 0.5, 0.25 and 0.25. What is its entropy, in bits?",
+   "options": [],
+   "answer": 1.5,
+   "tolerance": 0.01,
+   "unit": "bits",
+   "explanation": "$$H = -\\sum p \\log_2 p = 0.5 \\times 1 + 0.25 \\times 2 + 0.25 \\times 2 = 1.5 \\text{ bits}$$\n\nA rare symbol carries more information, so it costs more bits.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch05-information-theory#entropy-how-uncertain-is-a-distribution",
+     "label": "Ch 5: Entropy"
+    }
+   ]
+  },
+  {
+   "id": "e1-c05-2",
+   "chapter": 5,
+   "idea": "ch05",
+   "level": 2,
+   "type": "single",
+   "prompt": "Which statement about the KL divergence $D_{KL}(P \\parallel Q)$ is true?",
+   "options": [
+    "It's a distance, so $D_{KL}(P \\parallel Q) = D_{KL}(Q \\parallel P)$",
+    "It can be negative when Q is a better model than P",
+    "It's zero only when P and Q are the same distribution, and it isn't symmetric",
+    "It equals the entropy of P minus the entropy of Q"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "KL divergence is never negative, and it's zero only when the distributions match. It isn't symmetric, so it isn't a true distance. It equals cross-entropy minus entropy: $D_{KL}(P \\parallel Q) = H(P, Q) - H(P)$.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch05-information-theory#kl-divergence-how-far-is-q-from-p",
+     "label": "Ch 5: KL Divergence"
+    }
+   ]
+  },
+  {
+   "id": "e1-c06-1",
+   "chapter": 6,
+   "idea": "ch06",
+   "level": 1,
+   "type": "single",
+   "prompt": "Why is `prices * 1.2` on a NumPy array of a million values far faster than a Python `for` loop doing the same thing?",
+   "options": [
+    "NumPy runs the loop on the GPU",
+    "NumPy runs one compiled loop over a contiguous block of numbers, without Python's per-element overhead",
+    "NumPy skips values it has already seen",
+    "NumPy computes the result lazily, only when printed"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A Python loop handles each number as a separate object and dispatches each multiplication separately. NumPy stores the numbers in one typed block and runs a single compiled loop over it. The chapter measures the speedup directly instead of asserting it. NumPy doesn't use the GPU.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch06-python-ecosystem#numpy-fast-arrays",
+     "label": "Ch 6: NumPy: Fast Arrays"
+    }
+   ]
+  },
+  {
+   "id": "e1-c06-2",
+   "chapter": 6,
+   "idea": "ch06",
+   "level": 1,
+   "type": "single",
+   "prompt": "In a scikit-learn workflow with a `StandardScaler`, which line is a mistake?",
+   "options": [
+    "`scaler.fit_transform(X_train)`",
+    "`scaler.transform(X_test)`",
+    "`scaler.fit(X_test)`",
+    "`model.predict(scaler.transform(X_test))`"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "`fit` learns from the data it sees: here, a mean and standard deviation. Fitting on the test set lets test information shape the model. Fit on training data only, then `transform` the test set with what was learned. A `Pipeline` does this for you.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch06-python-ecosystem#scikit-learn-the-ml-algorithm-layer",
+     "label": "Ch 6: scikit-learn: The ML Algorithm Layer"
+    }
+   ]
+  },
+  {
+   "id": "e1-c07-1",
+   "chapter": 7,
+   "idea": "ch07",
+   "level": 1,
+   "type": "single",
+   "prompt": "An income column records unknown values as `-999`. What happens if you compute its mean before dealing with them?",
+   "options": [
+    "Nothing. pandas skips negative values in a mean",
+    "The mean is pulled down, because each `-999` counts as a real income",
+    "pandas raises an error on mixed codes",
+    "The mean is right, but the standard deviation is wrong"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A sentinel is a valid number to pandas, so it goes into every statistic. Replace it with a proper missing value first, then decide how to handle the gaps (Procedure 7.5).",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch07-data-cleaning-wrangling#missing-values",
+     "label": "Ch 7: Missing Values"
+    }
+   ]
+  },
+  {
+   "id": "e1-c07-2",
+   "chapter": 7,
+   "idea": "ch07",
+   "level": 2,
+   "type": "multi",
+   "prompt": "Select ALL the signs that values are not missing at random.",
+   "options": [
+    "Gaps cluster in one data source or one date range",
+    "The missing rate differs a lot between the target classes",
+    "Gaps are spread evenly across rows, sources and dates",
+    "Several columns are missing together in the same rows"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Structure in the gaps means a cause: a broken feed, a form change, a process that only records some cases. Missingness tied to the target can itself be predictive, and it can leak. Evenly spread gaps are the one pattern consistent with missing at random. Procedure 9.2 shows how to see the pattern.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch07-data-cleaning-wrangling#missing-values",
+     "label": "Ch 7: Missing Values"
+    }
+   ]
+  },
+  {
+   "id": "e1-c08-1",
+   "chapter": 8,
+   "idea": "ch08",
+   "level": 2,
+   "type": "single",
+   "prompt": "You `LEFT JOIN` customers to orders and group by customer. For a customer with no orders, what do `COUNT(*)` and `COUNT(o.order_id)` return?",
+   "options": [
+    "0 and 0",
+    "1 and 0",
+    "1 and 1",
+    "NULL and 0"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A left join keeps the customer as one row, with NULLs in the order columns. `COUNT(*)` counts that row, so it returns 1. `COUNT(column)` skips NULLs, so it returns 0. Count the joined table's key when you mean \"how many orders\".",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch08-sql-for-data-science#joins-for-analysis",
+     "label": "Ch 8: Joins for Analysis"
+    }
+   ]
+  },
+  {
+   "id": "e1-c08-2",
+   "chapter": 8,
+   "idea": "ch08",
+   "level": 2,
+   "type": "single",
+   "prompt": "What does `SUM(amount) OVER (PARTITION BY customer_id ORDER BY order_date)` return?",
+   "options": [
+    "One row per customer, with their total spend",
+    "A running total of spend for each customer, on every order row",
+    "The total spend of all customers, repeated on every row",
+    "An error, because `SUM` needs a `GROUP BY`"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A window function keeps every row. `PARTITION BY` restarts the calculation for each customer. `ORDER BY` inside the window makes the sum cumulative, so each row shows the total up to that order (Procedure 8.5). `GROUP BY` would collapse the rows.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch08-sql-for-data-science#window-functions-the-most-powerful-analytical-tool",
+     "label": "Ch 8: Window Functions"
+    }
+   ]
+  },
+  {
+   "id": "e1-c09-1",
+   "chapter": 9,
+   "idea": "ch09",
+   "level": 1,
+   "type": "single",
+   "prompt": "Four datasets have the same means, variances, correlation and regression line. What does that tell you about them?",
+   "options": [
+    "They have the same shape",
+    "Nothing about their shape. Plot them",
+    "They're the same data, reordered",
+    "A model will fit all four equally well"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "This is Anscombe's quartet. Summary statistics can match exactly while the data is a line, a curve, a line with one outlier or a vertical stack. Only a plot shows which. That's why EDA plots every distribution.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch09-exploratory-data-analysis#trade-offs-and-limits",
+     "label": "Ch 9: Trade-offs and Limits"
+    }
+   ]
+  },
+  {
+   "id": "e1-c09-2",
+   "chapter": 9,
+   "idea": "ch09",
+   "level": 2,
+   "type": "single",
+   "prompt": "Before modelling, you want to know whether a numeric feature separates the two target classes. Which view answers that best?",
+   "options": [
+    "A histogram of the feature across all rows",
+    "The feature's mean and standard deviation",
+    "The feature's distribution plotted separately for each class, as overlaid histograms or side-by-side box plots",
+    "A correlation matrix of all features"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Procedure 9.6 compares a numeric variable across the target. If the per-class distributions barely overlap, the feature separates the classes. A pooled histogram hides the classes, and a correlation matrix shows feature-to-feature relationships.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch09-exploratory-data-analysis#bivariate-analysis",
+     "label": "Ch 9: Bivariate Analysis"
+    }
+   ]
+  },
+  {
+   "id": "e1-c10-1",
+   "chapter": 10,
+   "idea": "ch10",
+   "level": 2,
+   "type": "single",
+   "prompt": "A team raises its model's ROC-AUC from 0.81 to 0.86. Revenue doesn't move. Which stage's failure mode does the chapter say this is?",
+   "options": [
+    "Data preparation: a leaked feature",
+    "Modelling: optimising the model metric without checking it maps to the business metric agreed at the start",
+    "Deployment: the model never reached production",
+    "Monitoring: the data drifted"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "The chapter's table names this as the modelling-stage failure. The team improved a metric nobody tied back to the business goal from stage 1. Go back to framing: what does a unit of this metric get the business?",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch10-data-science-lifecycle#why-projects-die-at-each-stage",
+     "label": "Ch 10: Why Projects Die at Each Stage"
+    }
+   ]
+  },
+  {
+   "id": "e1-c10-2",
+   "chapter": 10,
+   "idea": "ch10",
+   "level": 1,
+   "type": "single",
+   "prompt": "Which list gives the CRISP-DM stages in order?",
+   "options": [
+    "Data understanding, business understanding, modelling, data preparation, evaluation, deployment",
+    "Business understanding, data understanding, data preparation, modelling, evaluation, deployment",
+    "Business understanding, data preparation, modelling, deployment, evaluation, monitoring",
+    "Data collection, cleaning, modelling, deployment, monitoring, iteration"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "CRISP-DM runs business understanding, data understanding, data preparation, modelling, evaluation and deployment. The chapter's point is that it loops: any stage can send you back to an earlier one. TDSP adds more emphasis on monitoring and governance.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch10-data-science-lifecycle#exposition",
+     "label": "Ch 10: Exposition"
+    }
+   ]
+  },
+  {
+   "id": "e1-c11-1",
+   "chapter": 11,
+   "idea": "ch11",
+   "level": 1,
+   "type": "single",
+   "prompt": "A model scores 99% on training data and 72% on test data. What's the diagnosis, and a sensible first fix?",
+   "options": [
+    "High bias. Add features and train longer",
+    "High variance. Simplify or regularise the model, or get more data",
+    "Data leakage. Drop the most important feature",
+    "The test set is too small. Ignore the gap"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A large train-test gap is the signature of high variance (Procedure 11.4). The model has memorised the training data. Constrain it, or give it more data. High bias shows as both scores being low.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch11-supervised-learning-overview#the-bias-variance-trade-off",
+     "label": "Ch 11: The Bias-Variance Trade-Off"
+    }
+   ]
+  },
+  {
+   "id": "e1-c11-2",
+   "chapter": 11,
+   "idea": "ch11",
+   "level": 2,
+   "type": "single",
+   "prompt": "You multiply one feature by 1,000. Which model's predictions don't change?",
+   "options": [
+    "k-nearest neighbours",
+    "A support vector machine with an RBF kernel",
+    "A decision tree",
+    "Logistic regression with an L2 penalty"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A tree splits on thresholds. Scaling a feature moves the threshold with it, so the same rows land on the same side. Distance-based models and penalised models all depend on scale. That's why they need scaling and trees don't.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch11-supervised-learning-overview#tree-based-models",
+     "label": "Ch 11: Tree-Based Models"
+    }
+   ]
+  },
+  {
+   "id": "e1-c12-1",
+   "chapter": 12,
+   "idea": "ch12",
+   "level": 1,
+   "type": "single",
+   "prompt": "A single deep decision tree overfits badly. Which ensemble idea targets that problem directly?",
+   "options": [
+    "Boosting, because it reduces bias",
+    "Bagging, because averaging many trees trained on bootstrap samples reduces variance",
+    "Stacking, because a meta-model removes overfitting",
+    "None. Ensembles can't help an overfitting tree"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Overfitting is a variance problem. Bagging trains many deep trees on resampled data and averages them. Their individual errors partly cancel. Boosting mainly reduces bias, building on weak learners such as shallow trees.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch12-ensemble-methods#bagging-reducing-variance",
+     "label": "Ch 12: Bagging: Reducing Variance"
+    }
+   ]
+  },
+  {
+   "id": "e1-c12-2",
+   "chapter": 12,
+   "idea": "ch12",
+   "level": 2,
+   "type": "single",
+   "prompt": "In gradient boosting with squared-error loss, what does each new tree learn to predict?",
+   "options": [
+    "The original target, on a fresh bootstrap sample",
+    "The residuals of the ensemble so far, which are the negative gradient of the loss",
+    "The examples the previous tree got wrong, reweighted",
+    "The average prediction of all previous trees"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Each tree fits what the current ensemble still gets wrong. For squared error, the negative gradient of the loss is exactly the residual. Adding a scaled-down tree is one step of gradient descent in function space. Reweighting misclassified examples is AdaBoost's approach, and bootstrap samples are bagging.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch12-ensemble-methods#gradient-boosting-boosting-as-gradient-descent",
+     "label": "Ch 12: Gradient Boosting"
+    }
+   ]
+  },
+  {
+   "id": "e1-c13-1",
+   "chapter": 13,
+   "idea": "ch13",
+   "level": 1,
+   "type": "single",
+   "prompt": "Fraud is 1% of 5,000 transactions. You run plain 5-fold CV without stratification. What's the risk?",
+   "options": [
+    "None. 5-fold CV always balances the classes",
+    "Some folds may get very few fraud cases, so their scores are unstable or undefined",
+    "The model trains on the test fold",
+    "CV takes five times longer than a single split"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "There are only 50 fraud cases. Random folds can give one fold 4 and another 16. Metrics such as recall then swing wildly between folds. Stratified k-fold keeps the 1% rate in every fold (Procedure 13.2).",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch13-cross-validation-model-selection#stratified-k-fold",
+     "label": "Ch 13: Stratified k-Fold"
+    }
+   ]
+  },
+  {
+   "id": "e1-c13-2",
+   "chapter": 13,
+   "idea": "ch13",
+   "level": 2,
+   "type": "numeric",
+   "prompt": "You tune a model over a grid of 20 hyperparameter combinations with 5-fold CV, inside a 5-fold outer loop (nested CV). Counting only the fits inside the inner searches, how many models are trained?",
+   "options": [],
+   "answer": 500,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Each outer fold runs a full inner search: $20 \\times 5 = 100$ fits. Five outer folds give $5 \\times 100 = 500$. Refitting the best model on each outer training set adds 5 more. Nested CV is honest, and it's expensive.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch13-cross-validation-model-selection#nested-cross-validation",
+     "label": "Ch 13: Nested Cross-Validation"
+    }
+   ]
+  },
+  {
+   "id": "e1-c14-1",
+   "chapter": 14,
+   "idea": "ch14",
+   "level": 3,
+   "type": "numeric",
+   "prompt": "Hours are encoded as $(\\sin(2\\pi h/24), \\cos(2\\pi h/24))$. What is the straight-line distance between hour 23 and hour 1 in this space? Give 2 decimal places.",
+   "options": [],
+   "answer": 0.52,
+   "tolerance": 0.005,
+   "unit": "",
+   "explanation": "The two hours sit two hours apart on a 24-hour circle, an angle of $30^\\circ$. On a unit circle, the chord for angle $\\theta$ is $2\\sin(\\theta/2) = 2\\sin(15^\\circ) \\approx 0.518$. As raw numbers they'd be 22 apart. The circle puts them next to each other.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch14-feature-engineering#datetime-feature-extraction",
+     "label": "Ch 14: Datetime Feature Extraction"
+    }
+   ]
+  },
+  {
+   "id": "e1-c14-2",
+   "chapter": 14,
+   "idea": "ch14",
+   "level": 2,
+   "type": "single",
+   "prompt": "You replace a high-cardinality `store_id` with the mean target per store, computed on the whole dataset, then run 5-fold CV. What's wrong?",
+   "options": [
+    "Nothing. Target encoding is the right choice for high cardinality",
+    "The encoding used the labels of the validation folds, so the CV score is optimistic",
+    "Mean encoding loses the order of the stores",
+    "Target encoding only works for regression"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Each row's encoding includes its own label, and the labels of every fold. That's leakage. Compute the encoding out-of-fold, inside the pipeline, so validation rows never inform their own encoding (Procedure 14.2).",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch14-feature-engineering#categorical-feature-encoding",
+     "label": "Ch 14: Categorical Feature Encoding"
+    }
+   ]
+  },
+  {
+   "id": "e1-c15-1",
+   "chapter": 15,
+   "idea": "ch15",
+   "level": 2,
+   "type": "single",
+   "prompt": "Why can PCA throw away the direction that best predicts the target?",
+   "options": [
+    "PCA only keeps directions that are uncorrelated with the target",
+    "PCA ranks directions by variance and never looks at the target, so a low-variance direction that carries the signal can be dropped",
+    "PCA needs categorical features",
+    "PCA keeps only the first component"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "PCA is unsupervised. It keeps the directions of greatest variance. Variance and predictive value are different things. A small-variance direction can hold all the signal, and noisy columns can dominate the variance.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch15-feature-selection-dimensionality-reduction#feature-extraction-pca",
+     "label": "Ch 15: Feature Extraction: PCA"
+    }
+   ]
+  },
+  {
+   "id": "e1-c15-2",
+   "chapter": 15,
+   "idea": "ch15",
+   "level": 1,
+   "type": "single",
+   "prompt": "A t-SNE plot shows cluster A twice the size of cluster B, far from cluster C. What can you safely conclude?",
+   "options": [
+    "A has twice as many points as B",
+    "A and C are very different",
+    "Points near each other in the plot are probably similar. Sizes and gaps between clusters may mean nothing",
+    "The data has exactly three clusters"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "t-SNE preserves local neighbourhoods. It distorts cluster sizes and the distances between clusters, and it changes with perplexity. Use it to look, not to measure, and never as model input.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch15-feature-selection-dimensionality-reduction#t-sne-and-umap-visualisation-not-modelling-features",
+     "label": "Ch 15: t-SNE and UMAP"
+    }
+   ]
+  },
+  {
+   "id": "e1-c16-1",
+   "chapter": 16,
+   "idea": "ch16",
+   "level": 2,
+   "type": "numeric",
+   "prompt": "A classifier gives TP = 40, FP = 10, FN = 20 and TN = 930. What is its F1 score? Give 2 decimal places.",
+   "options": [],
+   "answer": 0.73,
+   "tolerance": 0.005,
+   "unit": "",
+   "explanation": "Precision $= 40/50 = 0.8$. Recall $= 40/60 \\approx 0.667$.\n\n$$F_1 = \\frac{2PR}{P + R} = \\frac{2 \\times 0.8 \\times 0.667}{1.467} \\approx 0.727$$\n\nAccuracy here is $970/1000 = 0.97$, which hides that a third of the positives were missed.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch16-model-evaluation#classification-metrics",
+     "label": "Ch 16: Classification Metrics"
+    }
+   ]
+  },
+  {
+   "id": "e1-c16-2",
+   "chapter": 16,
+   "idea": "ch16",
+   "level": 2,
+   "type": "single",
+   "prompt": "Among cases where your model predicts an 80% probability, only half turn out positive. Its ROC-AUC is 0.93. What's going on?",
+   "options": [
+    "The model is fine. ROC-AUC is high",
+    "The model ranks well but is overconfident. Recalibrate with Platt or isotonic scaling on held-out data",
+    "The threshold is too high",
+    "The test set is leaking"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "ROC-AUC measures ranking. Calibration measures whether the probabilities mean what they say. A model can rank cases well and still overstate them. If the probability drives a decision, fix it on data the model wasn't trained on (Procedure 16.4).",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch16-model-evaluation#calibration",
+     "label": "Ch 16: Calibration"
+    }
+   ]
+  },
+  {
+   "id": "e1-c17-1",
+   "chapter": 17,
+   "idea": "ch17",
+   "level": 2,
+   "type": "single",
+   "prompt": "After 200 tuning trials, your best cross-validated ROC-AUC is 0.91. What should you report as the model's expected performance?",
+   "options": [
+    "0.91. It's a cross-validated score",
+    "Its score on a test set that played no part in tuning, or a nested CV estimate",
+    "The average CV score across all 200 trials",
+    "0.91 minus the standard deviation across folds"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "You picked the best of 200 noisy scores, so the winner's CV score is biased upward. The validation folds have become part of the search. Report a number from data the search never saw: an untouched test set or nested CV.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch17-hyperparameter-optimization#the-validation-set-is-sacred",
+     "label": "Ch 17: The Validation Set Is Sacred"
+    }
+   ]
+  },
+  {
+   "id": "e1-c17-2",
+   "chapter": 17,
+   "idea": "ch17",
+   "level": 1,
+   "type": "numeric",
+   "prompt": "A grid has 3 values for each of 5 hyperparameters. Each combination is scored with 5-fold CV. How many model fits does the search run, before the final refit?",
+   "options": [],
+   "answer": 1215,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "$3^5 = 243$ combinations, times 5 folds, is $1{,}215$ fits. Add one more hyperparameter with 3 values and it's $3{,}645$. Grid cost grows exponentially with the number of hyperparameters.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch17-hyperparameter-optimization#search-strategies",
+     "label": "Ch 17: Search Strategies"
+    }
+   ]
+  },
+  {
+   "id": "e1-c18-1",
+   "chapter": 18,
+   "idea": "ch18",
+   "level": 2,
+   "type": "single",
+   "prompt": "Your features come in groups of highly correlated columns, and you expect many to be irrelevant. Which penalty suits this best?",
+   "options": [
+    "Ridge, because it keeps every feature",
+    "Lasso, because it zeroes the irrelevant ones",
+    "Elastic net, because it zeroes irrelevant features but shares weight across a correlated group",
+    "No penalty. Correlated features cancel out"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Lasso gives sparsity, but within a correlated group it keeps one column almost arbitrarily and drops the rest. Ridge shares weight across the group but zeroes nothing. Elastic net mixes the two penalties and gets both behaviours (Procedure 18.1).",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch18-regularization#elastic-net",
+     "label": "Ch 18: Elastic Net"
+    }
+   ]
+  },
+  {
+   "id": "e1-c18-2",
+   "chapter": 18,
+   "idea": "ch18",
+   "level": 1,
+   "type": "single",
+   "prompt": "You train with early stopping and a patience of 10 epochs. What happens?",
+   "options": [
+    "Training stops after 10 epochs",
+    "Training stops once validation loss hasn't improved for 10 epochs in a row, and the best weights so far are kept",
+    "Training stops once training loss stops falling",
+    "The learning rate halves every 10 epochs"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Early stopping watches validation loss. When it hasn't improved for `patience` epochs, training stops and the best checkpoint is used. Stopping before the model memorises the training data is a form of regularisation.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch18-regularization#early-stopping",
+     "label": "Ch 18: Early Stopping"
+    }
+   ]
+  },
+  {
+   "id": "e1-c19-1",
+   "chapter": 19,
+   "idea": "ch19",
+   "level": 1,
+   "type": "single",
+   "prompt": "You need to cluster GPS points of delivery stops. The groups have irregular shapes, you don't know how many there are, and some points are noise. Which algorithm fits best?",
+   "options": [
+    "K-means",
+    "A Gaussian mixture",
+    "DBSCAN",
+    "Agglomerative clustering with Ward linkage"
+   ],
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "DBSCAN finds dense regions of any shape, needs no K and labels points that belong nowhere as noise (`-1`). K-means and Gaussian mixtures assume convex blobs and a known K. Ward linkage also favours compact, similar-sized clusters.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch19-unsupervised-learning#dbscan",
+     "label": "Ch 19: DBSCAN"
+    }
+   ]
+  },
+  {
+   "id": "e1-c19-2",
+   "chapter": 19,
+   "idea": "ch19",
+   "level": 2,
+   "type": "single",
+   "prompt": "How does an isolation forest score a point as anomalous?",
+   "options": [
+    "By its distance to the nearest cluster centre",
+    "By how few random splits it takes to isolate the point: a shorter average path means more anomalous",
+    "By the density of its neighbourhood",
+    "By its reconstruction error"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Anomalies are few and different, so random splits separate them early. The score is the average path length to isolation across many random trees. Short paths mean anomalies (Procedure 19.3).",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch19-unsupervised-learning#isolation-forest",
+     "label": "Ch 19: Isolation Forest"
+    }
+   ]
+  },
+  {
+   "id": "e1-c20-1",
+   "chapter": 20,
+   "idea": "ch20",
+   "level": 1,
+   "type": "single",
+   "prompt": "An augmented Dickey-Fuller test on your series gives $p = 0.68$. What's the next step before fitting ARIMA?",
+   "options": [
+    "Fit ARIMA with $d = 0$. The series is stationary",
+    "Difference the series and test again",
+    "Remove the seasonality, then fit with $d = 0$",
+    "Drop the series. It can't be forecast"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "The ADF test's null hypothesis is a unit root, a non-stationary series. A $p$ of 0.68 doesn't reject it. Difference once and retest (Procedure 20.2). The number of differences you need becomes ARIMA's $d$.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch20-time-series#stationarity",
+     "label": "Ch 20: Stationarity"
+    }
+   ]
+  },
+  {
+   "id": "e1-c20-2",
+   "chapter": 20,
+   "idea": "ch20",
+   "level": 1,
+   "type": "single",
+   "prompt": "Why is shuffled k-fold cross-validation wrong for a forecasting model?",
+   "options": [
+    "It's too slow on long series",
+    "It trains on data from after the period it predicts, so the score is optimistic",
+    "It can't handle seasonality",
+    "It needs more than one series"
+   ],
+   "answer": 1,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Shuffling puts future rows in the training folds. The model then predicts the past with knowledge of the future, which never happens in production. Train on the past and test on the future (Procedure 20.1), with `TimeSeriesSplit` for CV.",
+   "refLinks": [
+    {
+     "href": "/books/classical-data-science/ch20-time-series#trade-offs-and-limits",
+     "label": "Ch 20: Trade-offs and Limits"
+    }
+   ]
+  }
+ ]
+}

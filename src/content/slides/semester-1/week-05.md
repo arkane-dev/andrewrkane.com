@@ -202,6 +202,16 @@ Note: The eighth encoding error landed on a plain-ASCII city name, so it was inv
 
 ---
 
+## Cleaning is a loop
+
+![A ring of four segments joined by arrows, running clockwise: Find, Understand, Decide, Validate. An arrow leads from Validate back to Find.](/books/classical-data-science/images/ch07/cleaning-loop.png)
+
+Find, understand, decide, validate. Then go round again: each fix can expose the next problem.
+
+Note: Chapter 7. Ties to the week 5 lab: the clean() function is one pass round this loop, written down.
+
+---
+
 ## Mental model
 
 > Data cleaning is defensive programming for a dataset.

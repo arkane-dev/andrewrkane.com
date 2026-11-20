@@ -144,6 +144,16 @@ Simple models: high bias, low variance. Flexible ones: the reverse.
 
 ---
 
+## The sigmoid
+
+![An S-shaped curve for z from minus 8 to 8. It sits near 0 on the left, rises steeply through 0.5 at z equals 0, and flattens near 1 on the right.](/books/classical-data-science/images/ch11/sigmoid-curve.png)
+
+Logistic regression squeezes a linear score into a probability between 0 and 1.
+
+Note: Chapter 11. At z = 0 the probability is 0.5. The threshold discussion in week 12 starts here.
+
+---
+
 ## Trees, neighbours and Naive Bayes
 
 - **Decision trees:** readable, no scaling needed, high variance when deep.

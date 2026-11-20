@@ -34,6 +34,16 @@ Trees split on thresholds. They need no scaling.
 
 ---
 
+## A log transform
+
+![Two histograms of the same incomes. Left, raw income: a tall peak below 50,000 and a long right tail that reaches past 350,000. The mean line sits to the right of the median line. Right, log1p of income: a roughly symmetric bell shape between about 8.5 and 13. The mean and median lines overlap at about 10.5.](/books/classical-data-science/images/ch14/log-transform.png)
+
+A long right tail becomes close to symmetric. Linear models fit it better.
+
+Note: Chapter 14. Use log1p when the column can be zero.
+
+---
+
 ## Encoding categories
 
 | Encoding | Use for | Watch out |
@@ -52,6 +62,16 @@ Trees split on thresholds. They need no scaling.
 - Map cycles onto a circle:
 
 $$x_{\sin} = \sin\left(\frac{2\pi h}{24}\right) \qquad x_{\cos} = \cos\left(\frac{2\pi h}{24}\right)$$
+
+---
+
+## Hours on a circle
+
+![Two plots of the 24 hours of the day. Left, raw hour: the points sit in a straight row from 0 to 23, so 23 and 0 are at opposite ends. Right, hour_cos against hour_sin: the points form a circle like a clock face, and 23 sits next to 0.](/books/classical-data-science/images/ch14/cyclical-encoding.png)
+
+As raw numbers, 23 and 0 sit at opposite ends. As sine and cosine, they sit side by side.
+
+Note: Chapter 14. The week 11 lab asks learners to check this, not assume it.
 
 ---
 
@@ -153,6 +173,16 @@ Kernel PCA handles non-linear structure. It's a different tool, not an upgrade.
 - Preserve local neighbourhoods, so clusters show up.
 - Cluster sizes and gaps between clusters can mislead.
 - Don't use them as model inputs.
+
+---
+
+## PCA and UMAP on the same data
+
+![Two scatter plots of three coloured clusters. Left, PCA, silhouette 0.007: one cluster sits apart at the bottom, but the other two overlap in a single cloud at the top. Right, UMAP, silhouette 0.077: the points spread into thin curved strands. Each strand is mostly one colour, but strands from all three clusters wind around each other.](/books/classical-data-science/images/ch15/pca-vs-umap-smear.png)
+
+One noisy column dominates the variance. PCA chases it and merges two of the three clusters. UMAP recovers part of the structure, not all of it.
+
+Note: Chapter 15. Silhouette 0.007 for PCA, 0.077 for UMAP: better, but partial. Default t-SNE scores 0.003, worse than PCA. With perplexity 12 it reaches 0.107. Settings matter as much as the method.
 
 ---
 

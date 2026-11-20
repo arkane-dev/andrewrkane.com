@@ -111,6 +111,16 @@ $$\mathbf{v} \leftarrow \beta \mathbf{v} + (1-\beta)\nabla f(\mathbf{w}), \qquad
 
 ---
 
+## A loss surface with two dips
+
+![A 3D surface shaped like a bowl with two dips in its floor. The deeper dip is on the left. A shallower dip sits to its right, with a low ridge between them.](/books/classical-data-science/images/ch04/loss-surface-nonconvex.png)
+
+Gradient descent rolls into the dip nearest its start. On a non-convex surface, the start decides the answer.
+
+Note: Chapter 4. This is why random restarts and momentum exist.
+
+---
+
 ## Worked example, stage 1: a parabola
 
 $f(x) = x^2$, starting at $x = 3$, with $\alpha = 0.2$.

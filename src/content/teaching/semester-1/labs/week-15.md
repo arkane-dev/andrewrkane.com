@@ -30,6 +30,8 @@ co2 = co2.resample("MS").mean().interpolate()  # 59 weeks are missing. Monthly m
 6. Fit Holt-Winters exponential smoothing as well.
 7. Build two naive baselines: repeat the last value, and repeat last year's value for the same month.
 8. Forecast the test period with all four. Report MAE and MASE (Procedure 20.4). Which models beat the seasonal naive forecast?
+
+   MASE isn't in the chapter. It divides your forecast's MAE by the MAE of a one-step naive forecast on the training data. Under 1 means your errors are smaller than that baseline's. Hyndman and Koehler (2006), on the extended reading list, introduced it.
 9. Plot the SARIMA forecast with its 95% interval. How wide is the interval at one month and at four years?
 
 ## Deliverable

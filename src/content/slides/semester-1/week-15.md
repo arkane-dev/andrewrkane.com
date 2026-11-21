@@ -73,7 +73,7 @@ SARIMA adds the same three for the seasonal period.
 - Never shuffle. Train on the past, test on the future.
 - Use `TimeSeriesSplit` for cross-validation (Chapter 13).
 - **Always compare with a naive baseline:** repeat the last value, or last season's value.
-- MAPE breaks near zero. MASE scales errors by the naive forecast's.
+- MAPE breaks near zero.
 
 ---
 

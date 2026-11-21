@@ -2,10 +2,12 @@
 	A week's slide deck. One slide at a time on a 16:9 stage that scales with its width.
 	Keys: → ↓ Space PageDown next · ← ↑ Shift+Space PageUp back · Home/End · F fullscreen · N notes.
 	Buttons and swipe do the same. The URL hash (#3) holds the slide, so any slide can be linked.
+	Printing gives one 16:9 page per slide (save as PDF to present offline). "Print handout" gives
+	A4 pages in black on white, one slide per page with its speaker notes underneath.
 -->
 <script lang="ts">
 	import 'katex/dist/katex.min.css';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { NeonSign } from '@cyberpunk-apps/neondeck';
 	import Seo from '#lib/components/Seo.svelte';
 
@@ -17,6 +19,7 @@
 	let i = $state(0);
 	let notes = $state(false);
 	let full = $state(false);
+	let handout = $state(false);
 	let root: HTMLElement;
 	let stage: HTMLElement;
 
@@ -49,6 +52,13 @@
 		else root.requestFullscreen?.().catch(() => {});
 	}
 
+	// The browser's print dialog prints every slide. A handout adds the notes and drops the dark background.
+	async function printDeck(withNotes: boolean) {
+		handout = withNotes;
+		await tick();
+		window.print();
+	}
+
 	// Swipe left or right on touch screens.
 	let x0: number | null = null;
 	const down = (e: PointerEvent) => (x0 = e.pointerType === 'touch' ? e.clientX : null);
@@ -66,12 +76,15 @@
 		};
 		fromHash();
 		const fs = () => (full = !!document.fullscreenElement);
+		const after = () => (handout = false);
 		window.addEventListener('hashchange', fromHash);
+		window.addEventListener('afterprint', after);
 		document.addEventListener('fullscreenchange', fs);
 		stage.addEventListener('pointerdown', down);
 		stage.addEventListener('pointerup', up);
 		return () => {
 			window.removeEventListener('hashchange', fromHash);
+			window.removeEventListener('afterprint', after);
 			document.removeEventListener('fullscreenchange', fs);
 			stage.removeEventListener('pointerdown', down);
 			stage.removeEventListener('pointerup', up);
@@ -91,10 +104,10 @@
 		<a href="/teaching">/teaching</a> / <a href="/teaching/{semester.slug}">Semester {semester.n}</a> / <span>Week {week.n} slides</span>
 	</nav>
 
-	<div class="deck" class:full bind:this={root} role="region" aria-roledescription="slide deck" aria-label="Week {week.n}: {deck.title}">
+	<div class="deck" class:full class:handout bind:this={root} role="region" aria-roledescription="slide deck" aria-label="Week {week.n}: {deck.title}">
 		<div class="stage" bind:this={stage}>
 			<!-- Title slide -->
-			<section class="slide title-slide" hidden={i !== 0} aria-roledescription="slide" aria-label="1 of {total}: {deck.title}">
+			<div class="sheet"><section class="slide title-slide" hidden={i !== 0} aria-roledescription="slide" aria-label="1 of {total}: {deck.title}">
 				<div class="sign"><NeonSign text={meta.zh ?? ''} label={meta.title} caption="VOL {meta.volume}" tone={meta.tone} size="2.6em" /></div>
 				<div>
 					<p class="kicker nd-mono">Semester {semester.n} · Week {pad(week.n)}</p>
@@ -104,17 +117,20 @@
 					</ul>
 					{#if week.note}<p class="note-tag nd-mono">+ {week.note}</p>{/if}
 				</div>
-			</section>
+			</section></div>
 
-			<!-- The deck's slides -->
+			<!-- The deck's slides. Notes sit beside each slide for the printed handout only. -->
 			{#each deck.slides as s, k (k)}
-				<section class="slide" class:section={s.kind === 'section'} hidden={i !== k + 1} aria-roledescription="slide" aria-label="{k + 2} of {total}: {s.title}">
-					<div class="body">{@html s.html}</div>
-				</section>
+				<div class="sheet">
+					<section class="slide" class:section={s.kind === 'section'} hidden={i !== k + 1} aria-roledescription="slide" aria-label="{k + 2} of {total}: {s.title}">
+						<div class="body">{@html s.html}</div>
+					</section>
+					{#if s.notes}<div class="pnotes" aria-hidden="true"><p class="nd-label">Notes · slide {k + 2}</p>{@html s.notes}</div>{/if}
+				</div>
 			{/each}
 
 			<!-- Wrap-up slide -->
-			<section class="slide" hidden={i !== total - 1} aria-roledescription="slide" aria-label="{total} of {total}: This week">
+			<div class="sheet"><section class="slide" hidden={i !== total - 1} aria-roledescription="slide" aria-label="{total} of {total}: This week">
 				<div class="body">
 					<h2>This week</h2>
 					<ol class="todo">
@@ -124,11 +140,11 @@
 						{#each chapters as c (c.n)}
 							{#if c.quiz}<li>Take the <a href={c.quiz}>Chapter {c.n} quiz</a>.</li>{/if}
 						{/each}
-						<li>Run the notebooks: {#each chapters as c, j (c.n)}{#if j}, {/if}<a href={c.notebooks} target="_blank" rel="external noopener">Chapter {c.n}<span class="visually-hidden"> (opens in a new tab)</span></a>{/each}.</li>
+						<li>Run the notebooks: {#each chapters as c, j (c.n)}{#if j}, {/if}<a href={c.notebooks} target="_blank" rel="external noopener">Chapter {c.n}<span class="visually-hidden">{' '}(opens in a new tab)</span></a>{/each}.</li>
 						<li>Optional: the <a href="/teaching/{semester.slug}">further reading</a> for week {week.n}.</li>
 					</ol>
 				</div>
-			</section>
+			</section></div>
 		</div>
 
 		<div class="progress" aria-hidden="true"><span style:width="{((i + 1) / total) * 100}%"></span></div>
@@ -140,6 +156,8 @@
 			<span class="spacer"></span>
 			<button onclick={() => (notes = !notes)} aria-pressed={notes}>Notes</button>
 			<button onclick={toggleFull} aria-pressed={full}>{full ? 'Exit full screen' : 'Full screen'}</button>
+			<button onclick={() => printDeck(false)}>Save as PDF</button>
+			<button onclick={() => printDeck(true)}>Print handout</button>
 		</div>
 
 		{#if notes}
@@ -151,7 +169,7 @@
 		<p class="visually-hidden" aria-live="polite">Slide {i + 1} of {total}: {label}</p>
 	</div>
 
-	<p class="help nd-meta">Keys: → or Space next · ← back · Home/End · F full screen · N notes. Swipe on touch screens.</p>
+	<p class="help nd-meta">Keys: → or Space next · ← back · Home/End · F full screen · N notes. Swipe on touch screens. "Save as PDF" opens the print dialog with one slide per page: choose "Save as PDF" as the printer. "Print handout" adds the speaker notes, in black on white.</p>
 
 	<nav class="weeks nd-meta" aria-label="Other weeks">
 		{#if prevWeek}<a href="/teaching/{semester.slug}/slides/{prevWeek}">← Week {prevWeek} slides</a>{/if}
@@ -244,8 +262,11 @@
 	.deck.full .stage { width: min(100%, calc((100vh - 120px) * 16 / 9)); margin: 0 auto; }
 	.deck.full .progress, .deck.full .controls, .deck.full .notes { width: min(100%, calc((100vh - 120px) * 16 / 9)); margin-inline: auto; }
 
+	.sheet { display: contents; }
+	.pnotes { display: none; }
+
 	/* Phones: no fixed ratio. Text sizes come from the page, not the stage width. */
-	@media (max-width: 720px) {
+	@media screen and (max-width: 720px) {
 		.deck:not(.full) .stage { aspect-ratio: auto; min-height: 70vh; }
 		.deck:not(.full) .slide { position: relative; inset: auto; padding: var(--nd-space-6) var(--nd-space-5); font-size: var(--nd-text-md); }
 		.deck:not(.full) .slide[hidden] { display: none; }
@@ -256,6 +277,44 @@
 		.deck:not(.full) .title-slide { flex-direction: column; align-items: flex-start; }
 		.deck:not(.full) .section .body :global(p) { font-size: var(--nd-text-lg); }
 	}
+	/* Print: every slide on its own 16:9 page (10 × 5.625 in), in the screen colours. */
+	@page deck { size: 254mm 142.875mm; margin: 0; }
+	@page handout { size: A4 portrait; margin: 0; }
+	@media print {
+		:global(header.topbar), :global(aside.rail), :global(footer.statusbar), :global(footer.site-footer),
+		.crumbs, .progress, .controls, .notes, .help, .weeks, .deck > .visually-hidden { display: none !important; }
+		:global(html), :global(body), :global(main) { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+		/* The site shell is a grid with rows and columns for the hidden bars. Flatten it so each slide starts at the page's top left. */
+		:global(.nd-shell) { display: block !important; }
+		.content { max-width: none; margin: 0; padding: 0; }
+		.deck { background: none; }
+		.stage { aspect-ratio: auto; border: 0; overflow: visible; background: none; }
+		.sheet { display: block; page: deck; break-after: page; }
+		.sheet:last-child { break-after: auto; }
+		.slide, .slide[hidden] {
+			display: block; position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; box-sizing: border-box;
+			background:
+				linear-gradient(135deg, color-mix(in srgb, var(--nd-accent) 6%, transparent), transparent 40%),
+				var(--nd-surface-1);
+			-webkit-print-color-adjust: exact; print-color-adjust: exact;
+		}
+		.title-slide, .title-slide[hidden], .section, .section[hidden] { display: flex; }
+
+		/* Handout: A4, black on white, notes under each slide. */
+		.handout {
+			--nd-bg: #fff; --nd-surface-1: #fff; --nd-text: #000; --nd-text-dim: #333; --nd-text-mute: #555;
+			--nd-accent: #8a0050; --nd-accent-2: #00576b; --nd-line: #999;
+		}
+		/* The margin sits inside each sheet: the page margin would show the site's dark canvas.
+		   Each sheet is the size container, so slide text scales to the slide, not the page. */
+		.handout .sheet { page: handout; box-sizing: border-box; height: 297mm; padding: 14mm; background: #fff; overflow: hidden; container-type: inline-size; }
+		.handout .slide { background: #fff; border: 1px solid #999; }
+		.handout .title-slide .sign { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+		.handout .pnotes { display: block; margin-top: 6mm; font-size: 11pt; line-height: 1.45; color: #000; }
+		.handout .pnotes .nd-label { margin: 0 0 2mm; color: #555; }
+		.handout .pnotes :global(p) { margin: 0 0 2mm; }
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.progress span { transition: none; }
 	}

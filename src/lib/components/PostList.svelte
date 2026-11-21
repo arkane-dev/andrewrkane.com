@@ -12,7 +12,7 @@
 			<time class="nd-mono" datetime={p.date}>{p.date}</time>
 			<div class="main">
 				{#if p.url}
-					<a href={p.url} target="_blank" rel="external noopener">{p.title}<span class="sr-only"> (on {p.publisher}, opens in a new tab)</span></a>
+					<a href={p.url} target="_blank" rel="external noopener">{p.title}<span class="sr-only">{' '}(on {p.publisher}, opens in a new tab)</span></a>
 				{:else}
 					<a href="/blog/{p.slug}">{p.title}</a>
 				{/if}

@@ -2,7 +2,7 @@
 title: Instructor guide
 description: How to run Semester 1. A session plan, what to watch for each week, and how to run the exam and mark the capstone.
 zh: 教师指南
-order: 5
+order: 6
 ---
 
 This guide is for anyone teaching Semester 1: a university module, a company training cohort or a study group. Everything the learners use is free and on this site.

@@ -38,7 +38,10 @@ const slugify = (s: string) =>
 /** Render, then give h2/h3 headings ids so the page can link to them. */
 async function render(md: string): Promise<string> {
 	const html = await renderRich(md);
-	return html.replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, inner) => `<h${n} id="${slugify(inner)}">${inner}</h${n}>`);
+	// Wide tables scroll sideways on phones, so they take keyboard focus to be scrollable without a mouse.
+	return html
+		.replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, inner) => `<h${n} id="${slugify(inner)}">${inner}</h${n}>`)
+		.replace(/<table>/g, '<table tabindex="0">');
 }
 
 export const docList = (semester: string) =>

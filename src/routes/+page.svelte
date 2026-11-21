@@ -68,7 +68,7 @@
 			<SectionHeader index="05" zh="工具" title="Tools" level={3} />
 			{#each tools as t (t.slug)}
 				{@const newTab = t.status !== 'idea' && t.kind !== 'desktop'}
-				<a class="line" href={t.status === 'idea' && t.project ? `/projects/${t.project}` : t.href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}><b>{t.name}</b>{#if newTab}<span class="visually-hidden"> (opens in a new tab)</span>{/if}<span>{t.summary}</span><StatusTag status={t.status} /></a>
+				<a class="line" href={t.status === 'idea' && t.project ? `/projects/${t.project}` : t.href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}><b>{t.name}</b>{#if newTab}<span class="visually-hidden">{' '}(opens in a new tab)</span>{/if}<span>{t.summary}</span><StatusTag status={t.status} /></a>
 			{/each}
 		</div>
 		<div>

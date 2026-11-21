@@ -76,7 +76,7 @@ Check these before anyone reads the work. A submission that fails one goes back 
 
 **In a class**, your instructor marks the final against the rubric and gives written feedback per criterion. Peer review of milestones is encouraged. It doesn't replace the instructor's mark.
 
-**Studying alone**, mark your own work against the rubric. Be strict: "meets" means every item in that cell is there. Then ask someone else to run your repository from a fresh clone. Swapping projects with another learner works well.
+**Studying alone**, mark your own work against the rubric. Be strict: "meets" means every item in that cell is there. The [worked example](/teaching/semester-1/worked-example) shows a full capstone marked this way. Then ask someone else to run your repository from a fresh clone. Swapping projects with another learner works well.
 
 If a criterion is at **not yet**, fix it and resubmit once.
 

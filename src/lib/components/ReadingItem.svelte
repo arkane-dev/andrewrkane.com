@@ -9,7 +9,7 @@
 <li class="item" class:compact>
 	<p class="cite">
 		{#if item.url}
-			<a href={item.url} target="_blank" rel="external noopener"><Cite text={item.cite} /><span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+			<a href={item.url} target="_blank" rel="external noopener"><Cite text={item.cite} /><span class="visually-hidden">{' '}(opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
 		{:else}
 			<Cite text={item.cite} />
 		{/if}
@@ -17,8 +17,8 @@
 	<p class="note">{item.note}</p>
 	{#if item.buy}
 		<p class="buy nd-meta">
-			{#if item.url}<a href={item.url} target="_blank" rel="external noopener">Free online<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a><span class="sep" aria-hidden="true">·</span>{/if}
-			<a href={item.buy} target="_blank" rel="external sponsored noopener">Buy on Amazon<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+			{#if item.url}<a href={item.url} target="_blank" rel="external noopener">Free online<span class="visually-hidden">{' '}(opens in a new tab)</span> <span aria-hidden="true">↗</span></a><span class="sep" aria-hidden="true">·</span>{/if}
+			<a href={item.buy} target="_blank" rel="external sponsored noopener">Buy on Amazon<span class="visually-hidden">{' '}(opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
 			<span class="paid">(paid link)</span>
 		</p>
 	{/if}

@@ -31,7 +31,7 @@
 				{#if data.slides}<a href="/teaching/{semester.slug}/slides/{lab.week}">slides</a>{/if}
 				{#each chapters as c (c.n)}
 					{#if c.quiz}<a href={c.quiz}>ch {c.n} quiz</a>{/if}
-					<a href={c.notebooks} target="_blank" rel="external noopener">ch {c.n} notebook<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+					<a href={c.notebooks} target="_blank" rel="external noopener">ch {c.n} notebook<span class="visually-hidden">{' '}(opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
 				{/each}
 			</dd>
 		</div>

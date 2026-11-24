@@ -36,7 +36,7 @@ The [exam](/teaching/semester-1/exam) has 40 questions across all 20 chapters. N
 
 Take it after week 15, once every quiz is at 80% or more.
 
-The exam runs in your browser, so its answers are in the page. That's fine for self-study. A class that needs a supervised exam should run it in a supervised room, or use an instructor-held question set.
+The exam runs in your browser, so its answers are in the page. That's fine for self-study. A class that needs a supervised exam should run it in a supervised room, or write its own paper from the chapter exercises.
 
 ## Capstone project
 

@@ -2,7 +2,7 @@
 title: Datasets
 description: Every dataset Semester 1 uses, with its source, size, license and how to load it. All checked on 20 November 2026.
 zh: 数据集
-order: 5
+order: 6
 ---
 
 Every lab loads its data with one line of code. Nothing needs an account or a manual download. Each link and loader on this page was checked on 20 November 2026.

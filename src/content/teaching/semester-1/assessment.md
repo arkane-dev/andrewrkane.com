@@ -5,7 +5,7 @@ zh: 评估
 order: 2
 ---
 
-Semester 1 has three kinds of assessment. Quizzes and the exam check what you know. The capstone checks what you can do. Labs are practice and aren't graded.
+Semester 1 has three kinds of assessment. Quizzes and the exam check what you know. The capstone checks what you can do. Labs and the research challenge are practice and aren't graded.
 
 | Part | What it checks | Pass mark | Retakes |
 |---|---|---|---|
@@ -13,6 +13,7 @@ Semester 1 has three kinds of assessment. Quizzes and the exam check what you kn
 | End-of-semester exam | Knowledge across the whole volume | 80% | One attempt per sitting |
 | Capstone project | Applying the whole volume to a real problem | Meets the standard on every rubric criterion | One resubmission |
 | Labs | Practice | Not graded | Not needed |
+| Research challenge | Researching and teaching one metric, in pairs | Not graded | Not needed |
 
 To pass the semester, you need all three: every quiz, the exam and the capstone.
 
@@ -56,3 +57,7 @@ A lab is done when:
 | It runs | Runs top to bottom from the raw download | Needs manual steps or fails |
 | It meets the checklist | Every "Done when" item is met | Items missing |
 | It explains | Each result has a sentence saying what it means | Numbers without interpretation |
+
+## Research challenge
+
+In weeks 11 and 12, you and a partner research one evaluation metric the book doesn't cover, build it from scratch and teach it to the class in five minutes. The [challenge page](/teaching/semester-1/research-challenge) has the menu and the checklist. Like a lab, it's **done** or **not yet**.

@@ -42,6 +42,8 @@ Check the license allows your use, and record it in your README.
 | Week 12 | Model report | At least three model families compared under identical CV, a tuned best model, the metric choice and threshold from your costs | 12 to 16 |
 | Week 15 | Final | Notebook, report and a five-minute talk | All |
 
+In week 10, part of the session goes to a modelling plan: your CV scheme, metric, baseline and models. It isn't handed in. It becomes the start of the model report.
+
 Each milestone gets feedback, not a grade. Only the final submission is marked. Use the feedback: it's the cheapest way to get to **meets**.
 
 ## The final submission

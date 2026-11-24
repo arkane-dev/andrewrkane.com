@@ -49,6 +49,6 @@ A notebook with the curves, the profit sweep, the calibration plots and the reco
 
 Your capstone model report is due this week. See the [capstone brief](/teaching/semester-1/capstone).
 
-## Beyond the book
+## Research challenge
 
-Andrew's extra material for this week goes here.
+The [research challenge](/teaching/semester-1/research-challenge) talks are in this week's session. Bring your metric card, your notebook and your slides. The talks take the lab's slot in the session, so work through this lab in your own time.

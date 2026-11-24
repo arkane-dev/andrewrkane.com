@@ -50,7 +50,7 @@ export const semesters: Semester[] = [
 		status: 'live',
 		weeks: weeks(
 			[[1, 2], [3], [4], [5], [6, 7], [8], [9], [10, 11], [12], [13], [14, 15], [16], [17, 18], [19], [20]],
-			{ 1: 'Course introduction' },
+			{ 1: 'Course introduction', 10: 'Capstone modelling plan', 11: 'Research challenge starts', 12: 'Research challenge talks' },
 			outcomesVol1,
 			milestonesVol1
 		),

@@ -136,11 +136,18 @@ Note: Use this to push back on "nested is always much lower". The size of the ga
 
 ---
 
-# Beyond the book
+## Capstone: your modelling plan
 
-Extra material for this week.
+The last 45 minutes are for your capstone. Write one page:
 
-Note: TODO (Andrew): this week has room for content from outside the book. Add those slides here once the material is ready. See BACKLOG.md section 8, "Priority: weeks 10 and 12".
+1. **CV scheme.** Stratified, grouped or time-based? What could leak?
+2. **Main metric.** From your error costs. Plus one to report alongside.
+3. **Baseline.** The dummy score and your rule. What must a model beat?
+4. **Models.** Three families, and what you'll tune in each.
+
+Give a reason for each. The model report is due in week 12.
+
+Note: Walk the room. The common gaps: a random split on data with repeat customers or dates, and a metric picked from habit (F1, accuracy) instead of the costs. Ask each pair "what would leak if you split at random?" The plan isn't marked. It becomes the opening of the model report.
 
 ---
 

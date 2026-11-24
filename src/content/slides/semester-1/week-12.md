@@ -141,11 +141,30 @@ Even on easy data, the default isn't automatically optimal.
 
 ---
 
-# Beyond the book
+## Beyond the book: other questions, other metrics
 
-Extra material for this week.
+| Question | Metrics |
+|---|---|
+| Has the data drifted? | PSI, KL, Jensen-Shannon, Wasserstein |
+| How good is a language model? | Perplexity |
+| What breaks when we swap models? | Flip rate, negative flip rate |
+| Better than accuracy and F1? | MCC, Cohen's kappa, calibration error |
+| Rankings and intervals? | NDCG, pinball loss, coverage |
+| Is it fair across groups? | Demographic parity, equalised odds |
 
-Note: TODO (Andrew): this week has room for content from outside the book. Add those slides here once the material is ready. See BACKLOG.md section 8, "Priority: weeks 10 and 12".
+Note: Chapter 16 grades one classifier against known labels. Use this as the frame for the talks. Each row is a question a stakeholder might ask that precision and recall can't answer. Point out the links back: perplexity is exp(cross-entropy) from Chapter 5, and the fairness gaps are this chapter's rates computed per group.
+
+---
+
+## Research challenge talks
+
+- Five minutes per pair. Three or four slides.
+- What the metric is for, the demo, the failure case.
+- End with when to use it instead of a Chapter 16 metric.
+
+Listen for one thing: when would **your** capstone need this metric?
+
+Note: Keep time strictly. A visible timer helps. After each talk, ask the class one question: "When would you use this instead of F1 or ROC-AUC?" Mark each pair done or not yet against the checklist on the challenge page.
 
 ---
 

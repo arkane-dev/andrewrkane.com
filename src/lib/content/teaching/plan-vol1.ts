@@ -52,7 +52,8 @@ export const outcomesVol1: Record<number, string[]> = {
 	10: [
 		'Explain why one train/test split gives a noisy, sometimes optimistic score.',
 		'Choose k-fold, stratified, grouped or time-series CV for a dataset, and justify it.',
-		'Run nested CV and explain why a tuned CV score is optimistic.'
+		'Run nested CV and explain why a tuned CV score is optimistic.',
+		'Write a capstone modelling plan: the CV scheme, the main metric and the baseline, each with a reason.'
 	],
 	11: [
 		'Engineer numeric, categorical, datetime and cyclic features inside a leakage-safe pipeline.',
@@ -62,7 +63,8 @@ export const outcomesVol1: Record<number, string[]> = {
 	12: [
 		'Compute precision, recall, F1, ROC-AUC and PR-AUC from predictions, and choose one from error costs.',
 		'Pick a decision threshold from a cost matrix instead of using 0.5.',
-		'Check calibration and fix it with Platt or isotonic scaling.'
+		'Check calibration and fix it with Platt or isotonic scaling.',
+		'Research an evaluation metric beyond the chapter, build it from scratch and show an input where it misleads.'
 	],
 	13: [
 		'Run grid, random and Bayesian (Optuna) searches on the same budget and compare them.',

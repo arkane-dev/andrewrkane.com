@@ -220,6 +220,18 @@ Note: Good discussion point: PCA is unsupervised. It never looks at the target, 
 
 ---
 
+## Next week: the research challenge
+
+- In pairs, pick one metric the book doesn't cover. Each metric goes once.
+- Build it from scratch, find where it misleads, write a one-page card.
+- Teach it to the class in five minutes, in week 12.
+
+The menu and the checklist are on the [research challenge](/teaching/semester-1/research-challenge) page.
+
+Note: Have pairs claim metrics before they leave, on a shared list. Fourteen metrics are on the menu. If there are more pairs than metrics, let two pairs take the same metric on different data, or split the talks over two rooms.
+
+---
+
 ## Mental model
 
 - Feature engineering fills the toolbox.

@@ -44,3 +44,7 @@ A notebook with a results table (feature set, model, test RMSE) and a paragraph 
 ## Stretch
 
 Engineer lag features of past demand, such as the same hour yesterday. Be careful: at prediction time, which lags would you know?
+
+## Research challenge
+
+The [research challenge](/teaching/semester-1/research-challenge) starts this week. Form a pair and claim a metric from the menu before you leave. The talks are in week 12.

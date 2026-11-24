@@ -2,7 +2,7 @@
 title: Instructor guide
 description: How to run Semester 1. A session plan, what to watch for each week, and how to run the exam and mark the capstone.
 zh: 教师指南
-order: 6
+order: 7
 ---
 
 This guide is for anyone teaching Semester 1: a university module, a company training cohort or a study group. Everything the learners use is free and on this site.
@@ -55,17 +55,27 @@ What learners usually get wrong, and what to watch in the lab.
 
 **Week 9. Ensembles.** Learners expect boosting to win by a lot. It often wins by a little. Use the timing column to talk about cost. Impurity-based and permutation importance disagree, and that disagreement is worth ten minutes.
 
-**Week 10. Cross-validation.** The 50-seed plot is the moment the week lands. Show one learner's plot on the screen. Nested CV is the hardest code in the semester. Have a working version ready to share. This week has room for extra material beyond the book.
+**Week 10. Cross-validation.** The 50-seed plot is the moment the week lands. Show one learner's plot on the screen. Nested CV is the hardest code in the semester. Have a working version ready to share. Keep the last 45 minutes for the capstone modelling plan (see the lab). Check every plan for a split that could leak.
 
-**Week 11. Features and selection.** Cyclic encoding needs a picture: hours on a circle. The leak to watch is `casual` and `registered`, which add up to the target. The lab drops them. Ask why.
+**Week 11. Features and selection.** Cyclic encoding needs a picture: hours on a circle. The leak to watch is `casual` and `registered`, which add up to the target. The lab drops them. Ask why. Launch the [research challenge](#the-research-challenge) at the end of the session.
 
-**Week 12. Evaluation.** Learners default to F1. The point of the week is that the threshold comes from money, not from a metric. Have them say the profit number out loud. This week has room for extra material beyond the book.
+**Week 12. Evaluation.** Learners default to F1. The point of the week is that the threshold comes from money, not from a metric. Have them say the profit number out loud. The research challenge talks take the lab slot. Learners do the lab in their own time.
 
 **Week 13. Tuning and regularisation.** Optuna's per-trial overhead surprises people. Its advantage is fewer trials, not faster ones. Learning curves are often misread. Ask for a diagnosis in words.
 
 **Week 14. Unsupervised learning.** Learners trust the silhouette score too much. The Dry Bean lab lets them check it against hidden labels. In the anomaly task, watch for anyone using the labels to fit.
 
 **Week 15. Time series.** Random splits creep back in. Check the split first. The naive baselines are the lesson. A model that loses to them isn't a failure. Shipping it would be. Use the end of the session to wrap up the semester and the capstone.
+
+## The research challenge
+
+The [research challenge](/teaching/semester-1/research-challenge) runs over weeks 11 and 12. Pairs research one metric from beyond the book and teach it to the class.
+
+- **Week 11.** At the end of the session, pairs claim metrics on a shared list. Each metric goes once. There are 14 on the menu. With more pairs than that, let two pairs share a metric on different data.
+- **Week 12.** The talks take the lab slot: five minutes each, plus a minute for a question. Fifteen pairs fill about 90 minutes. For a larger class, split into two rooms.
+- **Marking.** Done or not yet, against the checklist on the challenge page. It isn't graded. Read the cards after the session. The failure case is where most pairs fall short: "it can mislead" isn't enough without a concrete input.
+
+A strong talk makes the class able to say when to use the metric. After each one, ask: "When would you use this instead of F1 or ROC-AUC?"
 
 ## The quizzes
 

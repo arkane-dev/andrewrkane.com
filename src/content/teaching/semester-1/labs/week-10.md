@@ -41,6 +41,19 @@ The seed-variance plot, a table of every estimate from tasks 3 to 6, and a recom
 - The nested CV score is reported next to the tuned CV score.
 - The model comparison uses identical folds.
 
-## Beyond the book
+## Capstone: your modelling plan
 
-Andrew's extra material for this week goes here.
+The last 45 minutes of this week's session are for your capstone. Chapter 13 is short, so use the reading time you save to finish the lab.
+
+Plan the modelling before you write any model code. Your model report is due in week 12.
+
+Write one page that answers four questions. Give a reason for each.
+
+1. **The CV scheme.** Plain, stratified, grouped or time-based k-fold? How many folds? Is there anything in your data, such as repeat customers or dates, that would let a random split leak?
+2. **The main metric.** Which one, and how does it follow from the error costs in your proposal? Name a second metric you'll report alongside it.
+3. **The baseline.** Your dummy score from the data report, and your rule baseline from the proposal. What does a model have to beat to be worth using?
+4. **The models.** Which three families will you compare, and what will you tune in each?
+
+Show the plan to your instructor or a classmate before you leave. If you're studying alone, check it against the rubric's criterion 3 on the [capstone page](/teaching/semester-1/capstone#the-rubric). The [worked example](/teaching/semester-1/worked-example) shows a plan like this carried through.
+
+The plan isn't marked. Keep it in your repository. It becomes the opening of your model report.

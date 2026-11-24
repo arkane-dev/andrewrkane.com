@@ -215,7 +215,11 @@
 	.body :global(th), .body :global(td) { padding: 0.6cqi 1.4cqi; border-bottom: 1px solid var(--nd-line); text-align: left; vertical-align: top; }
 	.body :global(th) { color: var(--nd-accent); font-family: var(--nd-font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85em; }
 	.body :global(blockquote) { margin: 0 0 1.6cqi; padding-left: 2cqi; border-left: 3px solid var(--nd-accent); color: var(--nd-text-dim); }
-	.body :global(.katex-display) { margin: 1.4cqi 0; overflow-x: auto; overflow-y: hidden; }
+	/* Padding keeps tall fractions inside the box: overflow-y is hidden, so KaTeX's glyphs would clip without it. */
+	.body :global(.katex-display) { margin: 2cqi 0 1.6cqi; padding: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+	/* Embedded video: 16:9, sized to leave room for the title and one line. In print it is hidden: the slide's link stays. */
+	.body :global(.video) { width: min(100%, 46cqi); aspect-ratio: 16 / 9; margin: 0 auto 1.6cqi; border: 1px solid var(--nd-line); }
+	.body :global(.video iframe) { display: block; width: 100%; height: 100%; border: 0; }
 	/* Book figures are dark-on-white charts: show them on a white card, sized to leave room for the title and one line. */
 	.body :global(img) { display: block; max-width: 100%; max-height: 26cqi; width: auto; height: auto; margin: 0 auto 1.6cqi; padding: 1cqi; background: #fff; border: 1px solid var(--nd-line); }
 
@@ -299,6 +303,7 @@
 			-webkit-print-color-adjust: exact; print-color-adjust: exact;
 		}
 		.title-slide, .title-slide[hidden], .section, .section[hidden] { display: flex; }
+		.body :global(.video) { display: none; }
 
 		/* Handout: A4, black on white, notes under each slide. */
 		.handout {

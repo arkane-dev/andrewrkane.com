@@ -100,6 +100,26 @@ Note: The expert-system era failed on knowledge acquisition: writing the rules b
 
 ---
 
+## 1943: the first artificial neuron
+
+![Four small hand-drawn circuits, labelled a to d. Each neuron is a triangle with a number inside. Lines run from the output of neurons 1 and 2 to the body of neuron 3, ending in small dots. In d, the line from neuron 2 ends in a small loop instead of a dot.](/images/teaching/semester-1/mcculloch-pitts-1943-fig1.webp)
+
+McCulloch and Pitts drew each neuron as a triangle that fires or doesn't. Wired together, they compute logic: **c** is AND, **b** is OR, **d** is "1 and not 2".
+
+Note: Figure 1 of McCulloch and Pitts (1943), "A logical calculus of the ideas immanent in nervous activity", Bulletin of Mathematical Biophysics 5, 115–133. Panel a is a delay: neuron 2 fires one step after neuron 1. The loop in d is an inhibitory connection: neuron 2 firing stops neuron 3. Pure theory. There was no hardware and no learning. The weights were fixed by hand.
+
+---
+
+## 1960: the Mark I Perceptron
+
+![A black-and-white photo of a machine the size of a wall of cabinets. Labels point to a camera on a tripod, a panel of manual stimulus switches, a plugboard of wires, racks of association units, and response and meter panels.](/images/teaching/semester-1/mark-i-perceptron.webp)
+
+Rosenblatt's perceptron, built as hardware. It saw through a 20×20 grid of photocells and learned its own weights. One layer only.
+
+Note: Figure 2 of the Mark I Perceptron operator's manual (Hay and Murray, 1960), Cornell Aeronautical Laboratory. A US Navy report, in the public domain. Rosenblatt simulated the perceptron in software in 1957, then built this machine. It was demonstrated publicly in 1960. The weights were motor-driven potentiometers: learning turned real knobs. Stacking layers and training them with backpropagation had to wait until the 1980s.
+
+---
+
 ## Milestones worth knowing
 
 | Year | Event | Why it matters |
@@ -109,6 +129,16 @@ Note: The expert-system era failed on knowledge acquisition: writing the rules b
 | 2012 | AlexNet | Deep learning goes mainstream |
 | 2017 | The transformer | The basis of modern LLMs |
 | 2022 | ChatGPT | Conversational AI reaches everyone |
+
+---
+
+## 1986: a van that drives itself
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0GXuqw3cgwU" title="Navlab 1: Neighborhood Navigation (YouTube video)" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+Carnegie Mellon's Navlab 1. [Watch on YouTube](https://www.youtube.com/watch?v=0GXuqw3cgwU).
+
+Note: Navlab 1 was a Chevrolet panel van with racks of computers inside. In 1986 it steered itself by camera and onboard computer, at walking pace. A few years later the same lab's ALVINN threw out the hand-written steering rules. A neural network, trained by backpropagation, learned to steer from camera images. Self-driving cars are older than most students think.
 
 ---
 
@@ -232,7 +262,9 @@ Success metrics should tie model output to business outcomes. For example: catch
 
 ## The threshold is a business decision
 
-$$\text{Precision} = \frac{TP}{TP + FP} \qquad \text{Recall} = \frac{TP}{TP + FN}$$
+$$\text{Precision} = \frac{TP}{TP + FP}$$
+
+$$\text{Recall} = \frac{TP}{TP + FN}$$
 
 - Lower the threshold: catch more, with more false alarms.
 - Raise it: fewer false alarms, more misses.
@@ -286,15 +318,17 @@ If any one of them is vague, the project fails. Not from bad algorithms. From mi
 
 ---
 
-## Try it
+## Try it: write the contract
 
-A retailer says: *"We want AI to reduce stock-outs."*
+A grocery chain says: *"We want AI to reduce stock-outs."*
 
-In pairs, write the contract:
+A **stock-out** is an empty shelf when a customer wants to buy. The sale is lost, and the customer may shop elsewhere.
 
-- the label and its horizon
-- one row of data
-- features you'd have at prediction time
-- the success metric, as a number
+Each store orders every Monday. Deliveries take 3 days. In pairs, write:
 
-Note: Ten minutes. Collect two or three versions and compare the labels people chose. Different labels mean different projects.
+- **the label and its horizon:** what event, how far ahead?
+- **one row:** what does it stand for?
+- **features:** what do you know on Monday morning?
+- **the success metric:** a number the business would sign off.
+
+Note: Ten minutes. Collect two or three versions and compare the labels people chose. Different labels mean different projects. One good answer: the label is "this product sells out at this store in the 7 days after this order arrives". So the horizon runs from 3 to 10 days ahead. One row is one product at one store on one order day. Features are stock on hand, recent sales, planned promotions, holidays and the day of the week. Next week's actual sales is leakage: it isn't known on Monday. Success: cut stock-outs on the top 500 products by half, without holding more than 5% extra stock. Ask whether ML is the right tool. A simple reorder-point rule is the baseline to beat.

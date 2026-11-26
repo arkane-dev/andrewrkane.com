@@ -20,7 +20,7 @@ export const course = {
 	overview: [
 		{ title: 'Who it is for', text: 'Learners moving into data science, especially from engineering and solutions roles. Instructors who want a ready-made course built on a free text.' },
 		{ title: 'Before you start', text: 'Basic Python: variables, loops and functions. School algebra. Chapters 3 to 5 cover the maths the course needs.' },
-		{ title: 'Time', text: 'Plan on 8 to 10 hours a week: reading and quizzes before the session, then slides and a lab.' },
+		{ title: 'Time', text: 'Plan on 5 to 8 hours a week: reading and quizzes before the session, then slides and a lab.' },
 		{ title: 'Assessment', text: 'Chapter quizzes and an end-of-semester exam check knowledge, with a pass mark of 80%. A capstone project is the coursework, marked against a rubric. Weekly labs are practice.' },
 		{ title: 'Cost', text: 'Free. The books, quizzes, slides, labs and notebooks are all online.' }
 	],

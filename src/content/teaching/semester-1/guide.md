@@ -23,7 +23,7 @@ A three-hour session:
 
 Two 90-minute sessions work too: lecture and quiz review in one, the lab in the other.
 
-**Self-paced learners** follow the same order alone: read, take the quiz, step through the slides, do the lab. Plan on 8 to 10 hours a week.
+**Self-paced learners** follow the same order alone: read, take the quiz, step through the slides, do the lab. Plan on 5 to 8 hours a week.
 
 ## Before the semester
 

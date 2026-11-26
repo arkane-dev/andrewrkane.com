@@ -20,7 +20,7 @@
 	<section aria-labelledby="about">
 		<h2 id="about">The course</h2>
 		<p>Semester {semester.n} of a four-semester data science course. It teaches Volume {meta.volume} of the Field Guide, <cite>{meta.title}</cite>, in {weeks.length} weeks. The book is free to read online.</p>
-		<p><strong>Each week:</strong> read the chapters and take each chapter's quiz before the session. The session covers the slides and a lab. Plan on 8 to 10 hours a week, including the session.</p>
+		<p><strong>Each week:</strong> read the chapters and take each chapter's quiz before the session. The session covers the slides and a lab. Plan on 5 to 8 hours a week, including the session.</p>
 		<p><strong>Prerequisites:</strong> basic Python (variables, loops, functions) and school algebra. Chapters 3 to 5 cover the maths the course needs.</p>
 	</section>
 

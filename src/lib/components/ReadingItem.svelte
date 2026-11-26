@@ -1,4 +1,4 @@
-<!-- One reading-list entry: the citation (linked when a free or official copy exists), a note, an Amazon link and its chapters. -->
+<!-- One reading-list entry: the citation (linked when a free or official copy exists), a note, an Amazon link, and its chapters. -->
 <script lang="ts">
 	import Cite from './Cite.svelte';
 	import type { Reading } from '#lib/content/teaching/index.js';

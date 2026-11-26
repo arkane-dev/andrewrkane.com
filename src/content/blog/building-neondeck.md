@@ -20,7 +20,7 @@ The layout came from the images too. A cyber-brutalist web page gave the numbere
 
 > The glow is the only clean thing in the frame.
 
-It took less than an hour to go from a folder of images to a design language that met all my expectations. Palette, type, shapes, layout and motion.
+It took less than an hour to go from a folder of images to a design language that met all my expectations. Palette, type, shapes, layout, and motion.
 
 The values live in CSS custom properties. A TypeScript copy covers the places CSS can't reach, such as charts and the Go side of the desktop apps.
 
@@ -72,7 +72,7 @@ The third is the subject. China is home to much of today's state-of-the-art GenA
 
 The last is hope. Classic cyberpunk fears Japan. I'm more hopeful, like Firefly. Technologies merge. Languages merge. Growing together makes for a much more interesting world.
 
-Every CJK character is now Simplified Chinese. The setting moved to Chongqing, Shanghai and Shenzhen. That brought new pieces: vertical neon signboards with one hanzi per lit cell, LED dot-matrix lettering like the drone shows over the Bund, and mist between the towers.
+Every CJK character is now Simplified Chinese. The setting moved to Chongqing, Shanghai, and Shenzhen. That brought new pieces: vertical neon signboards with one hanzi per lit cell, LED dot-matrix lettering like the drone shows over the Bund, and mist between the towers.
 
 The red sun went too. It reads as the Japanese flag. A cinnabar seal took its place, and seals never glow. Every Chinese word is checked by meaning. No machine translation.
 

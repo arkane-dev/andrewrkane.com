@@ -30,7 +30,7 @@ export const projects: Project[] = [
 		description: [
 			'It answers three questions. Does this model fit on this instance? What is the best cluster to serve this model at this scale? Is it cheaper to self-host, or to pay per token with an API vendor?',
 			'It runs in your browser. Nothing you enter is sent to me or to any server.',
-			'Five tabs: Workload sizes a cluster for your traffic, Modelling shows memory, throughput and the bottleneck, Self-host vs API finds the break-even point, Training covers fine-tuning, and Math shows every calculation step by step.',
+			'Five tabs: Workload sizes a cluster for your traffic, Modelling shows memory, throughput, and the bottleneck, Self-host vs API finds the break-even point, Training covers fine-tuning, and Math shows every calculation step by step.',
 			'It works with any cloud or your own hardware. GPU prices are the median market rate and API prices come from OpenRouter, both dated October 2026. Every price is editable, so you can plug in a real quote.'
 		],
 		stack: ['SvelteKit', 'KaTeX', 'NEONDECK'],
@@ -66,8 +66,8 @@ export const projects: Project[] = [
 		summary: 'A four-semester data science course built on the Field Guide. Semester 1 is live.',
 		description: [
 			'One volume per semester, 15 weeks each. Semester 1 teaches Volume 1, Classical Data Science. Semesters 2 to 4 follow the other volumes.',
-			'Each week links its chapters, a quiz per chapter and the companion notebooks. Each week has a slide deck with speaker notes, built for the browser: arrow keys, full screen, a link to every slide.',
-			'The extended reading list has over 100 entries in three tiers: core texts, deep dives and general reading. Each entry is tied to the chapters it supports. Free copies are linked where they exist.',
+			'Each week links its chapters, a quiz per chapter, and the companion notebooks. Each week has a slide deck with speaker notes, built for the browser: arrow keys, full screen, a link to every slide.',
+			'The extended reading list has over 100 entries in three tiers: core texts, deep dives, and general reading. Each entry is tied to the chapters it supports. Free copies are linked where they exist.',
 			'Written for learners and instructors. The quizzes are the knowledge checks. The capstones are the coursework.'
 		],
 		stack: ['SvelteKit', 'Quarto', 'Jupyter'],
@@ -82,7 +82,7 @@ export const projects: Project[] = [
 		summary: 'A multi-modal knowledge graph that goes beyond notes.',
 		description: [
 			'Obsidian already does the knowledge graph well. This extends it beyond notes.',
-			'PDFs, Word and Excel files and archived web pages sit in the graph next to your notes. Each one is saved whole, gets a summary from your local model, and has a space for your own notes.',
+			'PDFs, Word and Excel files, and archived web pages sit in the graph next to your notes. Each one is saved whole, gets a summary from your local model, and has a space for your own notes.',
 			'Code blocks marked run execute in place through Jupyter kernels, with plots and tables inline. Notebooks open in their own view.',
 			'Communities group the ideas your sources and notes share, at two levels. Each one gets a note with a report that links to its sources. Rebuilds keep your notes and your links. A graph view drills from the top groups down to the sources.',
 			'Everything runs on your machine. It ships with NEONDECK for Obsidian, a theme that passes WCAG 2.2 AA. The design and the spike results are in the Lab.'
@@ -131,10 +131,10 @@ export const projects: Project[] = [
 		status: 'live',
 		summary: 'A document editor that puts what you say ahead of how it looks.',
 		description: [
-			'You don\'t start from a blank page. You build a content tree: sections that hold text, images, code, equations and tables. For each part, you describe in plain words what it should say. The AI writes the prose to fit its place in the document.',
+			'You don\'t start from a blank page. You build a content tree: sections that hold text, images, code, equations, and tables. For each part, you describe in plain words what it should say. The AI writes the prose to fit its place in the document.',
 			'Move a section and the document adapts. Rewrite one part without losing the rest. Every change is saved, with a full history you can restore from.',
-			'Documents sit on shelves as data shards. Drag a shard to another shelf to move it. Everything is stored as plain JSON files on your machine, so you can back it up, sync it or put it in git.',
-			'Use any OpenAI-compatible model: OpenAI, OpenRouter, or a local model through Ollama. Export to Word, PDF, Markdown, OpenDocument or HTML.'
+			'Documents sit on shelves as data shards. Drag a shard to another shelf to move it. Everything is stored as plain JSON files on your machine, so you can back it up, sync it, or put it in git.',
+			'Use any OpenAI-compatible model: OpenAI, OpenRouter, or a local model through Ollama. Export to Word, PDF, Markdown, OpenDocument, or HTML.'
 		],
 		stack: ['Wails', 'Go', 'SvelteKit', 'NEONDECK'],
 		featured: true,

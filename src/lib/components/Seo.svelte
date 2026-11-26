@@ -1,4 +1,4 @@
-<!-- Per-page <head>: title, description, canonical URL and link-preview (Open Graph) tags. -->
+<!-- Per-page <head>: title, description, canonical URL, and link-preview (Open Graph) tags. -->
 <script lang="ts">
 	import { page } from '$app/state';
 	import { site } from '#lib';

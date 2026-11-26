@@ -3,7 +3,7 @@ export const about = {
 	// Personal name seal (姓名印): full name, read right column first. 安迪 Andy + 凯恩 Kane.
 	seal: { text: '安迪凯恩', label: 'Seal: Andy Kane (安迪凯恩)' },
 	portrait: '', // '/images/portrait.jpg' (put the file in static/images/). Empty = no image.
-	intro: "I'm Andrew. I research world models for Physical AI. By day, I'm a Solutions Architect. I help startups build robots. After hours, I write books, build tools and run experiments in the Lab.",
+	intro: "I'm Andrew. I research world models for Physical AI. By day, I'm a Solutions Architect. I help startups build robots. After hours, I write books, build tools, and run experiments in the Lab.",
 	bio: [
 		// Human-centric AI
 		"I'm not worried about AI. I'm worried about what humans will do with it. So I build for people first. Human-centric AI means systems that improve lives. Better healthcare. Better disaster response. A better standard of living for all.",

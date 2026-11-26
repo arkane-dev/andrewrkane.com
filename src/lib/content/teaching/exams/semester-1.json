@@ -28,7 +28,7 @@
   },
   {
    "id": "ch03",
-   "title": "Chapter 3: Statistics, probability and linear algebra",
+   "title": "Chapter 3: Statistics, probability, and linear algebra",
    "refLinks": [
     {
      "href": "/books/classical-data-science/ch03-math-stats-probability-linear-algebra",
@@ -240,7 +240,7 @@
    "type": "single",
    "prompt": "Which event does the chapter use to mark the start of the deep learning era?",
    "options": [
-    "Rumelhart, Hinton and Williams popularising backpropagation in 1986",
+    "Rumelhart, Hinton, and Williams popularising backpropagation in 1986",
     "Rosenblatt's Mark I Perceptron reading images in 1960",
     "AlexNet winning the ImageNet competition in 2012 by a wide margin",
     "The Transformer architecture, published in 2017"
@@ -291,7 +291,7 @@
    "answer": 2,
    "tolerance": 0,
    "unit": "",
-   "explanation": "Procedure 2.2 turns a vague goal into an event, a time window, a way to know it happened and a unit. Only the cancellation label has all four. Satisfaction and support calls are proxies with no window. A team's rating is an opinion, not an observed event.",
+   "explanation": "Procedure 2.2 turns a vague goal into an event, a time window, a way to know it happened, and a unit. Only the cancellation label has all four. Satisfaction and support calls are proxies with no window. A team's rating is an opinion, not an observed event.",
    "refLinks": [
     {
      "href": "/books/classical-data-science/ch02-business-problem-framing#defining-the-ml-problem",
@@ -510,7 +510,7 @@
    "options": [
     "Gaps cluster in one data source or one date range",
     "The missing rate differs a lot between the target classes",
-    "Gaps are spread evenly across rows, sources and dates",
+    "Gaps are spread evenly across rows, sources, and dates",
     "Several columns are missing together in the same rows"
    ],
    "answer": [
@@ -582,7 +582,7 @@
    "idea": "ch09",
    "level": 1,
    "type": "single",
-   "prompt": "Four datasets have the same means, variances, correlation and regression line. What does that tell you about them?",
+   "prompt": "Four datasets have the same means, variances, correlation, and regression line. What does that tell you about them?",
    "options": [
     "They have the same shape",
     "Nothing about their shape. Plot them",
@@ -592,7 +592,7 @@
    "answer": 1,
    "tolerance": 0,
    "unit": "",
-   "explanation": "This is Anscombe's quartet. Summary statistics can match exactly while the data is a line, a curve, a line with one outlier or a vertical stack. Only a plot shows which. That's why EDA plots every distribution.",
+   "explanation": "This is Anscombe's quartet. Summary statistics can match exactly while the data is a line, a curve, a line with one outlier, or a vertical stack. Only a plot shows which. That's why EDA plots every distribution.",
    "refLinks": [
     {
      "href": "/books/classical-data-science/ch09-exploratory-data-analysis#trade-offs-and-limits",
@@ -664,7 +664,7 @@
    "answer": 1,
    "tolerance": 0,
    "unit": "",
-   "explanation": "CRISP-DM runs business understanding, data understanding, data preparation, modelling, evaluation and deployment. The chapter's point is that it loops: any stage can send you back to an earlier one. TDSP adds more emphasis on monitoring and governance.",
+   "explanation": "CRISP-DM runs business understanding, data understanding, data preparation, modelling, evaluation, and deployment. The chapter's point is that it loops: any stage can send you back to an earlier one. TDSP adds more emphasis on monitoring and governance.",
    "refLinks": [
     {
      "href": "/books/classical-data-science/ch10-data-science-lifecycle#exposition",
@@ -908,7 +908,7 @@
    "idea": "ch16",
    "level": 2,
    "type": "numeric",
-   "prompt": "A classifier gives TP = 40, FP = 10, FN = 20 and TN = 930. What is its F1 score? Give 2 decimal places.",
+   "prompt": "A classifier gives TP = 40, FP = 10, FN = 20, and TN = 930. What is its F1 score? Give 2 decimal places.",
    "options": [],
    "answer": 0.73,
    "tolerance": 0.005,
@@ -1052,7 +1052,7 @@
    "answer": 2,
    "tolerance": 0,
    "unit": "",
-   "explanation": "DBSCAN finds dense regions of any shape, needs no K and labels points that belong nowhere as noise (`-1`). K-means and Gaussian mixtures assume convex blobs and a known K. Ward linkage also favours compact, similar-sized clusters.",
+   "explanation": "DBSCAN finds dense regions of any shape, needs no K, and labels points that belong nowhere as noise (`-1`). K-means and Gaussian mixtures assume convex blobs and a known K. Ward linkage also favours compact, similar-sized clusters.",
    "refLinks": [
     {
      "href": "/books/classical-data-science/ch19-unsupervised-learning#dbscan",

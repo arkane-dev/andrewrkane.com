@@ -11,7 +11,7 @@
 	const toc = $derived(chapter.sections.filter((s) => s.level === 2));
 	const minutes = $derived(Math.max(1, Math.round(chapter.words / 230)));
 
-	/** Wide tables, display maths and code scroll sideways. Make the ones that do reachable by keyboard. */
+	/** Wide tables, display maths, and code scroll sideways. Make the ones that do reachable by keyboard. */
 	function scrollRegions(node: HTMLElement) {
 		const mark = () => {
 			for (const el of node.querySelectorAll<HTMLElement>('table, .katex-display, pre')) {
@@ -139,7 +139,7 @@
 	.chapter-text :global(.sourceCode .al), .chapter-text :global(.sourceCode .er) { color: #ff3b52; }
 	.chapter-text :global(.sourceCode .pp) { color: #ff5fb4; }
 
-	/* Listings, figures and tables */
+	/* Listings, figures, and tables */
 	.chapter-text :global(figure) { margin: var(--nd-space-6) 0; }
 	.chapter-text :global(figcaption) { font-family: var(--nd-font-ui); font-weight: 600; letter-spacing: 0.04em; font-size: var(--nd-text-sm); color: var(--nd-ink); margin: var(--nd-space-2) 0; }
 	.chapter-text :global(img) { max-width: 100%; height: auto; background: #fff; }

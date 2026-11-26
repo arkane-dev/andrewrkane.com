@@ -1,4 +1,4 @@
-<!-- A semester's extended reading: core texts, deep dives and general reading. -->
+<!-- A semester's extended reading: core texts, deep dives, and general reading. -->
 <script lang="ts">
 	import { SectionHeader } from '@cyberpunk-apps/neondeck';
 	import Seo from '#lib/components/Seo.svelte';
@@ -12,7 +12,7 @@
 	const chapterHref = (n: number) => (chapterSlugs[n] ? `/books/${meta.slug}/${chapterSlugs[n]}` : undefined);
 </script>
 
-<Seo title="Extended reading · Semester {semester.n}" description="Extended reading for {meta.title}: core texts, deep dives and general reading, {total} entries, each tied to the chapters it supports." />
+<Seo title="Extended reading · Semester {semester.n}" description="Extended reading for {meta.title}: core texts, deep dives, and general reading, {total} entries, each tied to the chapters it supports." />
 
 <div class="content">
 	<nav class="crumbs nd-meta" aria-label="Breadcrumb"><a href="/teaching">/teaching</a> / <a href="/teaching/{semester.slug}">Semester {semester.n}</a> / <span>Extended reading</span></nav>

@@ -1,6 +1,6 @@
 <!--
 	A chapter quiz. One question at a time, an explanation after each answer, and results by idea.
-	Questions, options and explanations arrive as HTML, rendered at build time (Markdown, code, maths).
+	Questions, options, and explanations arrive as HTML, rendered at build time (Markdown, code, maths).
 	The best score is kept in this browser only.
 -->
 <script lang="ts">

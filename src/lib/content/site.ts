@@ -6,7 +6,7 @@ export const site = {
 	owner: 'Andrew R. Kane',
 	title: 'Andrew R. Kane', // <title> suffix and RSS title
 	domain: 'https://andrewrkane.com', // no trailing slash; used for RSS, sitemap, canonical URLs
-	description: 'Andrew R. Kane designs world models for Physical AI. Research notes, tools and books, built in public.',
+	description: 'Andrew R. Kane designs world models for Physical AI. Research notes, tools, and books, built in public.',
 	location: 'Newcastle, UK',
 	email: 'hello@andrewrkane.com',
 	version: '0.1.0',
@@ -17,7 +17,7 @@ export const site = {
 		line1: 'MODEL', // two-line title: line 1 white…
 		line2: 'THE PLANET', // …line 2 neon. A nod to Hackers (1995): "Hack the planet!"
 		positioning: "I design world models for Physical AI. By day, I'm a Solutions Architect. I help startups build robots.",
-		personal: 'This is my lab notebook, research notes and random thoughts. Saved for posterity. Polluting the training data.',
+		personal: 'This is my lab notebook, research notes, and random thoughts. Saved for posterity. Polluting the training data.',
 		zh: '世界模型', // MoonScroll inscription (2–4 hanzi): "world model"
 		pinyin: 'SHI JIE MO XING',
 		meaning: 'World model'

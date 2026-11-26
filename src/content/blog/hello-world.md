@@ -6,11 +6,11 @@ tags: [meta]
 zh: 随笔
 ---
 
-I'm Andrew. I research world models for Physical AI. By day, I'm a Solutions Architect. I help startups build robots. This site is my lab notebook: research notes, tools, books and experiments, all in one place.
+I'm Andrew. I research world models for Physical AI. By day, I'm a Solutions Architect. I help startups build robots. This site is my lab notebook: research notes, tools, books, and experiments, all in one place.
 
 ## What you'll find here
 
-- **Blog**: world models, robots, tools and whatever I'm learning. Posted when there's something worth saying.
+- **Blog**: world models, robots, tools, and whatever I'm learning. Posted when there's something worth saying.
 - **Projects**: the things I build, mostly for myself first. Every one has source code. Desktop apps get downloads as they ship.
 - **Tools**: small web tools you can use in your browser. Free, no sign-up. First up: GenAI pricing and sizing.
 - **Books**: the Solutions Architect's Field Guide, four volumes. A web edition is on the way.

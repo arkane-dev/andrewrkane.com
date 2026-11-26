@@ -41,7 +41,7 @@
 
 		<p class="license">
 			The books are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="external noopener license">CC BY-SA 4.0</a>.
-			You may copy, share and adapt them, including for commercial use. Credit the author, and share any changed version under the same license.
+			You may copy, share, and adapt them, including for commercial use. Credit the author, and share any changed version under the same license.
 			The companion notebooks are licensed under the MIT License.
 		</p>
 	</section>

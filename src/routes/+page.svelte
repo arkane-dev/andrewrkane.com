@@ -52,7 +52,7 @@
 		<div class="grid4">
 			{#each featured as p, i (p.slug)}<ProjectCard project={p} index="0{i + 1}" />{/each}
 		</div>
-		<a class="more" href="/projects">All projects, code and downloads →</a>
+		<a class="more" href="/projects">All projects, code, and downloads →</a>
 	</section>
 
 	<!-- WRITING -->

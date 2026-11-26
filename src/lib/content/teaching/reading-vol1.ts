@@ -42,8 +42,9 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: 'Thakur, *Approaching (Almost) Any Machine Learning Problem* (2020)',
-						note: "The practitioner's view. Cross-validation, encoding and tuning as a Kaggle grandmaster does them.",
+						note: "The practitioner's view. Cross-validation, encoding and tuning as a Kaggle grandmaster does them. Free online from the author.",
 						chapters: [2, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17],
+						url: 'https://github.com/abhishekkrthakur/approachingalmost',
 						buy: 'https://link.amazon/B07JjUUdp'
 					},
 					{

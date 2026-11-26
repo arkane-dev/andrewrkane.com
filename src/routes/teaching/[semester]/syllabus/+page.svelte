@@ -26,7 +26,9 @@
 
 	<section aria-labelledby="schedule">
 		<h2 id="schedule">Schedule</h2>
-		<div class="table-wrap">
+		<!-- Focusable so keyboard users can scroll the table sideways on narrow screens (WCAG 2.1.1). -->
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div class="table-wrap" tabindex="0" role="region" aria-labelledby="schedule">
 			<table>
 				<thead><tr><th scope="col">Week</th><th scope="col">Chapters</th><th scope="col">Lab</th><th scope="col">Capstone</th></tr></thead>
 				<tbody>

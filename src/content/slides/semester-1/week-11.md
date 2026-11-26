@@ -186,7 +186,7 @@ Feature engineering is translation: from raw measurements into the numbers that 
 
 Note: **Say:** Features are the vocabulary a model uses to describe an observation. Feature engineering is translation: from raw measurements into numbers that carry signal.
 
-**Next:** Chapter 15, pruning what we just made.
+**Next:** Chapter 15, pruning what we made.
 
 ---
 

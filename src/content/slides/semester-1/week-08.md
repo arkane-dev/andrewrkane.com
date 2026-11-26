@@ -293,7 +293,7 @@ Note: **Say:** A decision tree splits on one feature at a time. You can print it
 
 Note: **Say:** Averaged over every possible problem, no algorithm beats any other. That rules out a universal favourite.
 
-**Say:** It doesn't stop some algorithms winning on the problems people actually have. Real data has structure. Tabular data favours gradient-boosted trees. Images and text favour deep learning.
+**Say:** It doesn't stop some algorithms winning on the problems that come up in practice. Real data has structure. Tabular data favours gradient-boosted trees. Images and text favour deep learning.
 
 **Say:** The worked example makes it concrete. On two concentric circles, logistic regression scores 0.289. Random forest scores 1.000. Change the shape of the data and the ranking flips.
 

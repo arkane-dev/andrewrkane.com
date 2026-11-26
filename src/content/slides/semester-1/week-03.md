@@ -32,7 +32,7 @@ Note: **Say:** A loss function scores how wrong the predictions are. Every setti
 
 **Key line:** it never needs the whole landscape. That's why it scales from one parameter to hundreds of billions.
 
-**Ask:** "Why not just try every combination of weights?" *Listen for:* far too many, even for a small model.
+**Ask:** "Why not try every combination of weights?" *Listen for:* far too many, even for a small model.
 
 **Next:** how we find "down".
 

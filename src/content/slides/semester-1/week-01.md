@@ -355,7 +355,7 @@ Note: **Say:** Three steps before you touch data. Understand the business goal. 
 
 **Say:** The stated ask is usually a solution, not a need. "We want a recommendation engine" describes software. The need is one level up: increase conversion. The engine is one way there, and maybe not the best.
 
-**Ask:** "What's an ask you've heard at work that was really a solution?"
+**Ask:** "What's an ask you've heard at work that was a solution in disguise?"
 
 **Next:** who to talk to.
 

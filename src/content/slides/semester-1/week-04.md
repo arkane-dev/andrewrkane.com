@@ -7,6 +7,14 @@ title: Information theory
 
 One idea, four angles: how surprising is an event?
 
+Note: **Time:** 50 minutes for one chapter. About 25 on the four ideas, 15 on the worked example, 5 on the mental model and 5 to check understanding.
+
+**Say:** Why does a classifier's loss use a logarithm? Why do trees split on "information gain"? Why does RLHF use a penalty called KL divergence? One answer covers all three: information theory.
+
+**Key line:** one idea, four angles. How surprising is an event?
+
+**Next:** measuring surprise.
+
 ---
 
 ## Surprise, measured
@@ -19,6 +27,14 @@ $$I(p) = -\log_2(p)$$
 - Expected events carry little.
 - Natural log gives **nats**. Base 2 gives **bits**.
 
+Note: **Say:** Shannon, 1948. A fair coin landing heads isn't surprising. A coin that almost always lands heads landing tails is. Information content is minus the log of the probability. Rare events carry a lot. Expected ones carry little.
+
+**Say:** The log base only sets the unit. Base 2 gives bits. Natural log gives nats. scikit-learn's mutual information reports nats, which trips people up.
+
+**Ask:** "An event with probability 1/8. How many bits?" *Listen for:* 3.
+
+**Next:** averaging surprise over a distribution.
+
 ---
 
 ## Entropy: how uncertain is a distribution?
@@ -30,6 +46,14 @@ $$H(P) = -\sum_{x} P(x) \log P(x)$$
 - Zero when one outcome is certain.
 - Decision trees use it to choose splits: **information gain**.
 
+Note: **Say:** Entropy is the average surprise. It measures how spread out a distribution is, not whether it's right. Uniform is the maximum: log K for K outcomes. One certain outcome is zero.
+
+**Say:** Decision trees use it. At a node, entropy says how mixed the classes are. A good split makes children purer than the parent. The drop in entropy is the information gain.
+
+**Ask:** "Which has more entropy: a 50/50 class split or 95/5?" *Listen for:* 50/50.
+
+**Next:** the other impurity measure.
+
 ---
 
 ## Entropy or Gini?
@@ -39,6 +63,14 @@ $$\text{Gini}(P) = 1 - \sum_x P(x)^2$$
 - Both measure how mixed a tree node is.
 - In practice they choose nearly identical splits.
 - Gini is a little cheaper: no logarithm.
+
+Note: **Say:** Gini impurity: pick an example at random and guess its label from the node's own class mix. Gini is the chance that guess is wrong. A pure node is 0. A 50/50 node is 0.5.
+
+**Say:** Both measure how mixed a node is, and they choose nearly the same splits. Gini skips the logarithm, so it's a little quicker. scikit-learn uses it by default.
+
+**Key line:** the choice rarely changes which feature a tree picks. Don't spend time tuning it.
+
+**Next:** scoring a model's predictions.
 
 ---
 
@@ -51,6 +83,14 @@ $$H(P, Q) = -\sum_{x} P(x) \log Q(x)$$
 
 $$L = -\big[y \log(\hat y) + (1 - y) \log(1 - \hat y)\big]$$
 
+Note: **Say:** Cross-entropy compares a predicted distribution Q with the truth P. When Q equals P, it equals the entropy, its minimum. As Q drifts from P, it grows.
+
+**Say:** For one binary label, it's the loss you met last week. If the label is 1, only the first term counts: minus the log of the predicted probability. Predict 0.01 when the truth is 1, and the log is a large negative number. The loss explodes.
+
+**Key line:** a small penalty for being unsure. A large one for being confidently wrong.
+
+**Next:** why not MSE.
+
 ---
 
 ## Why not MSE for classification?
@@ -58,6 +98,16 @@ $$L = -\big[y \log(\hat y) + (1 - y) \log(1 - \hat y)\big]$$
 - Cross-entropy falls straight out of the likelihood of a Bernoulli or categorical distribution.
 - It punishes confident mistakes hard.
 - MSE barely notices the difference between "wrong" and "confidently wrong".
+
+Note: **Say:** Cross-entropy comes straight from the likelihood of a Bernoulli or categorical distribution. It's the right loss for the problem.
+
+**Say:** MSE on probabilities flattens out near 0 and 1. That's where a confident wrong prediction sits, and where the model most needs a strong push to fix it. MSE gives a weak one.
+
+**Key line:** use cross-entropy for classification. Reaching for MSE is a common, avoidable mistake.
+
+**Ask:** "A fraud model says 99% fraud and it's wrong. Which loss punishes that harder?" *Listen for:* cross-entropy.
+
+**Next:** measuring the gap between two distributions.
 
 ---
 
@@ -69,6 +119,16 @@ $$\mathrm{KL}(P \,\|\, Q) = \sum_{x} P(x) \log \frac{P(x)}{Q(x)}$$
 - **Asymmetric:** $\mathrm{KL}(P\|Q) \neq \mathrm{KL}(Q\|P)$. Each direction answers a different question.
 - Used for drift detection, VAEs, knowledge distillation and the RLHF penalty.
 
+Note: **Say:** KL divergence measures how different Q is from a reference P. It's never negative, and it's zero only when they match. It is not a distance: swap the arguments and you get a different number.
+
+**Say:** It's infinite wherever Q gives zero probability to something P allows. That's why code clips with a small epsilon.
+
+**Say:** It's everywhere. Drift detection. Knowledge distillation, where a small model learns from a large one. RLHF's penalty, which keeps a fine-tuned model close to the base.
+
+**Key line:** be explicit about which argument is the truth.
+
+**Next:** how the three link up.
+
 ---
 
 ## The identity that ties them together
@@ -78,6 +138,14 @@ $$H(P, Q) = H(P) + \mathrm{KL}(P \,\|\, Q)$$
 - $H(P)$ is fixed by the data.
 - So minimising cross-entropy is minimising KL divergence.
 - When the loss reaches $H(P)$, there's nothing left to learn.
+
+Note: **Say:** Cross-entropy equals entropy plus KL divergence. The entropy of the true labels is fixed by the data. The model can't change it. So training to minimise cross-entropy is the same as minimising KL divergence from the truth.
+
+**Key line:** when the loss reaches H(P), the model has learned everything the data holds. More training can't close a gap that isn't there.
+
+**Ask:** "Your validation loss stops falling. Is the model done?" *Listen for:* maybe. It may have reached the data's entropy, or it may be stuck. Check the loss against H(P) if you can compute it.
+
+**Next:** relationships between two variables.
 
 ---
 
@@ -90,6 +158,14 @@ $$I(X; Y) = H(Y) - H(Y \mid X)$$
 - Catches any relationship, linear or not. Correlation only sees linear ones.
 - Used to rank features: Chapter 15 returns to it.
 
+Note: **Say:** Mutual information asks how much knowing X reduces uncertainty about Y. Zero means independent. Larger means more dependent.
+
+**Say:** Correlation is built from deviations from the mean, so it only sees straight lines. Mutual information is built from entropy, so it sees any relationship.
+
+**Say:** It has no fixed scale. Its ceiling is the label's entropy, which changes from dataset to dataset. Use it to rank features within one dataset, not as a portable threshold.
+
+**Next:** the four side by side.
+
 ---
 
 ## How the four fit together
@@ -101,6 +177,14 @@ $$I(X; Y) = H(Y) - H(Y \mid X)$$
 | $\mathrm{KL}(P\|Q)$ | How far from optimal is it? |
 | $I(X;Y)$ | What does one variable tell you about another? |
 
+Note: **Say:** Read down the table. Entropy is how hard the problem is before any model. Cross-entropy is how the model is scoring. KL divergence is how far from optimal it is. Mutual information asks the same question of two variables.
+
+**Key line:** entropy is the baseline, cross-entropy the scorecard, KL the gap.
+
+**Ask:** "Which would you use to check if a feature's distribution has drifted since training?" *Listen for:* KL divergence, with the training distribution as the reference.
+
+**Next:** the worked example.
+
 ---
 
 ## Worked example: entropy of a die
@@ -110,6 +194,12 @@ $$I(X; Y) = H(Y) - H(Y \mid X)$$
 | Fair | 2.0000 bits, the maximum: $\log_2 4$ |
 | Biased | 1.3568 bits |
 | Always lands on one face | 0 bits |
+
+Note: **Say:** A fair four-sided die has exactly 2 bits, log₂ 4, the maximum for four outcomes. A biased die drops to 1.3568 bits, because one face dominates. A die that always lands on one face has 0. Nothing left to be uncertain about.
+
+**Ask:** "Rank these before I show the numbers." Most people get it right. The point is that entropy matches intuition about uncertainty.
+
+**Next:** what confidence does to the loss.
 
 ---
 
@@ -125,6 +215,14 @@ True label $y = 1$.
 
 Confidently wrong costs **458 times** confidently right.
 
+Note: **Say:** True label 1. Predict 0.99: loss 0.0101 nats. Predict 0.5: 0.6931, which is log 2, a coin flip. Predict 0.01: 4.6052.
+
+**Key line:** confidently wrong costs 458 times confidently right, and about 6.6 times unsure.
+
+**Say:** A rule of thumb for reading loss in nats. Around 0.69 on a balanced binary problem is no better than chance. Below 0.1 is confident and mostly right. Above 2 means confident mistakes on a meaningful share of examples.
+
+**Next:** checking the identity with numbers.
+
 ---
 
 ## Worked example: the identity holds
@@ -133,6 +231,12 @@ $P = [0.50, 0.30, 0.15, 0.05]$, $Q = [0.30, 0.30, 0.20, 0.20]$
 
 - $\mathrm{KL}(P\|Q) = 0.2062$ bits. $\mathrm{KL}(Q\|P) = 0.2619$ bits. Asymmetric.
 - $H(P) + \mathrm{KL}(P\|Q) = 1.8540$ bits $= H(P, Q)$. Exactly.
+
+Note: **Say:** Two four-outcome distributions. KL of P from Q is 0.2062 bits. Reverse it and you get 0.2619. Different numbers, so KL is asymmetric.
+
+**Say:** Entropy of P is 1.6477 bits. Add KL and you get 1.8540. Compute cross-entropy directly: 1.8540. It matches exactly. Not an approximation.
+
+**Next:** where correlation goes blind.
 
 ---
 
@@ -146,7 +250,15 @@ $P = [0.50, 0.30, 0.15, 0.05]$, $Q = [0.30, 0.30, 0.20, 0.20]$
 
 Correlation calls the first feature noise. Mutual information ranks it most informative.
 
-Note: The first feature's mean doesn't move with the label, only its variance does. Pearson correlation can't see that by construction.
+Note: **Say:** Three synthetic features. One's mean moves with the label. One's spread moves with the label but its mean doesn't. One is noise.
+
+**Say:** Correlation scores the spread feature at 0.0161, indistinguishable from noise. Mutual information ranks it the most informative of the three.
+
+**Key line:** correlation can't see a change in spread by construction. Mutual information can.
+
+**Ask:** "Where might a real feature behave like this?" *Listen for:* anything where one group is more variable, such as transaction amounts that swing wildly for fraud.
+
+**Next:** the chapter in one idea.
 
 ---
 
@@ -159,6 +271,14 @@ Note: The first feature's mean doesn't move with the label, only its variance do
 
 When a classifier's loss converges to $H(P)$, it has learned everything the data holds.
 
+Note: **Say:** Entropy is the baseline: how hard is the problem before any model? Cross-entropy is the scorecard. KL divergence is the gap between them. Mutual information asks the same question of two variables.
+
+**Key line:** when a classifier's loss converges to the data's entropy, it has learned everything the data holds.
+
+**Say:** Don't confuse entropy with cross-entropy. Entropy is about the truth alone. Cross-entropy is the price of using your prediction in its place.
+
+**Next:** check yourself.
+
 ---
 
 ## Check yourself
@@ -168,4 +288,8 @@ When a classifier's loss converges to $H(P)$, it has learned everything the data
 3. Is $\mathrm{KL}(P\|Q)$ a distance? Why or why not?
 4. When would you rank features by mutual information instead of correlation?
 
-Note: Answers: much less, about 0.08 bits; the log of a small probability is a large negative number; no, it's asymmetric and fails the triangle inequality; when relationships may be non-linear.
+Note: **Do:** pairs, three minutes, then take answers.
+
+**Answers:** 1. Much less, about 0.08 bits. 2. The log of a small probability is a large negative number. 3. No. It's asymmetric and fails the triangle inequality. 4. When the relationship may not be a straight line.
+
+**Lab:** watch for bits against nats. scikit-learn's mutual information is in nats. The mushroom lab has one feature that almost solves the problem. Use it to talk about a dataset that's too easy, and what that means for a capstone.

@@ -35,6 +35,8 @@
 		if (t.closest('input, textarea, select, [contenteditable]')) return;
 		// Space or Enter on a focused button or link does its own thing.
 		if ((e.key === ' ' || e.key === 'Enter') && t.closest('button, a, summary')) return;
+		// In the focused notes panel, vertical keys scroll the notes. Left and right still change slide.
+		if (t.closest('.notes') && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' '].includes(e.key)) return;
 		const next = ['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
 		const back = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
 		if (next) go(i + 1);
@@ -161,7 +163,9 @@
 		</div>
 
 		{#if notes}
-			<aside class="notes" aria-label="Speaker notes">
+			<!-- Focusable: long notes scroll, and keyboard users need to reach them (WCAG 2.1.1). -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<aside class="notes" aria-label="Speaker notes" tabindex="0">
 				<p class="nd-label">Speaker notes</p>
 				{#if current?.notes}<div>{@html current.notes}</div>{:else}<p class="nd-meta">No notes for this slide.</p>{/if}
 			</aside>

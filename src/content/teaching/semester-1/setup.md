@@ -1,6 +1,6 @@
 ---
 title: Setup guide
-description: Get Python, Jupyter, DuckDB and the companion notebooks running before week 1. About 30 minutes.
+description: Get Python, Jupyter, DuckDB, and the companion notebooks running before week 1. About 30 minutes.
 zh: 安装
 order: 1
 ---
@@ -9,7 +9,7 @@ You need a working Python environment before week 1. Every notebook and lab in S
 
 ## What you need
 
-- A computer running Windows, macOS or Linux, with at least 8 GB of memory.
+- A computer running Windows, macOS, or Linux, with at least 8 GB of memory.
 - About 2 GB of free disk space.
 - Python 3.10 or later.
 - Git, to download the notebooks. You can download a zip from GitHub instead.

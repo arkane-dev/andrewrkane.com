@@ -37,7 +37,7 @@ A notebook ending in a `clean()` function and its checks, and a short cleaning l
 ## Done when
 
 - `clean(raw)` runs from the raw download with no manual steps.
-- The output has a datetime index, numeric columns and no `-200` values.
+- The output has a datetime index, numeric columns, and no `-200` values.
 - The checks pass on the clean output and fail if you put a `-200` back.
 
 ## Stretch

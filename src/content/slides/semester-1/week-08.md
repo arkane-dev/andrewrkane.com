@@ -7,9 +7,9 @@ title: The lifecycle, and choosing a supervised model
 
 A loop walked many times, not a road walked once.
 
-Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 10, 25 on Chapter 11 and 5 to check understanding.
+Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 10, 25 on Chapter 11, and 5 to check understanding.
 
-**Say:** You have the pieces: framing, maths, cleaning, SQL and EDA. Tonight is how they fit into a project, then the first look at models.
+**Say:** You have the pieces: framing, maths, cleaning, SQL, and EDA. Tonight is how they fit into a project, then the first look at models.
 
 **Say:** Most data science failures aren't algorithmic. They're process failures. A model built on the wrong data version. Three weeks tuning before anyone checked the baseline. A model that degrades unseen for six months.
 
@@ -32,11 +32,11 @@ Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 10, 25 on Chapt
 | 7. Monitoring | Book 2 |
 | 8. Iteration | Back to stage 1 |
 
-Note: **Say:** Framing, data understanding, preparation, modelling, evaluation, deployment, monitoring and iteration. The right-hand column shows where each lives in the course. Deployment and monitoring are Book 2, Semester 2.
+Note: **Say:** Framing, data understanding, preparation, modelling, evaluation, deployment, monitoring, and iteration. The right-hand column shows where each lives in the course. Deployment and monitoring are Book 2, Semester 2.
 
 **Say:** Evaluation is against the success metric from stage 1, the business metric, not just accuracy.
 
-**Ask:** "Which stages have we covered so far?" *Listen for:* framing, understanding and preparation. Modelling starts tonight.
+**Ask:** "Which stages have we covered so far?" *Listen for:* framing, understanding, and preparation. Modelling starts tonight.
 
 **Next:** two industry frameworks.
 
@@ -45,11 +45,11 @@ Note: **Say:** Framing, data understanding, preparation, modelling, evaluation, 
 ## Two frameworks
 
 - **CRISP-DM:** business understanding, data understanding, preparation, modelling, evaluation, deployment. The most cited.
-- **TDSP**, Microsoft's Team Data Science Process: adds deployment, monitoring and governance as first-class stages.
+- **TDSP**, Microsoft's Team Data Science Process: adds deployment, monitoring, and governance as first-class stages.
 
 This series follows TDSP's operational emphasis. That's where a solutions architect adds the most.
 
-Note: **Say:** CRISP-DM is the most cited. Six stages from business understanding to deployment. Microsoft's Team Data Science Process adds deployment, monitoring and governance as stages in their own right.
+Note: **Say:** CRISP-DM is the most cited. Six stages from business understanding to deployment. Microsoft's Team Data Science Process adds deployment, monitoring, and governance as stages in their own right.
 
 **Say:** This series follows TDSP's emphasis on operations. That's where a solutions architect adds the most: the stages CRISP-DM treats lightly.
 
@@ -87,7 +87,7 @@ Note: **Say:** Every stage has a failure mode. The most common in industry is de
 
 **Key line:** "it runs in a notebook" and "it's a reliable production system" are different bars. Engineers in the room already know that from software.
 
-**Say:** That's why Semester 2 opens with deployment, MLOps and monitoring.
+**Say:** That's why Semester 2 opens with deployment, MLOps, and monitoring.
 
 **Next:** how much process.
 
@@ -97,11 +97,11 @@ Note: **Say:** Every stage has a failure mode. The most common in industry is de
 
 - Formal frameworks help with stakeholders and audits.
 - Too much upfront framing is its own failure mode.
-- Robertson and Robertson size the process to the project: **rabbit, horse or elephant**. Horse is the default.
+- Robertson and Robertson size the process to the project: **rabbit, horse, or elephant**. Horse is the default.
 
 Note: **Say:** Frameworks help with stakeholders and audits. Followed rigidly, they slow you down. Too much upfront framing is its own failure. You can't know what's realistic until you've seen the data.
 
-**Say:** Robertson and Robertson size the process: rabbit, horse or elephant. A rabbit is small and fast, learning from working increments. An elephant needs a complete formal specification. The book argues data science projects should be rabbits wherever possible.
+**Say:** Robertson and Robertson size the process: rabbit, horse, or elephant. A rabbit is small and fast, learning from working increments. An elephant needs a complete formal specification. The book argues data science projects should be rabbits wherever possible.
 
 **Say:** Waterfall was never meant to be rigid. Royce's 1970 paper didn't use the word and asked for feedback loops.
 
@@ -268,7 +268,7 @@ Note: **Say:** The sigmoid squeezes any number into 0 to 1. Large positive score
 
 ---
 
-## Trees, neighbours and Naive Bayes
+## Trees, neighbours, and Naive Bayes
 
 - **Decision trees:** readable, no scaling needed, high variance when deep.
 - **KNN:** no assumed shape. Slow to predict, and needs scaling. Suffers the curse of dimensionality.

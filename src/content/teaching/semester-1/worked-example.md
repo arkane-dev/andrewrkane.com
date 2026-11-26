@@ -7,7 +7,7 @@ order: 4
 
 This is a full capstone, condensed. It shows what each milestone looks like and how the final work scores against the [rubric](/teaching/semester-1/capstone#the-rubric).
 
-A real submission is a repository, a report and a talk. Here, each milestone is cut to its key decisions and numbers. Every number comes from running the code on this page on 21 November 2026.
+A real submission is a repository, a report, and a talk. Here, each milestone is cut to its key decisions, and numbers. Every number comes from running the code on this page on 21 November 2026.
 
 You can't submit this project. Choose a different dataset, or a different question on this one.
 
@@ -63,9 +63,9 @@ Every step runs from the raw download, in this order.
 | `payer_code`, `medical_specialty`: missing → "Missing" | | 44% and 48% missing. Missing is a category, not an error |
 | `A1Cresult`, `max_glu_serum`: missing → "Not measured" | | In this copy of the data, "test not done" is stored as missing |
 | Age band "[70-80)" → 75 | | The midpoint, so age is numeric |
-| Diagnosis codes → 9 groups | | 700 to 800 ICD-9 codes per column. Grouped into circulatory, respiratory, diabetes and so on |
+| Diagnosis codes → 9 groups | | 700 to 800 ICD-9 codes per column. Grouped into circulatory, respiratory, diabetes, and so on |
 
-Then the cleaned data is checked with assertions: no missing values, the target is 0 or 1 and every age is between 5 and 95.
+Then the cleaned data is checked with assertions: no missing values, the target is 0 or 1, and every age is between 5 and 95.
 
 ```python
 d = raw.sort_values("encounter_id")
@@ -187,11 +187,11 @@ Marked strictly: **meets** only when every item in the cell is there.
 
 | Criterion | Mark | Evidence |
 |---|---|---|
-| 1. Framing | **Exceeds** | Decision-maker, target, window, costs and success threshold all set in week 4. The rule baseline tests whether ML is needed. Out of scope: the dataset can't say which patients a visit helps, so the pilot measures it |
+| 1. Framing | **Exceeds** | Decision-maker, target, window, costs, and success threshold all set in week 4. The rule baseline tests whether ML is needed. Out of scope: the dataset can't say which patients a visit helps, so the pilot measures it |
 | 2. Data and exploration | **Exceeds** | Cleaning runs from the download, every step logged with a reason, assertions at the end. Five findings. A leakage check. Finding 1 changed the modelling: first stays only |
 | 3. Modelling and validation | **Meets** | Dummy baseline, three families under identical CV, pipelines throughout, test set used once, compared against fold noise. Not exceeds: no nested CV. The threshold was chosen on out-of-fold scores from the model that was tuned on the same folds, which is slightly optimistic |
 | 4. Evaluation and decision | **Exceeds** | Metric from the costs, threshold from a cost sweep, calibration checked, expected value against every alternative. Error analysis shows who the model misses and what to do about it |
-| 5. Communication and reproducibility | **Meets** | Runs from a fresh clone. The report leads with the recommendation, the main risk and the limits. Not exceeds until a stranger has reproduced it from the README |
+| 5. Communication and reproducibility | **Meets** | Runs from a fresh clone. The report leads with the recommendation, the main risk, and the limits. Not exceeds until a stranger has reproduced it from the README |
 
 All five are at **meets** or better, so this passes.
 

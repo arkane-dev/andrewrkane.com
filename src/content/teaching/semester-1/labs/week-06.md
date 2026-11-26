@@ -7,7 +7,7 @@ time: 3 hours
 
 ## Goal
 
-Answer real business questions with analytical SQL in DuckDB: aggregations, CTEs and window functions. Check one answer in pandas.
+Answer real business questions with analytical SQL in DuckDB: aggregations, CTEs, and window functions. Check one answer in pandas.
 
 ## Data
 
@@ -56,4 +56,4 @@ A notebook with one query per task and its result, and a two-sentence finding fo
 
 ## Stretch
 
-Compute recency, frequency and monetary value (RFM) per customer in one query. You'll use RFM features again in week 11.
+Compute recency, frequency, and monetary value (RFM) per customer in one query. You'll use RFM features again in week 11.

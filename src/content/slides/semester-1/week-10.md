@@ -7,7 +7,7 @@ title: Cross-validation and model selection
 
 Data used to make a decision can't also judge it.
 
-Note: **Time:** 50 minutes. About 30 on the chapter, 10 on the worked example and 5 to brief the capstone plan. The last 45 minutes of the session go to the plan itself, so the lab is shorter this week.
+Note: **Time:** 50 minutes. About 30 on the chapter, 10 on the worked example, and 5 to brief the capstone plan. The last 45 minutes of the session go to the plan itself, so the lab is shorter this week.
 
 **Say:** A model scored on one 80/20 split reports one number, say 94%. A different split could give 91 or 97, and you can't tell which you got. Compare twenty models on that split and report the best, and the number is optimistic by construction.
 
@@ -19,13 +19,13 @@ Note: **Time:** 50 minutes. About 30 on the chapter, 10 on the worked example an
 
 ## The basic rule
 
-- Choosing hyperparameters, features or algorithms on the test set uses it up.
+- Choosing hyperparameters, features, or algorithms on the test set uses it up.
 - After that it no longer estimates performance on unseen data.
 - Cross-validation splits the data many ways and averages.
 
 There's no single best split. There's a distribution of performance.
 
-Note: **Say:** Choose hyperparameters, features or algorithms on the test set, and you've used it up. It no longer estimates performance on unseen data.
+Note: **Say:** Choose hyperparameters, features, or algorithms on the test set, and you've used it up. It no longer estimates performance on unseen data.
 
 **Say:** Cross-validation splits the data many ways and averages. There's no single right split. There's a distribution of performance, and you want both its centre and its spread.
 
@@ -98,7 +98,7 @@ Note: **Say:** Shuffle time-ordered rows and you train on next week to predict t
 
 **Say:** TimeSeriesSplit keeps every validation fold strictly after its training data. Training windows grow. Validation always looks ahead.
 
-**Key line:** any sales, prices, sensors or user behaviour over time: no shuffling.
+**Key line:** any sales, prices, sensors, or user behaviour over time: no shuffling.
 
 **Next:** a subtler way to fool yourself.
 
@@ -230,14 +230,14 @@ Note: **Say:** Tune a random forest with a 3-fold inner search inside a 5-fold o
 
 The last 45 minutes are for your capstone. Write one page:
 
-1. **CV scheme.** Stratified, grouped or time-based? What could leak?
+1. **CV scheme.** Stratified, grouped, or time-based? What could leak?
 2. **Main metric.** From your error costs. Plus one to report alongside.
 3. **Baseline.** The dummy score and your rule. What must a model beat?
 4. **Models.** Three families, and what you'll tune in each.
 
 Give a reason for each. The model report is due in week 12.
 
-Note: **Say:** The last 45 minutes are for your capstone. Write one page: the CV scheme, the main metric, the baseline to beat and three model families, each with a reason. It isn't marked. It becomes the opening of the week 12 model report.
+Note: **Say:** The last 45 minutes are for your capstone. Write one page: the CV scheme, the main metric, the baseline to beat, and three model families, each with a reason. It isn't marked. It becomes the opening of the week 12 model report.
 
 **Do:** walk the room. Ask each pair: "What would leak if you split at random?"
 

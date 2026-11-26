@@ -7,7 +7,7 @@ title: Calculus and optimisation
 
 Training a model is a search for the bottom of a valley.
 
-Note: **Time:** 50 minutes for one chapter. About 20 on gradients and the update rule, 15 on loss functions and optimisers, 10 on the worked example and 5 to check understanding.
+Note: **Time:** 50 minutes for one chapter. About 20 on gradients and the update rule, 15 on loss functions and optimisers, 10 on the worked example, and 5 to check understanding.
 
 **Say:** Last week, linear regression had an exact formula. Almost nothing else does. Logistic regression and neural networks are found by search. Start from a guess and improve it.
 
@@ -86,7 +86,7 @@ There's no universal right value. Read the loss curve.
 
 Note: **Say:** Too large and you overshoot the bottom, land higher on the other side, and the loss bounces or blows up. Too small and you get there eventually, after far more steps. Just right falls fast, then levels off.
 
-**Say:** The right value depends on the problem, the model and the scale of the inputs. That's why schedules shrink it during training.
+**Say:** The right value depends on the problem, the model, and the scale of the inputs. That's why schedules shrink it during training.
 
 **Key line:** read the loss curve. It tells you which of the three you're in.
 
@@ -246,7 +246,7 @@ Note: **Say:** The simplest case. f(x) = x², starting at 3, learning rate 0.2. 
 
 - 200 rows, one feature, full-batch gradient descent at $\alpha = 0.1$.
 - The loss falls from 6934.10 to **406.52** by epoch 40.
-- Gradient descent, the normal equations and sklearn all give $\mathbf{w} = [-0.690, 80.790]$.
+- Gradient descent, the normal equations, and sklearn all give $\mathbf{w} = [-0.690, 80.790]$.
 
 Iterative search and closed-form algebra find the same optimum. Convexity guarantees it.
 

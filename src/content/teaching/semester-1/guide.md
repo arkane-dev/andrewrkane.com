@@ -5,7 +5,7 @@ zh: 教师指南
 order: 7
 ---
 
-This guide is for anyone teaching Semester 1: a university module, a company training cohort or a study group. Everything the learners use is free and on this site.
+This guide is for anyone teaching Semester 1: a university module, a company training cohort, or a study group. Everything the learners use is free and on this site.
 
 ## How a week runs
 
@@ -105,4 +105,4 @@ Allow about 45 minutes per project. Moderate a sample of five: two markers mark 
 
 - The slides work with a keyboard and a screen reader. Each slide is announced as it changes.
 - If you record lectures, add captions.
-- Labs ask for charts. Ask learners to give each chart a title, axis labels and a sentence that states the finding. The sentence also serves as a text alternative.
+- Labs ask for charts. Ask learners to give each chart a title, axis labels, and a sentence that states the finding. The sentence also serves as a text alternative.

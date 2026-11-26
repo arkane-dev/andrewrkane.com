@@ -7,7 +7,7 @@ title: Ensemble methods
 
 Many models, making different mistakes.
 
-Note: **Time:** 50 minutes for one chapter. About 25 on bagging, boosting and stacking, 15 on the worked example and 10 on choosing and checks.
+Note: **Time:** 50 minutes for one chapter. About 25 on bagging, boosting, and stacking, 15 on the worked example, and 10 on choosing and checks.
 
 **Say:** A single decision tree is fragile. Change the data a little and you get a different tree. Grow it deep and it overfits. Keep it shallow and it underfits. Yet combine trees and you get the most accurate models for tabular data.
 
@@ -133,7 +133,7 @@ Note: **Say:** Friedman, 2001. Recall gradient descent from week 3: nudge the we
 - **XGBoost** (2016): L1/L2 regularisation on leaves, pruning, native missing values, subsampling, parallel splits. Used by 17 of 29 winning Kaggle solutions published in 2015.
 - **LightGBM** (2017): grows leaf-wise and uses sampling and feature bundling tricks. Much faster on large data.
 
-Note: **Say:** XGBoost, 2016, engineered gradient boosting. It adds regularisation on leaf values, pruning, built-in handling of missing values, subsampling and parallel split finding. Its paper reports it in 17 of 29 winning Kaggle solutions published in 2015.
+Note: **Say:** XGBoost, 2016, engineered gradient boosting. It adds regularisation on leaf values, pruning, built-in handling of missing values, subsampling, and parallel split finding. Its paper reports it in 17 of 29 winning Kaggle solutions published in 2015.
 
 **Say:** LightGBM, 2017, from Microsoft. It grows the most useful leaf first instead of level by level, and adds sampling and feature-bundling tricks. Much faster on large data.
 
@@ -244,7 +244,7 @@ Note: **Say:** Stack the random forest and LightGBM with a ridge meta-learner. R
 - Start with LightGBM when data is large or time is short.
 - Stack only when the last fraction of a percent matters.
 
-Note: **Say:** Random forest is the robust baseline: little tuning, hard to break. Boosted trees are usually more accurate on tabular data but need tuning: learning rate, depth and number of rounds. That sensitivity is also why they win once tuned.
+Note: **Say:** Random forest is the robust baseline: little tuning, hard to break. Boosted trees are usually more accurate on tabular data but need tuning: learning rate, depth, and number of rounds. That sensitivity is also why they win once tuned.
 
 **Say:** Start with LightGBM when the data is large or time is short. Stack only when the last fraction of a percent matters, as in competitions.
 

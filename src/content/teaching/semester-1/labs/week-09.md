@@ -25,14 +25,14 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 
 1. Fit a linear regression and a single decision tree. Report test RMSE for both. These are your baselines.
 2. Fit a random forest. Tune `n_estimators` and `max_depth` (Procedure 12.1). Plot validation RMSE against the number of trees. Where does it level off?
-3. Fit a gradient-boosted model: `HistGradientBoostingRegressor`, XGBoost or LightGBM. Use early stopping on a validation split.
-4. Compare all four models in one table: test RMSE, training time and prediction time. Use Procedure 12.3 to say which you'd ship.
+3. Fit a gradient-boosted model: `HistGradientBoostingRegressor`, XGBoost, or LightGBM. Use early stopping on a validation split.
+4. Compare all four models in one table: test RMSE, training time, and prediction time. Use Procedure 12.3 to say which you'd ship.
 5. Plot feature importance for the forest (Procedure 12.2). Then compute permutation importance on the test set. Where do they disagree, and why?
 6. Look at the 20 largest errors of your best model. How many are capped districts?
 
 ## Deliverable
 
-A notebook with the comparison table, both importance plots and a paragraph on task 6.
+A notebook with the comparison table, both importance plots, and a paragraph on task 6.
 
 ## Done when
 
@@ -42,4 +42,4 @@ A notebook with the comparison table, both importance plots and a paragraph on t
 
 ## Stretch
 
-Build a stacking ensemble from the forest, the boosted model and a ridge regression (Procedure 12.4). Does it beat the best single model by enough to justify it?
+Build a stacking ensemble from the forest, the boosted model, and a ridge regression (Procedure 12.4). Does it beat the best single model by enough to justify it?

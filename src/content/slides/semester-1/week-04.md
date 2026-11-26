@@ -7,7 +7,7 @@ title: Information theory
 
 One idea, four angles: how surprising is an event?
 
-Note: **Time:** 50 minutes for one chapter. About 25 on the four ideas, 15 on the worked example, 5 on the mental model and 5 to check understanding.
+Note: **Time:** 50 minutes for one chapter. About 25 on the four ideas, 15 on the worked example, 5 on the mental model, and 5 to check understanding.
 
 **Say:** Why does a classifier's loss use a logarithm? Why do trees split on "information gain"? Why does RLHF use a penalty called KL divergence? One answer covers all three: information theory.
 
@@ -117,7 +117,7 @@ $$\mathrm{KL}(P \,\|\, Q) = \sum_{x} P(x) \log \frac{P(x)}{Q(x)}$$
 
 - Always $\geq 0$. Zero only when $Q = P$.
 - **Asymmetric:** $\mathrm{KL}(P\|Q) \neq \mathrm{KL}(Q\|P)$. Each direction answers a different question.
-- Used for drift detection, VAEs, knowledge distillation and the RLHF penalty.
+- Used for drift detection, VAEs, knowledge distillation, and the RLHF penalty.
 
 Note: **Say:** KL divergence measures how different Q is from a reference P. It's never negative, and it's zero only when they match. It is not a distance: swap the arguments and you get a different number.
 

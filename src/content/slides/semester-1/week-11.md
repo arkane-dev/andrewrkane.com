@@ -7,7 +7,7 @@ title: Feature engineering and feature selection
 
 What information is hiding in this column that the model can't see?
 
-Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 14, 22 on Chapter 15, 3 to launch the research challenge and 5 to check understanding.
+Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 14, 22 on Chapter 15, 3 to launch the research challenge, and 5 to check understanding.
 
 **Say:** Cross-validation is set up. Several algorithms are tried. Accuracy is stuck. Often the bottleneck isn't the model. It's the features. A model can only use the signal it's given.
 
@@ -21,14 +21,14 @@ Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 14, 22 on Chapt
 
 - A measurable property of an observation that a model uses to predict.
 - Feature engineering makes patterns easier to learn.
-- A datetime hides day of week, hour, holidays and recency.
+- A datetime hides day of week, hour, holidays, and recency.
 - An address hides a city, a region, a distance.
 
 The model can only use what you make visible.
 
 Note: **Say:** A feature is a measurable property a model uses to predict. Feature engineering makes patterns easier to learn.
 
-**Say:** One datetime column hides day of week, time of day, holidays and how recent something was. An address hides a city, a region and a distance. The model sees an opaque value unless you pull these out.
+**Say:** One datetime column hides day of week, time of day, holidays, and how recent something was. An address hides a city, a region, and a distance. The model sees an opaque value unless you pull these out.
 
 **Ask:** "What's hiding in an email address?" *Listen for:* the domain, a work or personal account, maybe a company.
 
@@ -101,7 +101,7 @@ Note: **Say:** One-hot gives a column per category. Best for unordered categorie
 
 $$x_{\sin} = \sin\left(\frac{2\pi h}{24}\right) \qquad x_{\cos} = \cos\left(\frac{2\pi h}{24}\right)$$
 
-Note: **Say:** Pull out hour, day of week, month, weekend, holiday and days since an event. Then fix cycles. As a raw number, hour 23 is 23 away from hour 0. In reality it's one hour.
+Note: **Say:** Pull out hour, day of week, month, weekend, holiday, and days since an event. Then fix cycles. As a raw number, hour 23 is 23 away from hour 0. In reality it's one hour.
 
 **Say:** Map the cycle onto a circle with sine and cosine. You need both. Sine alone gives two hours of the day the same value.
 
@@ -132,7 +132,7 @@ The best feature engineers talk to domain experts before they write code.
 
 Note: **Say:** An interaction is a product or ratio of two features. A big house in an expensive area is worth more than the two premiums added. Trees build interactions through their splits. Linear models need them written out.
 
-**Say:** Domain features usually beat generic ones. For churn, RFM: recency, frequency and monetary value. Direct-mail marketers used it by hand for decades before machine learning.
+**Say:** Domain features usually beat generic ones. For churn, RFM: recency, frequency, and monetary value. Direct-mail marketers used it by hand for decades before machine learning.
 
 **Key line:** the best feature engineers talk to domain experts before they write code.
 
@@ -146,7 +146,7 @@ Note: **Say:** An interaction is a product or ratio of two features. A big house
 - Wrap them in a `ColumnTransformer` inside a `Pipeline`.
 - Validate every new feature with cross-validation. More features means more room to overfit.
 
-Note: **Say:** Anything that learns from data, such as a scaler, imputer or encoder, is fit on training folds only. Wrap them in a ColumnTransformer inside a Pipeline, and cross-validate the whole thing.
+Note: **Say:** Anything that learns from data, such as a scaler, imputer, or encoder, is fit on training folds only. Wrap them in a ColumnTransformer inside a Pipeline, and cross-validate the whole thing.
 
 **Say:** Every new feature adds room to overfit. Check each one with cross-validation, not by eye.
 
@@ -342,7 +342,7 @@ Note: **Say:** Selection keeps meaning. You can say "we use income and tenure". 
 
 Selection with a real model beats using everything, with half the columns.
 
-Note: **Say:** A synthetic dataset: 10 informative features, 10 redundant blends of them and 30 pure noise. Random forest on each selected set.
+Note: **Say:** A synthetic dataset: 10 informative features, 10 redundant blends of them, and 30 pure noise. Random forest on each selected set.
 
 **Say:** RFECV and forest importance beat using all 50, with about half the columns. The mutual information filter and PCA fall below the baseline.
 
@@ -376,7 +376,7 @@ Note: **Say:** PCA needed 37 components to reach 95% of the variance. After scal
 
 The menu and the checklist are on the [research challenge](/teaching/semester-1/research-challenge) page.
 
-Note: **Say:** In pairs, pick one metric the book doesn't cover. Build it from scratch in NumPy, find a case where it misleads, write a one-page card and teach it to the class in five minutes next week. It's marked done or not yet.
+Note: **Say:** In pairs, pick one metric the book doesn't cover. Build it from scratch in NumPy, find a case where it misleads, write a one-page card, and teach it to the class in five minutes next week. It's marked done or not yet.
 
 **Do:** have pairs claim metrics before they leave, on a shared list. Each metric goes once. Fourteen are on the menu.
 

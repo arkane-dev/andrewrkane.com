@@ -7,7 +7,7 @@ time: 3 hours
 
 ## Goal
 
-Engineer time, weather and interaction features that a model can use. Then prune them and see what selection and PCA keep.
+Engineer time, weather, and interaction features that a model can use. Then prune them and see what selection and PCA keep.
 
 ## Data
 

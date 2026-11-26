@@ -30,7 +30,7 @@ X_m, y_m = mammo.data, (mammo.target == "1").astype(int)
 
 1. Scale the bean features. Explain what happens to k-means if you don't.
 2. Choose K with the elbow method and the silhouette score (Procedure 19.1). Do they agree? Do they find 7?
-3. Run k-means, a Gaussian mixture, DBSCAN and agglomerative clustering (Procedure 19.2). For DBSCAN, choose `eps` from a k-distance plot.
+3. Run k-means, a Gaussian mixture, DBSCAN, and agglomerative clustering (Procedure 19.2). For DBSCAN, choose `eps` from a k-distance plot.
 4. Score each method two ways: silhouette (no labels) and adjusted Rand index against the hidden labels (Procedure 19.4). Do the two scores rank the methods the same way?
 5. Crosstab your best clustering against the true varieties. Which varieties get merged? Look at their measurements and explain why.
 6. Mammography: fit an isolation forest without using the labels (Procedure 19.3). Set `contamination` to 0.023.
@@ -38,7 +38,7 @@ X_m, y_m = mammo.data, (mammo.target == "1").astype(int)
 
 ## Deliverable
 
-A notebook with the K-selection plots, a table of silhouette and ARI per method, the crosstab and the anomaly precision-recall plot.
+A notebook with the K-selection plots, a table of silhouette and ARI per method, the crosstab, and the anomaly precision-recall plot.
 
 ## Done when
 

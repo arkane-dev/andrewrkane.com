@@ -1,6 +1,6 @@
 ---
 title: Datasets
-description: Every dataset Semester 1 uses, with its source, size, license and how to load it. All checked on 20 November 2026.
+description: Every dataset Semester 1 uses, with its source, size, license, and how to load it. All checked on 20 November 2026.
 zh: 数据集
 order: 6
 ---
@@ -11,15 +11,15 @@ Every lab loads its data with one line of code. Nothing needs an account or a ma
 
 | Week | Dataset | Rows | License | Source |
 |---|---|---|---|---|
-| 2, 3 | Palmer penguins | 344 | CC0 | [Horst, Hill and Gorman](https://allisonhorst.github.io/palmerpenguins/) |
+| 2, 3 | Palmer penguins | 344 | CC0 | [Horst, Hill, and Gorman](https://allisonhorst.github.io/palmerpenguins/) |
 | 4 | Mushroom | 8,124 | CC BY 4.0 | [UCI](https://doi.org/10.24432/C5959T) |
 | 5 | Air Quality | 9,357 | CC BY 4.0 | [UCI, De Vito](https://doi.org/10.24432/C59K5F) |
 | 6 | Online Retail | 541,909 | CC BY 4.0 | [UCI, Chen](https://doi.org/10.24432/C5BW33) |
 | 7, 9 | California housing | 20,640 | Not stated. 1990 US Census data | [StatLib](https://www.dcc.fc.up.pt/~ltorgo/Regression/cal_housing.html), via scikit-learn |
-| 8, 12 | Bank Marketing | 45,211 | CC BY 4.0 | [UCI, Moro, Rita and Cortez](https://doi.org/10.24432/C5K306) |
+| 8, 12 | Bank Marketing | 45,211 | CC BY 4.0 | [UCI, Moro, Rita, and Cortez](https://doi.org/10.24432/C5K306) |
 | 10 | Statlog German Credit | 1,000 | CC BY 4.0 | [UCI, Hofmann](https://doi.org/10.24432/C5NC77) |
 | 11 | Bike Sharing | 17,379 | CC BY 4.0 | [UCI, Fanaee-T](https://doi.org/10.24432/C5W894) |
-| 13 | Wine Quality | 6,497 | CC BY 4.0 | [UCI, Cortez and others](https://doi.org/10.24432/C56S3T) |
+| 13 | Wine Quality | 6,497 | CC BY 4.0 | [UCI, Cortez, and others](https://doi.org/10.24432/C56S3T) |
 | 14 | Dry Bean | 13,611 | CC BY 4.0 | [UCI](https://doi.org/10.24432/C50S4B) |
 | 14 | Mammography | 11,183 | Public | [OpenML 310](https://www.openml.org/d/310) |
 | 15 | Mauna Loa CO₂ | 2,284 weeks | Public domain (NOAA) | Ships with [statsmodels](https://www.statsmodels.org/stable/datasets/generated/co2.html) |
@@ -56,11 +56,11 @@ Some labs depend on a dataset's flaws. Don't clean these away before the lab ask
 - **Air Quality** codes missing readings as `-200`. One column is about 90% missing.
 - **California housing** caps house value and house age at a maximum. 965 and 1,273 rows sit on the caps.
 - **Bank Marketing** has a column that's only known after the call ends. Week 8 asks you to find it.
-- **Online Retail** has cancellations, negative quantities and about 25% of rows with no customer ID.
+- **Online Retail** has cancellations, negative quantities, and about 25% of rows with no customer ID.
 
 ## Companion notebook data
 
-The chapter notebooks mostly use synthetic data, generated in the notebook, and datasets that ship with scikit-learn: iris, breast cancer and digits. Two notebooks download data:
+The chapter notebooks mostly use synthetic data, generated in the notebook, and datasets that ship with scikit-learn: iris, breast cancer, and digits. Two notebooks download data:
 
 | Chapter | Data | Source | Checked |
 |---|---|---|---|

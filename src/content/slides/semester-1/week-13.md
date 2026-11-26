@@ -7,7 +7,7 @@ title: Hyperparameter optimisation and regularisation
 
 A search you can evaluate but can't differentiate.
 
-Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 17, 25 on Chapter 18 and 5 to check understanding.
+Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 17, 25 on Chapter 18, and 5 to check understanding.
 
 **Say:** Every algorithm has dials set before training: how many trees, how deep, how fast to learn. A well-tuned ordinary algorithm can beat a badly tuned state-of-the-art one.
 
@@ -199,13 +199,13 @@ Note: **Time:** about 25 minutes for this chapter.
 - With enough freedom, a model memorises any training set.
 - More data helps, but often isn't available.
 - **Regularisation** adds a cost for complexity to the objective.
-- Penalties, dropout, depth limits and early stopping are all forms of it.
+- Penalties, dropout, depth limits, and early stopping are all forms of it.
 
 It trades a little more bias for a lot less variance.
 
 Note: **Say:** Give a model enough freedom and it memorises any training set. More data helps, but often you can't get it. So you limit how much it's allowed to memorise.
 
-**Say:** Regularisation adds a cost for complexity to what the model minimises. Penalties on weights, dropout, depth limits and early stopping all do this.
+**Say:** Regularisation adds a cost for complexity to what the model minimises. Penalties on weights, dropout, depth limits, and early stopping all do this.
 
 **Key line:** it trades a little more bias for a lot less variance. Week 8's trade-off, now with a dial.
 

@@ -7,7 +7,7 @@ time: 3 hours
 
 ## Goal
 
-Run the first lap of the lifecycle on a real project. Write a charter, find the leak, build a baseline and compare three model families fairly.
+Run the first lap of the lifecycle on a real project. Write a charter, find the leak, build a baseline, and compare three model families fairly.
 
 ## Data
 
@@ -27,13 +27,13 @@ bank["y"].value_counts(normalize=True)
 3. Note how missing values and "never contacted" are coded in `pdays`, `poutcome` and `contact`. Decide how to handle each.
 4. Hold out a stratified test set of 20%. Don't look at it again until task 7.
 5. Build a `Pipeline` with a `ColumnTransformer`: scale the numeric columns, one-hot the categorical ones.
-6. Compare four models under identical conditions (Procedure 11.2): a dummy baseline that always says "no", logistic regression, a decision tree and k-nearest neighbours. Use 5-fold stratified CV and report ROC-AUC and recall.
+6. Compare four models under identical conditions (Procedure 11.2): a dummy baseline that always says "no", logistic regression, a decision tree, and k-nearest neighbours. Use 5-fold stratified CV and report ROC-AUC and recall.
 7. Score the best model once on the test set. Compare its train and test scores (Procedure 11.4). Is it overfitting?
 8. Refit the best model with the leaky column included. Report how much the score jumps. That jump is what a leak looks like.
 
 ## Deliverable
 
-The charter, a results table for task 6, the test score and a paragraph on the leak.
+The charter, a results table for task 6, the test score, and a paragraph on the leak.
 
 ## Done when
 

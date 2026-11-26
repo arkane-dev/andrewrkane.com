@@ -37,7 +37,7 @@ A short EDA report: the five findings, their charts, and a list of the data issu
 ## Done when
 
 - Both capped columns are found, with counts.
-- Every chart has a title, labelled axes and units.
+- Every chart has a title, labelled axes, and units.
 - Each finding is one sentence a non-specialist could read.
 
 ## Stretch

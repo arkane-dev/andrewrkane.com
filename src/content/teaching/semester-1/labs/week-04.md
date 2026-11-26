@@ -7,7 +7,7 @@ time: 2 hours
 
 ## Goal
 
-Compute entropy, information gain and cross-entropy by hand, then check them with library code. Find the single feature that best separates edible from poisonous mushrooms.
+Compute entropy, information gain, and cross-entropy by hand, then check them with library code. Find the single feature that best separates edible from poisonous mushrooms.
 
 ## Data
 
@@ -35,7 +35,7 @@ mush["poisonous"].value_counts()
 
 ## Deliverable
 
-A notebook with the ranked information-gain table, the crosstab and a short paragraph on tasks 4 and 6.
+A notebook with the ranked information-gain table, the crosstab, and a short paragraph on tasks 4 and 6.
 
 ## Done when
 

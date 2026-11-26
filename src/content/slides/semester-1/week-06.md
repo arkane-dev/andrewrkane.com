@@ -7,7 +7,7 @@ title: SQL for data science
 
 From "I can write a WHERE clause" to "I can answer the business question".
 
-Note: **Time:** 50 minutes for one chapter. About 25 on the tools, 15 on the worked example and 10 on the mental model and checks.
+Note: **Time:** 50 minutes for one chapter. About 25 on the tools, 15 on the worked example, and 10 on the mental model and checks.
 
 **Say:** Most of you can already write `SELECT * FROM orders WHERE status = 'active'`. That retrieves records. Tonight is SQL that answers questions: which customers grew their spend, what share of revenue comes from the top tenth.
 
@@ -24,7 +24,7 @@ Note: **Time:** 50 minutes for one chapter. About 25 on the tools, 15 on the wor
 - SQL is declarative. You describe the result. The query planner decides how.
 - The shift that unlocks it: think in **aggregations over groups**.
 
-Note: **Say:** Operational SQL looks up a record. Analytical SQL summarises, ranks and compares over many rows. Many capable engineers stall the first time they get a warehouse table and a business question instead of a lookup.
+Note: **Say:** Operational SQL looks up a record. Analytical SQL summarises, ranks, and compares over many rows. Many capable engineers stall the first time they get a warehouse table and a business question instead of a lookup.
 
 **Say:** SQL is declarative. You describe the result. The planner chooses how to get it.
 
@@ -173,10 +173,10 @@ Note: **Say:** The same query on a billion rows can take minutes or fail. The SQ
 ## SQL or pandas?
 
 - **SQL** when the data lives in a database, the query joins several tables, or the data won't fit in memory.
-- **pandas** for in-memory work, reshaping and plotting.
+- **pandas** for in-memory work, reshaping, and plotting.
 - DuckDB runs SQL directly on DataFrames. You don't have to pick one.
 
-Note: **Say:** Not a rivalry. SQL when the data lives in a database, when you join many tables, or when it won't fit in memory. pandas for in-memory work, custom feature engineering and plotting.
+Note: **Say:** Not a rivalry. SQL when the data lives in a database, when you join many tables, or when it won't fit in memory. pandas for in-memory work, custom feature engineering, and plotting.
 
 **Say:** Strong data scientists use both as stages. Aggregate in the database, then finish features in Python. A ten-table join written as pandas merges is slow and hard to read.
 

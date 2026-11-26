@@ -15,7 +15,7 @@ Semester 1 has three kinds of assessment. Quizzes and the exam check what you kn
 | Labs | Practice | Not graded | Not needed |
 | Research challenge | Researching and teaching one metric, in pairs | Not graded | Not needed |
 
-To pass the semester, you need all three: every quiz, the exam and the capstone.
+To pass the semester, you need all three: every quiz, the exam, and the capstone.
 
 ## Chapter quizzes
 
@@ -32,7 +32,7 @@ The [exam](/teaching/semester-1/exam) has 40 questions across all 20 chapters. N
 - You get no feedback until you submit.
 - The questions come in a fixed order. You can move back and forth and flag questions to revisit.
 - Allow 90 minutes. The timer is optional for self-study. Your instructor may require it.
-- You see your score, the pass mark, a result by chapter and an explanation for every question after you submit.
+- You see your score, the pass mark, a result by chapter, and an explanation for every question after you submit.
 
 Take it after week 15, once every quiz is at 80% or more.
 
@@ -40,7 +40,7 @@ The exam runs in your browser, so its answers are in the page. That's fine for s
 
 ## Capstone project
 
-The [capstone](/teaching/semester-1/capstone) runs through the whole semester, with four milestones. It's marked against a rubric of five criteria. Each one is scored **not yet**, **meets** or **exceeds**.
+The [capstone](/teaching/semester-1/capstone) runs through the whole semester, with four milestones. It's marked against a rubric of five criteria. Each one is scored **not yet**, **meets**, or **exceeds**.
 
 You pass when every criterion is at **meets** or better. Strength in one area can't make up for a gap in another. A project with a brilliant model and no honest validation hasn't passed.
 
@@ -60,4 +60,4 @@ A lab is done when:
 
 ## Research challenge
 
-In weeks 11 and 12, you and a partner research one evaluation metric the book doesn't cover, build it from scratch and teach it to the class in five minutes. The [challenge page](/teaching/semester-1/research-challenge) has the menu and the checklist. Like a lab, it's **done** or **not yet**.
+In weeks 11 and 12, you and a partner research one evaluation metric the book doesn't cover, build it from scratch, and teach it to the class in five minutes. The [challenge page](/teaching/semester-1/research-challenge) has the menu and the checklist. Like a lab, it's **done** or **not yet**.

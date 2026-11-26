@@ -1,6 +1,6 @@
 ---
 title: Research challenge
-description: Weeks 11 and 12. In pairs, research one evaluation metric the book doesn't cover, build it from scratch and teach it to the class in five minutes.
+description: Weeks 11 and 12. In pairs, research one evaluation metric the book doesn't cover, build it from scratch, and teach it to the class in five minutes.
 zh: 研究挑战
 order: 5
 ---
@@ -13,14 +13,14 @@ Chapter 16 grades one classifier against known labels. Real evaluation asks more
 - Does the ranking put the best items first?
 - Does the model treat every group the same?
 
-Each question has its own metric. In this challenge, you and a partner pick one metric, become the class expert on it and teach it to everyone else.
+Each question has its own metric. In this challenge, you and a partner pick one metric, become the class expert on it, and teach it to everyone else.
 
 ## How it runs
 
 | When | What happens |
 |---|---|
 | Week 11 | Form a pair. Pick a metric from the menu. Each metric can only be taken once, so claim it early |
-| Weeks 11 and 12 | Research it, build it and write the metric card |
+| Weeks 11 and 12 | Research it, build it, and write the metric card |
 | Week 12 session | Five-minute talks, one per pair |
 
 Plan on about six hours each, spread over the two weeks. Your capstone model report is also due in week 12, so start in week 11.
@@ -45,8 +45,8 @@ None of these are evaluation metrics in the book. KL divergence appears in Chapt
 | NDCG | Does a ranking put the most relevant items near the top? | `sklearn.metrics.ndcg_score` | [Järvelin and Kekäläinen (2002)](https://doi.org/10.1145/582415.582418) |
 | Pinball loss | How good is a predicted quantile, such as the 90th percentile? | `sklearn.metrics.mean_pinball_loss` | [Koenker and Bassett (1978)](https://doi.org/10.2307/1913643) |
 | Interval coverage and the interval score | Do 90% prediction intervals hold 90% of outcomes, and how wide are they? | A hand count on a tiny example | [Gneiting and Raftery (2007)](https://doi.org/10.1198/016214506000001437) |
-| Demographic parity difference | Does the model flag every group at the same rate? | `fairlearn.metrics.demographic_parity_difference` | [Barocas, Hardt and Narayanan](https://fairmlbook.org/classification.html), the classification chapter |
-| Equalised odds difference | Does the model make the same kinds of error for every group? | `fairlearn.metrics.equalized_odds_difference` | [Hardt, Price and Srebro (2016)](https://arxiv.org/abs/1610.02413) |
+| Demographic parity difference | Does the model flag every group at the same rate? | `fairlearn.metrics.demographic_parity_difference` | [Barocas, Hardt, and Narayanan](https://fairmlbook.org/classification.html), the classification chapter |
+| Equalised odds difference | Does the model make the same kinds of error for every group? | `fairlearn.metrics.equalized_odds_difference` | [Hardt, Price, and Srebro (2016)](https://arxiv.org/abs/1610.02413) |
 
 You can propose a metric that isn't on the menu. Check it with your instructor first.
 

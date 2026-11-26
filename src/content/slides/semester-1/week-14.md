@@ -7,7 +7,7 @@ title: Unsupervised learning
 
 No labels. What does "similar" mean here?
 
-Note: **Time:** 50 minutes for one chapter. About 25 on the algorithms, 10 on judging and choosing, 10 on the worked example and 5 to check understanding.
+Note: **Time:** 50 minutes for one chapter. About 25 on the algorithms, 10 on judging and choosing, 10 on the worked example, and 5 to check understanding.
 
 **Say:** Every model so far needed labels. Someone marked each example malignant or benign, fraud or not. Labels take time and money. Often there are none: which customers are alike? Does this log line look odd?
 
@@ -47,7 +47,7 @@ Note: **Say:** Clustering groups similar things without being told the groups: c
 
 Note: **Do:** draw a scatter on the board with two blobs. Place two crosses at random, assign points to the nearest cross, move each cross to the middle of its points. Two rounds is enough.
 
-**Say:** Fast, simple and easy to explain. But you choose K, and it assumes compact, round, similar-sized clusters. It settles in a local minimum, so it's run from several starts.
+**Say:** Fast, simple, and easy to explain. But you choose K, and it assumes compact, round, similar-sized clusters. It settles in a local minimum, so it's run from several starts.
 
 **Say:** Sometimes K is obvious, like malignant or benign. Sometimes the business decides: 3 customer tiers or 300 micro-segments. The data can't tell you which.
 

@@ -7,7 +7,7 @@ title: The Python stack and cleaning data
 
 Know which layer a problem lives in.
 
-Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 6, 25 on Chapter 7 and 5 to check understanding.
+Note: **Time:** 50 minutes for two chapters. About 20 on Chapter 6, 25 on Chapter 7, and 5 to check understanding.
 
 **Say:** Python wasn't designed for data science. It won because of a stack of libraries, each fixing what the layer below can't. Tonight is a map of that stack, then the work that takes most of a data scientist's time: cleaning.
 
@@ -46,7 +46,7 @@ Note: **Say:** Every later chapter assumes this stack. Not memorised syntax: App
 
 Each layer builds on the one below.
 
-Note: **Say:** Read it from the bottom. NumPy gives fast arrays. scipy adds tests and optimisation. matplotlib and seaborn draw. pandas adds labels and mixed types. scikit-learn, XGBoost and statsmodels put models on top.
+Note: **Say:** Read it from the bottom. NumPy gives fast arrays. scipy adds tests and optimisation. matplotlib and seaborn draw. pandas adds labels and mixed types. scikit-learn, XGBoost, and statsmodels put models on top.
 
 **Say:** The layers leak in useful ways. pandas columns are NumPy arrays underneath. That's why pandas is fast, why `.to_numpy()` exists, and why sklearn wants arrays in the end.
 
@@ -68,7 +68,7 @@ x = np.arange(1_000_000)
 y = x * 2          # one call, no Python loop
 ```
 
-Note: **Say:** A Python loop checks the type, looks up the operator and creates a new object on every step. At a million elements, that overhead dominates. NumPy stores one type in one block of memory and runs the loop in C. Typically 50 to 200 times faster for simple operations.
+Note: **Say:** A Python loop checks the type, looks up the operator, and creates a new object on every step. At a million elements, that overhead dominates. NumPy stores one type in one block of memory and runs the loop in C. Typically 50 to 200 times faster for simple operations.
 
 **Say:** Broadcasting stretches shapes to match without a loop: `array + 5` adds 5 everywhere. Careful: shapes that line up by accident broadcast silently and give a wrong answer.
 
@@ -84,7 +84,7 @@ Note: **Say:** A Python loop checks the type, looks up the operator and creates 
 - The **index** labels every row. pandas aligns data on it automatically.
 - Built on NumPy, so column operations stay vectorised.
 
-Note: **Say:** NumPy has no column names, no row labels and one type per array. Real data has all three. pandas adds a Series, one labelled column, and a DataFrame, a table with a type per column.
+Note: **Say:** NumPy has no column names, no row labels, and one type per array. Real data has all three. pandas adds a Series, one labelled column, and a DataFrame, a table with a type per column.
 
 **Say:** The index labels every row, not just its position. pandas lines up data on it automatically. That helps with joins and time series, and surprises people when two indexes don't match.
 
@@ -196,7 +196,7 @@ A model faithfully learns whatever corruption you give it.
 
 Note: **Time:** about 25 minutes for this chapter.
 
-**Say:** Real data arrives with gaps, typos, duplicates, wrong types and encoding errors. A model doesn't average the mess away. It learns it.
+**Say:** Real data arrives with gaps, typos, duplicates, wrong types, and encoding errors. A model doesn't average the mess away. It learns it.
 
 **Key line:** cleaning isn't the chore before the real work. On most projects it is the real work.
 
@@ -290,7 +290,7 @@ Note: **Say:** Two common detectors. The IQR fence uses quartiles, so it's robus
 - **Inconsistent categories:** `'F'`, `'female'` and `'FEMALE'` are three categories to a model.
 - **Schema violations:** a negative age, `'not a date'` in a date column.
 
-Note: **Say:** Duplicates split across train and test inflate accuracy. The model is tested on rows it has memorised. Wrong types: one "unknown" turns a number column into text, and text compares letter by letter, so "10" is less than "9". Encoding errors: São Paulo read with the wrong encoding becomes SÃ£o Paulo, and one city becomes two categories. Inconsistent categories: F, female and FEMALE are three values to a model. Schema violations: a negative age parses fine and still means nothing.
+Note: **Say:** Duplicates split across train and test inflate accuracy. The model is tested on rows it has memorised. Wrong types: one "unknown" turns a number column into text, and text compares letter by letter, so "10" is less than "9". Encoding errors: São Paulo read with the wrong encoding becomes SÃ£o Paulo, and one city becomes two categories. Inconsistent categories: F, female, and FEMALE are three values to a model. Schema violations: a negative age parses fine and still means nothing.
 
 **Key line:** none of these crash. That's what makes them dangerous.
 
@@ -309,7 +309,7 @@ Note: **Say:** Duplicates split across train and test inflate accuracy. The mode
 - 2 invalid dates
 - 8 city names hit by an encoding error
 
-Note: **Say:** The notebook builds a mess on purpose, so we know every defect in advance. 500 employees, plus 5 duplicates. Missing ages, one age of 312, ten spellings of two genders, experience stored as text, two invalid dates and eight corrupted city names.
+Note: **Say:** The notebook builds a mess on purpose, so we know every defect in advance. 500 employees, plus 5 duplicates. Missing ages, one age of 312, ten spellings of two genders, experience stored as text, two invalid dates, and eight corrupted city names.
 
 **Ask:** "Before cleaning, which of these would you check first, and why?" *Listen for:* duplicates first, then types. Everything after depends on them.
 
@@ -326,7 +326,7 @@ Duplicates → types → categories → encoding → outliers → missing values
 - IQR flags only the 312. A domain cap of 16–90 states what a valid age is.
 - Result: **498 clean rows** and no silent errors.
 
-Note: **Say:** Order matters. Duplicates first, so later counts are right. Then types, categories, encoding, outliers, missing values and validation. 505 rows become 500. Encoding repair restores all seven visibly mangled cities. The IQR fence flags only the 312. A domain cap of 16 to 90 then states what a valid age is.
+Note: **Say:** Order matters. Duplicates first, so later counts are right. Then types, categories, encoding, outliers, missing values, and validation. 505 rows become 500. Encoding repair restores all seven visibly mangled cities. The IQR fence flags only the 312. A domain cap of 16 to 90 then states what a valid age is.
 
 **Say:** The eighth encoding error hit a plain-ASCII name, so nothing looked wrong. Only understanding the cause finds it.
 
@@ -358,11 +358,11 @@ Note: **Say:** Find, understand, decide, validate, then go round again. Each fix
 
 - Every unchecked assumption is a bug waiting to surface in predictions.
 - The goal isn't a perfect dataset.
-- It's one where every anomaly was noticed, understood and handled on purpose.
+- It's one where every anomaly was noticed, understood, and handled on purpose.
 
 Note: **Say:** Data cleaning is defensive programming for a dataset. Every unchecked assumption is a bug waiting to show up in predictions.
 
-**Key line:** the goal isn't a perfect dataset. It's one where every anomaly was noticed, understood and handled on purpose.
+**Key line:** the goal isn't a perfect dataset. It's one where every anomaly was noticed, understood, and handled on purpose.
 
 **Next:** check yourself.
 

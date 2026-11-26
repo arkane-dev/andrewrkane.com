@@ -49,7 +49,7 @@ Plan the modelling before you write any model code. Your model report is due in 
 
 Write one page that answers four questions. Give a reason for each.
 
-1. **The CV scheme.** Plain, stratified, grouped or time-based k-fold? How many folds? Is there anything in your data, such as repeat customers or dates, that would let a random split leak?
+1. **The CV scheme.** Plain, stratified, grouped, or time-based k-fold? How many folds? Is there anything in your data, such as repeat customers or dates, that would let a random split leak?
 2. **The main metric.** Which one, and how does it follow from the error costs in your proposal? Name a second metric you'll report alongside it.
 3. **The baseline.** Your dummy score from the data report, and your rule baseline from the proposal. What does a model have to beat to be worth using?
 4. **The models.** Which three families will you compare, and what will you tune in each?

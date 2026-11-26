@@ -7,7 +7,7 @@ time: 3 hours
 
 ## Goal
 
-Forecast a real series with trend and seasonality. Test stationarity, fit classical models and prove they beat a naive forecast on a time-ordered split.
+Forecast a real series with trend and seasonality. Test stationarity, fit classical models, and prove they beat a naive forecast on a time-ordered split.
 
 ## Data
 
@@ -36,7 +36,7 @@ co2 = co2.resample("MS").mean().interpolate()  # 59 weeks are missing. Monthly m
 
 ## Deliverable
 
-A notebook with the decomposition, the stationarity tests, a results table for all four forecasts and the interval plot.
+A notebook with the decomposition, the stationarity tests, a results table for all four forecasts, and the interval plot.
 
 ## Done when
 

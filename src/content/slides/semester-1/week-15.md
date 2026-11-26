@@ -7,7 +7,7 @@ title: Time series analysis
 
 Extrapolate the patterns, and be honest about the uncertainty.
 
-Note: **Time:** 50 minutes. About 25 on the chapter, 10 on the worked example, 10 to close the semester and 5 to check understanding. Keep the end of the session for the capstone wrap-up.
+Note: **Time:** 50 minutes. About 25 on the chapter, 10 on the worked example, 10 to close the semester, and 5 to check understanding. Keep the end of the session for the capstone wrap-up.
 
 **Say:** Every model so far assumed rows are independent. Shuffle them and nothing changes. Time series breaks that. Today depends on yesterday, December on last December. A random split leaks the future and inflates every metric.
 
@@ -41,13 +41,13 @@ Note: **Say:** Trend is the long-run direction. Seasonality repeats at a fixed p
 
 ## Stationarity
 
-- A stationary series has a constant mean, variance and autocorrelation over time.
+- A stationary series has a constant mean, variance, and autocorrelation over time.
 - ARIMA and its relatives assume it.
 - Most real series trend, so they aren't.
 - **Differencing** usually fixes it: model $y_t - y_{t-1}$ instead of $y_t$.
 - Test with the augmented Dickey-Fuller (ADF) test.
 
-Note: **Say:** A stationary series has a steady mean, variance and autocorrelation. ARIMA assumes it, so the stretch of history you fit generalises to the next. Most real series trend, so they aren't stationary.
+Note: **Say:** A stationary series has a steady mean, variance, and autocorrelation. ARIMA assumes it, so the stretch of history you fit generalises to the next. Most real series trend, so they aren't stationary.
 
 **Say:** Differencing usually fixes it. Model the change from yesterday instead of the level. Seasonal differencing removes a repeating pattern.
 
@@ -116,7 +116,7 @@ Note: **Say:** Forecast with a weighted average of the past, with weights fading
 
 Note: **Say:** Turn the series into a table. Lag features: yesterday, a week ago, a month ago. Rolling averages. Then fit gradient-boosted trees to predict today.
 
-**Say:** The gain: external drivers such as price, weather and promotions. ARIMA has no natural place for them. The cost: no built-in uncertainty intervals, and you must build lags without leaking the future.
+**Say:** The gain: external drivers such as price, weather, and promotions. ARIMA has no natural place for them. The cost: no built-in uncertainty intervals, and you must build lags without leaking the future.
 
 **Ask:** "Ice cream sales. What external feature would you add?" *Listen for:* temperature.
 
@@ -149,7 +149,7 @@ Two years of daily data: slow trend, annual season, noise.
 - First differences: $p \approx 3 \times 10^{-27}$. Stationary.
 - Decomposition recovers the trend (about 109 → 127) and a seasonal swing of about 16.
 
-Note: **Say:** Two years of synthetic daily data: a slow trend, a yearly season and noise. The ADF test on the raw series gives p = 0.682. Not stationary. After first differences, p is about 3 × 10⁻²⁷. Stationary.
+Note: **Say:** Two years of synthetic daily data: a slow trend, a yearly season, and noise. The ADF test on the raw series gives p = 0.682. Not stationary. After first differences, p is about 3 × 10⁻²⁷. Stationary.
 
 **Say:** Decomposition recovers what we built in: a trend from about 109 to 127 and a seasonal swing of about 16. That's a sanity check you can only do on synthetic data, where you know the answer.
 
@@ -229,7 +229,7 @@ Note: **Say:** Five habits. Frame the problem before touching data. Understand a
 
 **Ask:** "Which of these did your capstone test hardest?" Take two or three answers.
 
-**Do:** remind learners of the capstone deadline and the exam, and that every chapter quiz stays open for revision. Semester 2 is modern AI: shipping models, then neural networks, LLMs, RAG and agents.
+**Do:** remind learners of the capstone deadline and the exam, and that every chapter quiz stays open for revision. Semester 2 is modern AI: shipping models, then neural networks, LLMs, RAG, and agents.
 
 **Next:** check yourself.
 

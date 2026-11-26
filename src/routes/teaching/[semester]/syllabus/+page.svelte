@@ -1,4 +1,4 @@
-<!-- The semester syllabus: schedule, outcomes and assessment on one page. Prints cleanly, so it doubles as the PDF. -->
+<!-- The semester syllabus: schedule, outcomes, and assessment on one page. Prints cleanly, so it doubles as the PDF. -->
 <script lang="ts">
 	import { Button, SectionHeader } from '@cyberpunk-apps/neondeck';
 	import Seo from '#lib/components/Seo.svelte';
@@ -9,7 +9,7 @@
 	const base = $derived(`${site.domain}/teaching/${semester.slug}`);
 </script>
 
-<Seo title="Syllabus · Semester {semester.n}" description="Semester {semester.n} syllabus: {meta.title} in {weeks.length} weeks. Schedule, learning outcomes, labs, capstone milestones and assessment." />
+<Seo title="Syllabus · Semester {semester.n}" description="Semester {semester.n} syllabus: {meta.title} in {weeks.length} weeks. Schedule, learning outcomes, labs, capstone milestones, and assessment." />
 
 <div class="content">
 	<nav class="crumbs nd-meta noprint" aria-label="Breadcrumb"><a href="/teaching">/teaching</a> / <a href="/teaching/{semester.slug}">Semester {semester.n}</a> / <span>Syllabus</span></nav>
@@ -53,7 +53,7 @@
 			<li><strong>Capstone project:</strong> the coursework. Four milestones, marked against a five-criterion rubric. To pass: {assessment.capstonePass.toLowerCase()}.</li>
 			<li><strong>Labs:</strong> weekly practice. Not graded.</li>
 		</ul>
-		<p>To pass the semester, pass every quiz, the exam and the capstone.</p>
+		<p>To pass the semester, pass every quiz, the exam, and the capstone.</p>
 	</section>
 
 	<section aria-labelledby="outcomes">
@@ -70,7 +70,7 @@
 	<section aria-labelledby="materials">
 		<h2 id="materials">Materials</h2>
 		<ul>
-			<li>Weekly plan, with chapters, quizzes, notebooks, slides and labs: <a href="/teaching/{semester.slug}">{base}</a></li>
+			<li>Weekly plan, with chapters, quizzes, notebooks, slides, and labs: <a href="/teaching/{semester.slug}">{base}</a></li>
 			{#each docs as d (d.slug)}<li>{d.title}: <a href="/teaching/{semester.slug}/{d.slug}">{base}/{d.slug}</a></li>{/each}
 			<li>Exam: <a href="/teaching/{semester.slug}/exam">{base}/exam</a></li>
 			<li>Extended reading: <a href="/teaching/{semester.slug}/reading">{base}/reading</a></li>

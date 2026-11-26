@@ -7,7 +7,7 @@ title: Where data science came from, and framing the problem
 
 Four semesters. One book each. We start with the foundations.
 
-Note: **Time:** 5 minutes for the course introduction, then about 15 for Chapter 1, 20 for Chapter 2 and 10 for the exercise.
+Note: **Time:** 5 minutes for the course introduction, then about 15 for Chapter 1, 20 for Chapter 2, and 10 for the exercise.
 
 **Say:** Welcome everyone. Introduce yourself and say why you teach this. Tonight covers how the course runs, then two chapters: where data science came from, and how to frame a problem before building anything.
 
@@ -21,10 +21,10 @@ Note: **Time:** 5 minutes for the course introduction, then about 15 for Chapter
 
 - Four semesters, 15 weeks each.
 - One volume of the Field Guide per semester.
-- **Semester 1:** classical data science. Framing, maths, Python and SQL, then the classical ML toolkit.
+- **Semester 1:** classical data science. Framing, maths, Python, and SQL, then the classical ML toolkit.
 - Later semesters: modern AI, systems and performance, then applied AI domains.
 
-Note: **Say:** Four semesters, one volume each. Semester 1 is classical data science: framing, the maths you need, Python and SQL, then the classical ML toolkit. Later semesters move to modern AI, then systems and performance, then applied domains.
+Note: **Say:** Four semesters, one volume each. Semester 1 is classical data science: framing, the maths you need, Python, and SQL, then the classical ML toolkit. Later semesters move to modern AI, then systems and performance, then applied domains.
 
 **Say:** The book is the core text. These slides follow it closely. Miss a lecture and the chapter covers it.
 
@@ -81,9 +81,9 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-The requirements cover the whole semester: pandas, scikit-learn, DuckDB, XGBoost, LightGBM, Optuna and more.
+The requirements cover the whole semester: pandas, scikit-learn, DuckDB, XGBoost, LightGBM, Optuna, and more.
 
-Note: **Say:** Python 3.10 or later. Use a virtual environment, with venv, uv or conda, so the course's packages don't clash with anything else. One install covers the whole semester.
+Note: **Say:** Python 3.10 or later. Use a virtual environment, with venv, uv, or conda, so the course's packages don't clash with anything else. One install covers the whole semester.
 
 **Say:** No machine you can install on? The setup page shows how to run the notebooks in Google Colab.
 
@@ -102,9 +102,9 @@ Note: **Say:** Python 3.10 or later. Use a virtual environment, with venv, uv or
 | 8–13 | Building and judging models | 10–18 |
 | 14–15 | Beyond labels and over time | 19–20 |
 
-Note: **Say:** Four blocks. Weeks 1 to 4 frame the problem and build the maths. Weeks 5 to 7 work with data: Python, SQL, cleaning and exploring. Weeks 8 to 13 build and judge models. Weeks 14 and 15 go beyond labels and into time series.
+Note: **Say:** Four blocks. Weeks 1 to 4 frame the problem and build the maths. Weeks 5 to 7 work with data: Python, SQL, cleaning, and exploring. Weeks 8 to 13 build and judge models. Weeks 14 and 15 go beyond labels and into time series.
 
-**Say:** The capstone runs alongside, with milestones in weeks 4, 8, 12 and 15. Start thinking about a problem you care about now.
+**Say:** The capstone runs alongside, with milestones in weeks 4, 8, 12, and 15. Start thinking about a problem you care about now.
 
 **Key line:** framing comes first on purpose. Everything later depends on it.
 
@@ -118,7 +118,7 @@ Almost every technique in this book has a simpler ancestor.
 
 Note: **Time:** about 15 minutes for this chapter, through its mental model slide.
 
-**Say:** This chapter is a map. Where the field came from, what it looks like now and how the roles fit together. There's no code to learn tonight beyond the notebook's first steps.
+**Say:** This chapter is a map. Where the field came from, what it looks like now, and how the roles fit together. There's no code to learn tonight beyond the notebook's first steps.
 
 **Key line:** almost every technique in this book has a simpler ancestor. When something looks new, ask what it extends.
 
@@ -152,7 +152,7 @@ Note: **Say:** Data science isn't one discipline. It's three older ones meeting.
 | Statistical ML | 1980s–2010s | Learn patterns from labelled data | Dominates tabular data |
 | Deep learning and foundation models | 2012–now | Scale neural nets on huge data | Dominates unstructured data |
 
-Note: **Say:** Era 1 wrote the rules by hand: if symptom A and B, then diagnosis C. DENDRAL, MYCIN and XCON worked in narrow domains. They failed on knowledge acquisition. Writing down everything an expert knows takes longer than training the expert.
+Note: **Say:** Era 1 wrote the rules by hand: if symptom A and B, then diagnosis C. DENDRAL, MYCIN, and XCON worked in narrow domains. They failed on knowledge acquisition. Writing down everything an expert knows takes longer than training the expert.
 
 **Say:** Era 2 learned patterns from labelled data. The work moved to choosing features. Era 3 learns its own features from raw pixels and tokens, given enough data and compute.
 
@@ -206,7 +206,7 @@ Note: **Say:** Frank Rosenblatt turned the idea into a machine. He simulated the
 | 2017 | The transformer | The basis of modern LLMs |
 | 2022 | ChatGPT | Conversational AI reaches everyone |
 
-Note: **Say:** Backpropagation was first described by Werbos in 1974. Rumelhart, Hinton and Williams rediscovered it in 1986, and that made multi-layer networks trainable. Random forests and gradient boosting arrived in 2001. Gradient boosting is the ancestor of XGBoost and LightGBM. AlexNet won ImageNet in 2012 by a margin that shocked the field. The transformer came in 2017. ChatGPT added instruction tuning and RLHF in 2022.
+Note: **Say:** Backpropagation was first described by Werbos in 1974. Rumelhart, Hinton, and Williams rediscovered it in 1986, and that made multi-layer networks trainable. Random forests and gradient boosting arrived in 2001. Gradient boosting is the ancestor of XGBoost and LightGBM. AlexNet won ImageNet in 2012 by a margin that shocked the field. The transformer came in 2017. ChatGPT added instruction tuning and RLHF in 2022.
 
 **Key line:** the ideas often came decades before the data and compute to use them.
 
@@ -262,7 +262,7 @@ Note: **Say:** Data science today is a cluster of roles with a shared toolbox. A
 | Text generation, chat, summaries | A foundation model |
 | Small data, simple relationship | Linear or logistic regression |
 
-Note: **Say:** Read the table as a default, not a law. Tabular data with clear features: gradient-boosted trees first. Decisions that must be explained: logistic regression. Images, audio and video: deep learning. Text generation and chat: a foundation model. Small data with a simple relationship: a linear model.
+Note: **Say:** Read the table as a default, not a law. Tabular data with clear features: gradient-boosted trees first. Decisions that must be explained: logistic regression. Images, audio, and video: deep learning. Text generation and chat: a foundation model. Small data with a simple relationship: a linear model.
 
 **Say:** Classical ML still wins on most enterprise data. It also wins with hundreds or thousands of examples, not millions, and where decisions must be explained.
 
@@ -276,13 +276,13 @@ Note: **Say:** Read the table as a default, not a law. Tabular data with clear f
 
 Reaching for the biggest solution when a simpler one works.
 
-- A foundation model, where a tuned XGBoost model would be cheaper, faster, more accurate and easier to explain.
+- A foundation model, where a tuned XGBoost model would be cheaper, faster, more accurate, and easier to explain.
 - Deep learning wins on unstructured data and when the useful features aren't known in advance.
 - Each approach has a ceiling. For deep learning it's compute and data.
 
-Note: **Say:** Reaching for the biggest solution when a simpler one works. A foundation model where a tuned XGBoost model would be cheaper, faster, more accurate and easier to explain.
+Note: **Say:** Reaching for the biggest solution when a simpler one works. A foundation model where a tuned XGBoost model would be cheaper, faster, more accurate, and easier to explain.
 
-**Say:** Each approach has a ceiling. Deep learning needs compute and data. Without both, a big network won't beat a simple one. Classical ML is only as good as the features a person builds. Foundation models are general, so they need prompting, retrieval or fine-tuning before they do one task well.
+**Say:** Each approach has a ceiling. Deep learning needs compute and data. Without both, a big network won't beat a simple one. Classical ML is only as good as the features a person builds. Foundation models are general, so they need prompting, retrieval, or fine-tuning before they do one task well.
 
 **Key line:** judging which situation you're in runs through the whole course.
 
@@ -302,7 +302,7 @@ Note: **Say:** The chapter notebook counts arXiv papers by subfield and year, fr
 
 **Say:** Classical ML kept growing the whole time. Language models more than doubled in both 2023 and 2024.
 
-**Say:** The notebook only uses Procedures 1.1 to 1.5: load, filter, group, derive a column and plot. A gentle start in pandas.
+**Say:** The notebook only uses Procedures 1.1 to 1.5: load, filter, group, derive a column, and plot. A gentle start in pandas.
 
 **Next:** the chapter in one idea.
 
@@ -321,7 +321,7 @@ Note: **Say:** Data science is applied statistics with better compute and worse 
 
 **Say:** Keep this deflationary framing. It stops you being intimidated by jargon that's implementation detail.
 
-**Ask:** "AI, machine learning and deep learning. Are they the same thing?" *Listen for:* they nest. AI contains ML, and ML contains deep learning.
+**Ask:** "AI, machine learning, and deep learning. Are they the same thing?" *Listen for:* they nest. AI contains ML, and ML contains deep learning.
 
 **Next:** Chapter 2, framing the problem.
 
@@ -391,7 +391,7 @@ Note: **Say:** Purpose, advantage, measurement. Purpose is what the project does
 
 **Say:** Purpose and advantage are easy to agree on. Measurement is where vague projects get caught. If nobody can state a number, the goal isn't defined, however much everyone nodded in the kickoff.
 
-**Ask:** "Turn 'improve customer satisfaction' into a measurement." *Listen for* a count, a rate and a time window.
+**Ask:** "Turn 'improve customer satisfaction' into a measurement." *Listen for* a count, a rate, and a time window.
 
 **Next:** five questions that turn the goal into an ML problem.
 
@@ -512,11 +512,11 @@ Note: **Say:** A false alarm costs \$5. A missed churner costs \$200. At 0.3 the
 
 > The ML problem statement is a contract.
 
-It fixes the target, the unit of analysis, the features available at prediction time, the horizon and the success metrics.
+It fixes the target, the unit of analysis, the features available at prediction time, the horizon, and the success metrics.
 
 If any one of them is vague, the project fails. Not from bad algorithms. From misaligned expectations.
 
-Note: **Say:** The ML problem statement is a contract. It fixes the label, the unit, the features available at prediction time, the horizon and the success metrics. Leave any one vague and the project fails. Not from bad algorithms. From misaligned expectations.
+Note: **Say:** The ML problem statement is a contract. It fixes the label, the unit, the features available at prediction time, the horizon, and the success metrics. Leave any one vague and the project fails. Not from bad algorithms. From misaligned expectations.
 
 **Say:** Procedure 2.1 has a template in Appendix A. A blank field means the framing isn't finished.
 
@@ -541,6 +541,6 @@ Note: **Time:** ten minutes. Pairs.
 
 **Do:** collect two or three versions and compare the labels people chose. Different labels mean different projects.
 
-**One good answer:** the label is "this product sells out at this store in the 7 days after this order arrives". So the horizon runs from 3 to 10 days ahead. One row is one product at one store on one order day. Features are stock on hand, recent sales, planned promotions, holidays and the day of the week. Next week's actual sales is leakage: it isn't known on Monday. Success: halve stock-outs on the top 500 products without holding more than 5% extra stock.
+**One good answer:** the label is "this product sells out at this store in the 7 days after this order arrives". So the horizon runs from 3 to 10 days ahead. One row is one product at one store on one order day. Features are stock on hand, recent sales, planned promotions, holidays, and the day of the week. Next week's actual sales is leakage: it isn't known on Monday. Success: halve stock-outs on the top 500 products without holding more than 5% extra stock.
 
 **Ask:** "Is ML the right tool?" A simple reorder-point rule is the baseline to beat.

@@ -7,7 +7,7 @@ title: Exploratory data analysis
 
 A structured conversation with a dataset.
 
-Note: **Time:** 50 minutes for one chapter. About 20 on the method, 20 on the worked example and 10 on the mental model and checks.
+Note: **Time:** 50 minutes for one chapter. About 20 on the method, 20 on the worked example, and 10 on the mental model and checks.
 
 **Say:** Most modelling failures aren't algorithmic. They come from what nobody noticed: an imbalanced target, two near-duplicate features, a column that changed units after a migration. EDA is how you notice.
 
@@ -43,12 +43,12 @@ Note: **Say:** What do I have? What does each variable look like? How do they re
 
 - **Central tendency:** mean and median. If they differ, it's skewed.
 - **Spread:** standard deviation and IQR. Near zero means near constant.
-- **Shape:** bell, skewed, bimodal or uniform.
+- **Shape:** bell, skewed, bimodal, or uniform.
 - **Outliers:** errors, or rare informative cases.
 
-For categories: frequencies, cardinality and rare levels.
+For categories: frequencies, cardinality, and rare levels.
 
-Note: **Say:** For numbers: centre, spread, shape and outliers. Mean far from median means skew. Spread near zero means the column is nearly constant and gives a model little to use. For categories: how many levels, whether one dominates, and which levels are too rare to learn from.
+Note: **Say:** For numbers: centre, spread, shape, and outliers. Mean far from median means skew. Spread near zero means the column is nearly constant and gives a model little to use. For categories: how many levels, whether one dominates, and which levels are too rare to learn from.
 
 **Ask:** "A free-text job title column has 4,000 unique values. What's the issue?" *Listen for:* cardinality. It needs grouping or a different encoding.
 
@@ -100,7 +100,7 @@ Four datasets built to share:
 
 Plotted, they look nothing alike. That's Anscombe's point, rebuilt from scratch. **Always visualise.**
 
-Note: **Say:** The chapter builds four datasets from scratch so that they share the same means, standard deviations and correlation, to two decimal places. That's Anscombe's 1973 point, rebuilt.
+Note: **Say:** The chapter builds four datasets from scratch so that they share the same means, standard deviations, and correlation, to two decimal places. That's Anscombe's 1973 point, rebuilt.
 
 **Do:** show only these numbers first. Ask the room to describe the data. Then go to the plots.
 
@@ -114,7 +114,7 @@ Note: **Say:** The chapter builds four datasets from scratch so that they share 
 
 ![Four scatter plots, labelled A to D. Each has the same fitted straight line, rising from about 4 to about 20. A, linear: the points scatter loosely around the line. B, curved: the points rise, then bend back down in an arch the line can't follow. C, linear plus outlier: the points sit almost exactly on a line, except one point far above it. D, high-leverage point: all points but one sit in a vertical column at x of about 10. A single point far to the right, near x of 30, sets the slope on its own.](/books/classical-data-science/images/ch09/matched-stats-quartet.png)
 
-Same means, variances, correlation and fitted line. Only the plot shows the difference.
+Same means, variances, correlation, and fitted line. Only the plot shows the difference.
 
 Note: **Say:** A is a real straight line. B is a curve that happens to give the same correlation. C is a near-perfect line with one point dragged away. D is barely a relationship: points stacked at one x, plus one far point that creates the whole correlation.
 
@@ -261,6 +261,6 @@ Note: **Say:** EDA is journalism for datasets. Gather evidence, follow leads, be
 
 Note: **Do:** pairs, three minutes, then take answers.
 
-**Answers:** 1. Right skew. Plot a histogram, perhaps on a log scale. 2. To avoid snooping on the test set. 3. Yes. Correlation only sees straight lines. A U-shape scores near zero. 4. A written list of findings, hypotheses and decisions.
+**Answers:** 1. Right skew. Plot a histogram, perhaps on a log scale. 2. To avoid snooping on the test set. 3. Yes. Correlation only sees straight lines. A U-shape scores near zero. 4. A written list of findings, hypotheses, and decisions.
 
 **Lab:** California housing has capped values. House values and ages pile up at a ceiling. Spotting the cap, and saying what it means for a model, is the main point of the lab.

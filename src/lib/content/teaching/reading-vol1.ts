@@ -15,7 +15,7 @@ export const readingVol1: ReadingSection[] = [
 				title: '',
 				items: [
 					{
-						cite: 'James, Witten, Hastie, Tibshirani and Taylor, *An Introduction to Statistical Learning, with Applications in Python* (Springer, 2023)',
+						cite: 'James, Witten, Hastie, Tibshirani, and Taylor, *An Introduction to Statistical Learning, with Applications in Python* (Springer, 2023)',
 						note: 'The closest match in level and scope. Python labs. Free online.',
 						chapters: [3, 11, 12, 13, 14, 15, 16, 17, 18, 19],
 						url: 'https://www.statlearning.com/',
@@ -42,14 +42,14 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: 'Thakur, *Approaching (Almost) Any Machine Learning Problem* (2020)',
-						note: "The practitioner's view. Cross-validation, encoding and tuning as a Kaggle grandmaster does them. Free online from the author.",
+						note: "The practitioner's view. Cross-validation, encoding, and tuning as a Kaggle grandmaster does them. Free online from the author.",
 						chapters: [2, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17],
 						url: 'https://github.com/abhishekkrthakur/approachingalmost',
 						buy: 'https://link.amazon/B07JjUUdp'
 					},
 					{
 						cite: 'Kuhn and Johnson, *Applied Predictive Modeling* (Springer, 2013)',
-						note: 'The applied modelling book. Strong on preprocessing, resampling and honest evaluation.',
+						note: 'The applied modelling book. Strong on preprocessing, resampling, and honest evaluation.',
 						chapters: [7, 11, 12, 13, 14, 15, 16],
 						buy: 'https://link.amazon/B0iI94SmS'
 					},
@@ -62,7 +62,7 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: "Provost and Fawcett, *Data Science for Business* (O'Reilly, 2013)",
-						note: 'The business side. Framing, expected value and evaluation in terms a sponsor cares about.',
+						note: 'The business side. Framing, expected value, and evaluation in terms a sponsor cares about.',
 						chapters: [2, 10, 16],
 						buy: 'https://link.amazon/B0hfwPqyI'
 					},
@@ -87,7 +87,7 @@ export const readingVol1: ReadingSection[] = [
 				items: [
 					{
 						cite: '3Blue1Brown, "Essence of Linear Algebra" (video series)',
-						note: 'Geometric intuition for transposes, matrix products and eigenvectors.',
+						note: 'Geometric intuition for transposes, matrix products, and eigenvectors.',
 						chapters: [3],
 						url: 'https://www.3blue1brown.com/topics/linear-algebra'
 					},
@@ -110,7 +110,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://colah.github.io/posts/2015-09-Visual-Information/'
 					},
 					{
-						cite: 'Wattenberg, Viégas and Johnson, "How to Use t-SNE Effectively", *Distill* (2016)',
+						cite: 'Wattenberg, Viégas, and Johnson, "How to Use t-SNE Effectively", *Distill* (2016)',
 						note: 'Chapter 15. The book calls it essential before trusting a t-SNE plot.',
 						chapters: [15],
 						url: 'https://distill.pub/2016/misread-tsne/'
@@ -126,10 +126,10 @@ export const readingVol1: ReadingSection[] = [
 		intro: 'Grouped by area. Each one goes much deeper than the book does.',
 		groups: [
 			{
-				title: 'Maths, statistics and information theory',
+				title: 'Maths, statistics, and information theory',
 				items: [
 					{
-						cite: 'Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed. (Springer, 2009)',
+						cite: 'Hastie, Tibshirani, and Friedman, *The Elements of Statistical Learning*, 2nd ed. (Springer, 2009)',
 						note: 'The graduate version of the core texts. Chapters 3, 11–19. Free online.',
 						chapters: [3, 11, 12, 13, 14, 15, 16, 17, 18, 19],
 						url: 'https://hastie.su.domains/ElemStatLearn/',
@@ -150,7 +150,7 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: 'Wasserman, *All of Statistics* (Springer, 2004)',
-						note: 'Estimation, testing and the bootstrap, fast and rigorous. Chapter 3.',
+						note: 'Estimation, testing, and the bootstrap, fast and rigorous. Chapter 3.',
 						chapters: [3],
 						buy: 'https://link.amazon/B0cuvkdKB'
 					},
@@ -161,7 +161,7 @@ export const readingVol1: ReadingSection[] = [
 						buy: 'https://link.amazon/B0fzlGAqb'
 					},
 					{
-						cite: 'Humpherys, Jarvis and Evans, *Foundations of Applied Mathematics, Volume 1* (SIAM, 2017)',
+						cite: 'Humpherys, Jarvis, and Evans, *Foundations of Applied Mathematics, Volume 1* (SIAM, 2017)',
 						note: "Vector spaces built from axioms. The contrast with Chapter 3's concrete start.",
 						chapters: [3],
 						buy: 'https://link.amazon/B04Vl6Epm'
@@ -175,7 +175,7 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: 'Cover and Thomas, *Elements of Information Theory*, 2nd ed. (Wiley, 2006)',
-						note: 'The standard text. Entropy, KL divergence and mutual information in full. Chapter 5.',
+						note: 'The standard text. Entropy, KL divergence, and mutual information in full. Chapter 5.',
 						chapters: [5],
 						buy: 'https://link.amazon/B033hQIRN'
 					},
@@ -201,7 +201,7 @@ export const readingVol1: ReadingSection[] = [
 				]
 			},
 			{
-				title: 'Data, SQL and exploration',
+				title: 'Data, SQL, and exploration',
 				items: [
 					{
 						cite: 'Wickham, "Tidy Data", *Journal of Statistical Software* 59(10) (2014)',
@@ -211,7 +211,7 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: 'Little and Rubin, *Statistical Analysis with Missing Data*, 3rd ed. (Wiley, 2019)',
-						note: 'The source of MCAR, MAR and MNAR. Chapter 7.',
+						note: 'The source of MCAR, MAR, and MNAR. Chapter 7.',
 						chapters: [7],
 						buy: 'https://link.amazon/B0aOPubL0'
 					},
@@ -242,7 +242,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1080/00031305.1973.10478966'
 					},
 					{
-						cite: 'Bickel, Hammel and O\'Connell, "Sex Bias in Graduate Admissions: Data from Berkeley", *Science* (1975)',
+						cite: 'Bickel, Hammel, and O\'Connell, "Sex Bias in Graduate Admissions: Data from Berkeley", *Science* (1975)',
 						note: "The classic Simpson's paradox case. Chapter 9.",
 						chapters: [9],
 						url: 'https://doi.org/10.1126/science.187.4175.398'
@@ -253,7 +253,7 @@ export const readingVol1: ReadingSection[] = [
 				title: 'Framing and the lifecycle',
 				items: [
 					{
-						cite: 'Robertson, Robertson and Reed, *Mastering the Requirements Process*, 4th ed. (Addison-Wesley, 2024)',
+						cite: 'Robertson, Robertson, and Reed, *Mastering the Requirements Process*, 4th ed. (Addison-Wesley, 2024)',
 						note: "Chapter 2's goal-writing method comes from requirements engineering. This is that field's standard reference.",
 						chapters: [2],
 						buy: 'https://link.amazon/B045a5UwZ'
@@ -270,7 +270,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://www.datascience-pm.com/tdsp/'
 					},
 					{
-						cite: 'Kaufman, Rosset, Perlich and Stitelman, "Leakage in Data Mining: Formulation, Detection, and Avoidance", *ACM TKDD* 6(4) (2012)',
+						cite: 'Kaufman, Rosset, Perlich, and Stitelman, "Leakage in Data Mining: Formulation, Detection, and Avoidance", *ACM TKDD* 6(4) (2012)',
 						note: 'Leakage defined and sorted into types. Chapters 2, 7, 10, 14, 20 all warn about it.',
 						chapters: [2, 7, 10, 14, 20],
 						url: 'https://doi.org/10.1145/2382577.2382579'
@@ -329,7 +329,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1162/neco.1996.8.7.1341'
 					},
 					{
-						cite: 'Grinsztajn, Oyallon and Varoquaux, "Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?", NeurIPS Datasets and Benchmarks (2022)',
+						cite: 'Grinsztajn, Oyallon, and Varoquaux, "Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?", NeurIPS Datasets and Benchmarks (2022)',
 						note: "Evidence for the book's tabular-first stance. Chapters 11, 12.",
 						chapters: [11, 12],
 						url: 'https://arxiv.org/abs/2207.08815'
@@ -350,7 +350,7 @@ export const readingVol1: ReadingSection[] = [
 				]
 			},
 			{
-				title: 'Validation, evaluation and tuning',
+				title: 'Validation, evaluation, and tuning',
 				items: [
 					{
 						cite: 'Varma and Simon, "Bias in Error Estimation When Using Cross-Validation for Model Selection", *BMC Bioinformatics* 7 (2006)',
@@ -378,7 +378,7 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: 'Niculescu-Mizil and Caruana, "Predicting Good Probabilities with Supervised Learning", ICML (2005)',
-						note: 'Calibration, Platt scaling and isotonic regression compared. Chapter 16.',
+						note: 'Calibration, Platt scaling, and isotonic regression compared. Chapter 16.',
 						chapters: [16],
 						url: 'https://doi.org/10.1145/1102351.1102430'
 					},
@@ -389,7 +389,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://jmlr.org/papers/v13/bergstra12a.html'
 					},
 					{
-						cite: 'Snoek, Larochelle and Adams, "Practical Bayesian Optimization of Machine Learning Algorithms", NeurIPS (2012)',
+						cite: 'Snoek, Larochelle, and Adams, "Practical Bayesian Optimization of Machine Learning Algorithms", NeurIPS (2012)',
 						note: 'The paper that made Bayesian optimisation practical. Chapter 17.',
 						chapters: [17],
 						url: 'https://arxiv.org/abs/1206.2944'
@@ -425,7 +425,7 @@ export const readingVol1: ReadingSection[] = [
 					},
 					{
 						cite: 'Guyon and Elisseeff, "An Introduction to Variable and Feature Selection", *JMLR* 3 (2003)',
-						note: 'Filters, wrappers and embedded methods, from the people who set the terms. Chapter 15.',
+						note: 'Filters, wrappers, and embedded methods, from the people who set the terms. Chapter 15.',
 						chapters: [15],
 						url: 'https://jmlr.org/papers/v3/guyon03a.html'
 					},
@@ -436,7 +436,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://jmlr.org/papers/v9/vandermaaten08a.html'
 					},
 					{
-						cite: 'McInnes, Healy and Melville, "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction", arXiv:1802.03426 (2018)',
+						cite: 'McInnes, Healy, and Melville, "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction", arXiv:1802.03426 (2018)',
 						note: 'The UMAP paper. Chapters 15, 19. The book also names the UMAP docs\' "How UMAP Works".',
 						chapters: [15, 19],
 						url: 'https://arxiv.org/abs/1802.03426'
@@ -465,7 +465,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1111/j.1467-9868.2005.00503.x'
 					},
 					{
-						cite: 'Hastie, Tibshirani and Wainwright, *Statistical Learning with Sparsity* (CRC, 2015)',
+						cite: 'Hastie, Tibshirani, and Wainwright, *Statistical Learning with Sparsity* (CRC, 2015)',
 						note: 'The lasso and its family in one book. Free online.',
 						chapters: [18],
 						url: 'https://hastie.su.domains/StatLearnSparsity/',
@@ -483,7 +483,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf'
 					},
 					{
-						cite: 'Ester, Kriegel, Sander and Xu, "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise", KDD (1996)',
+						cite: 'Ester, Kriegel, Sander, and Xu, "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise", KDD (1996)',
 						note: 'The DBSCAN paper.',
 						chapters: [19],
 						url: 'https://cdn.aaai.org/KDD/1996/KDD96-037.pdf'
@@ -495,7 +495,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1016/0377-0427(87)90125-7'
 					},
 					{
-						cite: 'Liu, Ting and Zhou, "Isolation Forest", ICDM (2008)',
+						cite: 'Liu, Ting, and Zhou, "Isolation Forest", ICDM (2008)',
 						note: 'The full algorithm and its cost. Chapters 7, 19.',
 						chapters: [7, 19],
 						url: 'https://doi.org/10.1109/ICDM.2008.17'
@@ -506,7 +506,7 @@ export const readingVol1: ReadingSection[] = [
 				title: 'Time series',
 				items: [
 					{
-						cite: 'Box, Jenkins, Reinsel and Ljung, *Time Series Analysis: Forecasting and Control*, 5th ed. (Wiley, 2015)',
+						cite: 'Box, Jenkins, Reinsel, and Ljung, *Time Series Analysis: Forecasting and Control*, 5th ed. (Wiley, 2015)',
 						note: 'The rigorous Box-Jenkins treatment.',
 						chapters: [20],
 						buy: 'https://link.amazon/B0dbXGf2e'
@@ -518,7 +518,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1016/j.ijforecast.2003.09.015'
 					},
 					{
-						cite: 'Cleveland, Cleveland, McRae and Terpenning, "STL: A Seasonal-Trend Decomposition Procedure Based on Loess", *Journal of Official Statistics* 6(1) (1990)',
+						cite: 'Cleveland, Cleveland, McRae, and Terpenning, "STL: A Seasonal-Trend Decomposition Procedure Based on Loess", *Journal of Official Statistics* 6(1) (1990)',
 						note: 'The decomposition most tools use.',
 						chapters: [20]
 					},
@@ -529,13 +529,13 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1016/j.ijforecast.2006.03.001'
 					},
 					{
-						cite: 'Bergmeir, Hyndman and Koo, "A Note on the Validity of Cross-Validation for Evaluating Autoregressive Time Series Prediction", *Computational Statistics and Data Analysis* 120 (2018)',
+						cite: 'Bergmeir, Hyndman, and Koo, "A Note on the Validity of Cross-Validation for Evaluating Autoregressive Time Series Prediction", *Computational Statistics and Data Analysis* 120 (2018)',
 						note: 'When ordinary k-fold is safe for time series. A useful counterpoint to Chapters 13 and 20.',
 						chapters: [13, 20],
 						url: 'https://doi.org/10.1016/j.csda.2017.11.003'
 					},
 					{
-						cite: 'Makridakis, Spiliotis and Assimakopoulos, "The M4 Competition: 100,000 Time Series and 61 Forecasting Methods", *International Journal of Forecasting* 36(1) (2020)',
+						cite: 'Makridakis, Spiliotis, and Assimakopoulos, "The M4 Competition: 100,000 Time Series and 61 Forecasting Methods", *International Journal of Forecasting* 36(1) (2020)',
 						note: 'What wins at scale, statistical and ML methods side by side.',
 						chapters: [20],
 						url: 'https://doi.org/10.1016/j.ijforecast.2019.04.014'
@@ -554,7 +554,7 @@ export const readingVol1: ReadingSection[] = [
 		id: 'general',
 		title: 'General reading',
 		zh: '博览',
-		intro: 'Other views, other fields and the wider picture.',
+		intro: 'Other views, other fields, and the wider picture.',
 		groups: [
 			{
 				title: 'Other views on modelling',
@@ -584,7 +584,7 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://doi.org/10.1145/2347736.2347755'
 					},
 					{
-						cite: 'Wickham, Çetinkaya-Rundel and Grolemund, "Introduction", *R for Data Science*, 2nd ed. (O\'Reilly, 2023)',
+						cite: 'Wickham, Çetinkaya-Rundel, and Grolemund, "Introduction", *R for Data Science*, 2nd ed. (O\'Reilly, 2023)',
 						note: "The data science process as a loop: import, tidy, explore, communicate. An iterative framing to read against Chapter 2's sequence. Free online.",
 						chapters: [2],
 						url: 'https://r4ds.hadley.nz/intro'
@@ -605,7 +605,7 @@ export const readingVol1: ReadingSection[] = [
 				]
 			},
 			{
-				title: 'Statistics, numbers and judgement',
+				title: 'Statistics, numbers, and judgement',
 				items: [
 					{
 						cite: 'Spiegelhalter, *The Art of Statistics* (Pelican, 2019)',
@@ -667,7 +667,7 @@ export const readingVol1: ReadingSection[] = [
 						buy: 'https://link.amazon/B0edWZVl2'
 					},
 					{
-						cite: 'Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments* (Cambridge, 2020)',
+						cite: 'Kohavi, Tang, and Xu, *Trustworthy Online Controlled Experiments* (Cambridge, 2020)',
 						note: 'How to prove a model helped after it ships. Chapters 2, 10.',
 						chapters: [2, 10],
 						buy: 'https://link.amazon/B0eJpIoq8'
@@ -696,7 +696,7 @@ export const readingVol1: ReadingSection[] = [
 						buy: 'https://link.amazon/B0aWJdSLB'
 					},
 					{
-						cite: 'Barocas, Hardt and Narayanan, *Fairness and Machine Learning* (MIT Press, 2023)',
+						cite: 'Barocas, Hardt, and Narayanan, *Fairness and Machine Learning* (MIT Press, 2023)',
 						note: 'The standard text. Free online.',
 						chapters: [],
 						url: 'https://fairmlbook.org/',

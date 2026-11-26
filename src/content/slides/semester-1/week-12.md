@@ -7,7 +7,7 @@ title: Model evaluation
 
 Every metric is a choice about what to care about.
 
-Note: **Time:** 50 minutes. About 30 on the chapter, 10 on the worked example and 10 to frame the research challenge talks. The talks take the lab slot after the break. Learners do the lab in their own time.
+Note: **Time:** 50 minutes. About 30 on the chapter, 10 on the worked example, and 10 to frame the research challenge talks. The talks take the lab slot after the break. Learners do the lab in their own time.
 
 **Say:** A model is trained. Is it good? "Measure accuracy" is almost the wrong answer. Pick the wrong metric and you optimise the wrong thing, then ship a model that fails in ways that surprise whoever picked it.
 

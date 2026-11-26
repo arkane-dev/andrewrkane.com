@@ -55,7 +55,7 @@
 	};
 </script>
 
-<Seo title="Semester {semester.n} · {meta.title}" description="Semester {semester.n} of a four-semester data science course: {meta.title} in {weeks.length} weeks. Chapters, quizzes, notebooks and further reading for each week." />
+<Seo title="Semester {semester.n} · {meta.title}" description="Semester {semester.n} of a four-semester data science course: {meta.title} in {weeks.length} weeks. Chapters, quizzes, notebooks, and further reading for each week." />
 
 <div class="content">
 	<nav class="crumbs nd-meta" aria-label="Breadcrumb"><a href="/teaching">/teaching</a> / <span>Semester {semester.n}</span></nav>

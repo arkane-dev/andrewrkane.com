@@ -1,17 +1,17 @@
 ---
 week: 2
-title: Probability, statistics and linear algebra
+title: Probability, statistics, and linear algebra
 ---
 
 # Chapter 3: Maths foundations
 
 Every dataset is a matrix. Every model is maths applied to it.
 
-Note: **Time:** 50 minutes for one chapter. About 15 on probability, 10 on statistics, 10 on linear algebra, 10 on the worked example and 5 to check understanding.
+Note: **Time:** 50 minutes for one chapter. About 15 on probability, 10 on statistics, 10 on linear algebra, 10 on the worked example, and 5 to check understanding.
 
 **Say:** Tonight is the maths the rest of the course assumes. Not proofs. Fluency: reading an equation, and noticing when a model's assumptions don't match the data.
 
-**Say:** One thread ties it together. Linear regression is a statistics problem, a matrix calculation and the first model later chapters build on. We finish there.
+**Say:** One thread ties it together. Linear regression is a statistics problem, a matrix calculation, and the first model later chapters build on. We finish there.
 
 **Next:** why this matters.
 

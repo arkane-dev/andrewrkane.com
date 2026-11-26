@@ -7,11 +7,11 @@ time: 2 to 3 hours
 
 ## Goal
 
-Use descriptive statistics, Bayes' rule and matrix algebra on a small real dataset. Check each result against what the chapter says it should show.
+Use descriptive statistics, Bayes' rule, and matrix algebra on a small real dataset. Check each result against what the chapter says it should show.
 
 ## Data
 
-Measurements of three penguin species from Palmer Station, Antarctica. Published by Horst, Hill and Gorman under CC0.
+Measurements of three penguin species from Palmer Station, Antarctica. Published by Horst, Hill, and Gorman under CC0.
 
 ```python
 import pandas as pd
@@ -23,7 +23,7 @@ penguins.head()
 
 ## Tasks
 
-1. Compute the mean, median and standard deviation of body mass for each species (Procedure 3.5). Which species is heaviest? Which varies most?
+1. Compute the mean, median, and standard deviation of body mass for each species (Procedure 3.5). Which species is heaviest? Which varies most?
 2. Compute the correlation between bill length and bill depth for all penguins. Then compute it within each species (Procedure 3.1). Explain why the sign changes.
 3. Test whether flipper length is normal within one species (Procedure 3.2). Report the p-value and say what it does and does not tell you (Procedure 3.4).
 4. Bayes' rule: a penguin has a flipper over 205 mm. Estimate P(Gentoo | flipper > 205 mm) from the data in two ways. First count directly. Then use Bayes' rule with P(flipper > 205 mm | Gentoo), P(Gentoo) and P(flipper > 205 mm). Check that the two agree.

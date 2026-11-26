@@ -7,7 +7,13 @@ title: Where data science came from, and framing the problem
 
 Four semesters. One book each. We start with the foundations.
 
-Note: Welcome everyone. Cover how the course runs before any content. Leave time for setup questions at the end.
+Note: **Time:** 5 minutes for the course introduction, then about 15 for Chapter 1, 20 for Chapter 2 and 10 for the exercise.
+
+**Say:** Welcome everyone. Introduce yourself and say why you teach this. Tonight covers how the course runs, then two chapters: where data science came from, and how to frame a problem before building anything.
+
+**Key line:** this course is about judgement as much as technique. Knowing which tool fits, and when not to build at all.
+
+**Next:** what the course is.
 
 ---
 
@@ -18,7 +24,13 @@ Note: Welcome everyone. Cover how the course runs before any content. Leave time
 - **Semester 1:** classical data science. Framing, maths, Python and SQL, then the classical ML toolkit.
 - Later semesters: modern AI, systems and performance, then applied AI domains.
 
-Note: The book is the core text. These slides follow it closely, so missing a lecture is recoverable.
+Note: **Say:** Four semesters, one volume each. Semester 1 is classical data science: framing, the maths you need, Python and SQL, then the classical ML toolkit. Later semesters move to modern AI, then systems and performance, then applied domains.
+
+**Say:** The book is the core text. These slides follow it closely. Miss a lecture and the chapter covers it.
+
+**Ask:** "Who has trained a model before? Who has used pandas?" *Listen for* the spread of experience. Pair strong and new learners in the lab.
+
+**Next:** what a normal week looks like.
 
 ---
 
@@ -30,6 +42,14 @@ Note: The book is the core text. These slides follow it closely, so missing a le
 4. **Notebooks:** run the companion notebook for each chapter.
 5. **Further reading:** optional, listed on the weekly plan.
 
+Note: **Say:** Read before the session, not after. Take the quiz once you've read. Every answer is explained, and the results screen links to the sections you missed. The session is for the hard parts and the lab, not for reading the book aloud.
+
+**Say:** The notebooks run every example in the chapter. Run them yourself. Reading code and running it are different skills.
+
+**Key line:** read, quiz, session, lab. In that order, every week.
+
+**Next:** how you pass.
+
 ---
 
 ## How you're assessed
@@ -40,7 +60,13 @@ Note: The book is the core text. These slides follow it closely, so missing a le
 | Capstone project | Coursework |
 | Book exercises | Practice. Answers are in Appendix B |
 
-Note: Encourage students to try the exercises before looking at Appendix B. The quizzes can be retaken, so use them to find gaps.
+Note: **Say:** Quizzes and the exam check what you know. The pass mark is 80%, and you can retake a quiz as often as you like. Use a low score to find what to reread. The capstone checks what you can do. It's marked against a rubric, and you pass when every criterion meets the standard. Labs are practice.
+
+**Say:** Try the book's exercises before you look at Appendix B. Reading an answer feels like understanding it. It isn't.
+
+**Ask:** "What do you think the capstone is for, if the quizzes already test knowledge?" *Listen for:* applying it to a messy, real problem.
+
+**Next:** getting set up.
 
 ---
 
@@ -57,7 +83,13 @@ jupyter lab
 
 The requirements cover the whole semester: pandas, scikit-learn, DuckDB, XGBoost, LightGBM, Optuna and more.
 
-Note: Recommend a virtual environment (venv, uv or conda). Check everyone can open book1/ch01 before next week.
+Note: **Say:** Python 3.10 or later. Use a virtual environment, with venv, uv or conda, so the course's packages don't clash with anything else. One install covers the whole semester.
+
+**Say:** No machine you can install on? The setup page shows how to run the notebooks in Google Colab.
+
+**Do:** ask everyone to open `book1/ch01` before next week and run the first cell. Collect broken installs now. Week 1 is the time to fix them, not week 5.
+
+**Next:** the shape of the semester.
 
 ---
 
@@ -70,11 +102,27 @@ Note: Recommend a virtual environment (venv, uv or conda). Check everyone can op
 | 8–13 | Building and judging models | 10–18 |
 | 14–15 | Beyond labels and over time | 19–20 |
 
+Note: **Say:** Four blocks. Weeks 1 to 4 frame the problem and build the maths. Weeks 5 to 7 work with data: Python, SQL, cleaning and exploring. Weeks 8 to 13 build and judge models. Weeks 14 and 15 go beyond labels and into time series.
+
+**Say:** The capstone runs alongside, with milestones in weeks 4, 8, 12 and 15. Start thinking about a problem you care about now.
+
+**Key line:** framing comes first on purpose. Everything later depends on it.
+
+**Next:** Chapter 1, where the field came from.
+
 ---
 
 # Chapter 1: History and landscape
 
 Almost every technique in this book has a simpler ancestor.
+
+Note: **Time:** about 15 minutes for this chapter, through its mental model slide.
+
+**Say:** This chapter is a map. Where the field came from, what it looks like now and how the roles fit together. There's no code to learn tonight beyond the notebook's first steps.
+
+**Key line:** almost every technique in this book has a simpler ancestor. When something looks new, ask what it extends.
+
+**Next:** the three fields data science grew from.
 
 ---
 
@@ -86,6 +134,14 @@ Almost every technique in this book has a simpler ancestor.
 
 What's new is all three at scale, at once, with cheap compute.
 
+Note: **Say:** Data science isn't one discipline. It's three older ones meeting. Statistics goes back to at least 1662, when Graunt and Petty studied London's mortality rolls. Computer science starts with Turing's machine in 1936. Domain expertise is as old as people.
+
+**Say:** None of this is new. What's new is having all three at scale, at once, with cheap compute.
+
+**Ask:** "Which of the three do you bring?" *Listen for:* most people bring one. The course fills in the others.
+
+**Next:** how the field moved through three eras.
+
 ---
 
 ## Three eras
@@ -96,7 +152,13 @@ What's new is all three at scale, at once, with cheap compute.
 | Statistical ML | 1980s–2010s | Learn patterns from labelled data | Dominates tabular data |
 | Deep learning and foundation models | 2012–now | Scale neural nets on huge data | Dominates unstructured data |
 
-Note: The expert-system era failed on knowledge acquisition: writing the rules by hand did not scale.
+Note: **Say:** Era 1 wrote the rules by hand: if symptom A and B, then diagnosis C. DENDRAL, MYCIN and XCON worked in narrow domains. They failed on knowledge acquisition. Writing down everything an expert knows takes longer than training the expert.
+
+**Say:** Era 2 learned patterns from labelled data. The work moved to choosing features. Era 3 learns its own features from raw pixels and tokens, given enough data and compute.
+
+**Key line:** each era changed what the human does: write rules, then craft features, then curate data.
+
+**Next:** the neural network ideas were there from the start.
 
 ---
 
@@ -106,7 +168,15 @@ Note: The expert-system era failed on knowledge acquisition: writing the rules b
 
 McCulloch and Pitts drew each neuron as a triangle that fires or doesn't. Wired together, they compute logic: **c** is AND, **b** is OR, **d** is "1 and not 2".
 
-Note: Figure 1 of McCulloch and Pitts (1943), "A logical calculus of the ideas immanent in nervous activity", Bulletin of Mathematical Biophysics 5, 115–133. Panel a is a delay: neuron 2 fires one step after neuron 1. The loop in d is an inhibitory connection: neuron 2 firing stops neuron 3. Pure theory. There was no hardware and no learning. The weights were fixed by hand.
+Note: **Say:** Neural networks are older than most people think. In 1943, McCulloch and Pitts proposed the first mathematical model of a neuron. Each triangle fires or doesn't. Wired together, they compute logic. Panel c is AND: neuron 3 fires only when 1 and 2 both fire. Panel b is OR. The loop in d is inhibition: 2 firing stops 3.
+
+**Say:** Pure theory. No hardware, and no learning. The connections were fixed by hand.
+
+**Ask:** "What's missing for this to be machine learning?" *Listen for:* a way to set the weights from data.
+
+**Source:** Figure 1 of McCulloch and Pitts (1943), Bulletin of Mathematical Biophysics 5, 115–133.
+
+**Next:** the machine that learned its weights.
 
 ---
 
@@ -116,7 +186,13 @@ Note: Figure 1 of McCulloch and Pitts (1943), "A logical calculus of the ideas i
 
 Rosenblatt's perceptron, built as hardware. It saw through a 20×20 grid of photocells and learned its own weights. One layer only.
 
-Note: Figure 2 of the Mark I Perceptron operator's manual (Hay and Murray, 1960), Cornell Aeronautical Laboratory. A US Navy report, in the public domain. Rosenblatt simulated the perceptron in software in 1957, then built this machine. It was demonstrated publicly in 1960. The weights were motor-driven potentiometers: learning turned real knobs. Stacking layers and training them with backpropagation had to wait until the 1980s.
+Note: **Say:** Frank Rosenblatt turned the idea into a machine. He simulated the perceptron in software in 1957, then built this. It was shown publicly in 1960. The camera fed a 20×20 grid of photocells, one of the earliest computer vision systems. The weights were potentiometers turned by motors. Learning meant turning real knobs.
+
+**Say:** It had one layer. Stacking layers and training them with backpropagation came in the 1980s. The perceptron is still a part inside today's large language models.
+
+**Source:** Figure 2 of the Mark I Perceptron operator's manual (Hay and Murray, 1960), a US Navy report in the public domain.
+
+**Next:** the milestones that followed.
 
 ---
 
@@ -130,6 +206,14 @@ Note: Figure 2 of the Mark I Perceptron operator's manual (Hay and Murray, 1960)
 | 2017 | The transformer | The basis of modern LLMs |
 | 2022 | ChatGPT | Conversational AI reaches everyone |
 
+Note: **Say:** Backpropagation was first described by Werbos in 1974. Rumelhart, Hinton and Williams rediscovered it in 1986, and that made multi-layer networks trainable. Random forests and gradient boosting arrived in 2001. Gradient boosting is the ancestor of XGBoost and LightGBM. AlexNet won ImageNet in 2012 by a margin that shocked the field. The transformer came in 2017. ChatGPT added instruction tuning and RLHF in 2022.
+
+**Key line:** the ideas often came decades before the data and compute to use them.
+
+**Ask:** "Which of these do you use at work without knowing it?"
+
+**Next:** a self-driving van from 1986.
+
 ---
 
 ## 1986: a van that drives itself
@@ -138,7 +222,13 @@ Note: Figure 2 of the Mark I Perceptron operator's manual (Hay and Murray, 1960)
 
 Carnegie Mellon's Navlab 1. [Watch on YouTube](https://www.youtube.com/watch?v=0GXuqw3cgwU).
 
-Note: Navlab 1 was a Chevrolet panel van with racks of computers inside. In 1986 it steered itself by camera and onboard computer, at walking pace. A few years later the same lab's ALVINN threw out the hand-written steering rules. A neural network, trained by backpropagation, learned to steer from camera images. Self-driving cars are older than most students think.
+Note: **Do:** play a minute or two. Keep the sound low and talk over it.
+
+**Say:** This is Navlab 1, from Carnegie Mellon. A van full of computer racks, steering itself by camera in 1986. It moved slowly. A few years later the same lab's ALVINN threw out hand-written steering rules. A neural network, trained by backpropagation, learned to steer from camera images.
+
+**Ask:** "If this worked in the late 1980s, why did self-driving take another 30 years?" *Listen for:* data and compute. Training on anything interesting took too long.
+
+**Next:** who does what in the field today.
 
 ---
 
@@ -152,7 +242,13 @@ Note: Navlab 1 was a Chevrolet panel van with racks of computers inside. In 1986
 | ML engineer | Making models work in production |
 | Solutions architect | Designing systems that connect all of these |
 
-Note: The book's reader is a generalist. The goal is to understand each area well enough to connect them, not to be the best at one.
+Note: **Say:** Data science today is a cluster of roles with a shared toolbox. Analysts describe what happened. Engineers move and store data. Data scientists build models. ML engineers keep models working in production. Research scientists push the state of the art. Solutions architects design systems that connect all of them.
+
+**Say:** This course trains generalists. The goal is to understand each area well enough to connect them, and to hold a credible conversation with each specialist.
+
+**Ask:** "Which of these roles is closest to yours?"
+
+**Next:** choosing an approach.
 
 ---
 
@@ -166,6 +262,14 @@ Note: The book's reader is a generalist. The goal is to understand each area wel
 | Text generation, chat, summaries | A foundation model |
 | Small data, simple relationship | Linear or logistic regression |
 
+Note: **Say:** Read the table as a default, not a law. Tabular data with clear features: gradient-boosted trees first. Decisions that must be explained: logistic regression. Images, audio and video: deep learning. Text generation and chat: a foundation model. Small data with a simple relationship: a linear model.
+
+**Say:** Classical ML still wins on most enterprise data. It also wins with hundreds or thousands of examples, not millions, and where decisions must be explained.
+
+**Ask:** "A bank wants to approve loans and explain each decision to a regulator. Which row?" *Listen for:* logistic regression, or trees with explanations.
+
+**Next:** the mistake this table prevents.
+
 ---
 
 ## The most common mistake
@@ -175,6 +279,14 @@ Reaching for the biggest solution when a simpler one works.
 - A foundation model, where a tuned XGBoost model would be cheaper, faster, more accurate and easier to explain.
 - Deep learning wins on unstructured data and when the useful features aren't known in advance.
 - Each approach has a ceiling. For deep learning it's compute and data.
+
+Note: **Say:** Reaching for the biggest solution when a simpler one works. A foundation model where a tuned XGBoost model would be cheaper, faster, more accurate and easier to explain.
+
+**Say:** Each approach has a ceiling. Deep learning needs compute and data. Without both, a big network won't beat a simple one. Classical ML is only as good as the features a person builds. Foundation models are general, so they need prompting, retrieval or fine-tuning before they do one task well.
+
+**Key line:** judging which situation you're in runs through the whole course.
+
+**Next:** the chapter's worked example.
 
 ---
 
@@ -186,7 +298,13 @@ The chapter notebook counts ML papers by year.
 - That's three years after AlexNet.
 - By 2020 it's more than 5 to 1. In 2024, 4.8 to 1.
 
-Note: The notebook only uses Procedures 1.1–1.5: load, filter, group, derive a column, plot. A gentle start in pandas.
+Note: **Say:** The chapter notebook counts arXiv papers by subfield and year, from 1993 to 2024. Each count is papers whose abstract mentions the subfield's key phrases. Then it asks a question instead of only plotting: when did deep learning overtake classical ML? In 2015, three years after AlexNet.
+
+**Say:** Classical ML kept growing the whole time. Language models more than doubled in both 2023 and 2024.
+
+**Say:** The notebook only uses Procedures 1.1 to 1.5: load, filter, group, derive a column and plot. A gentle start in pandas.
+
+**Next:** the chapter in one idea.
 
 ---
 
@@ -199,11 +317,27 @@ Note: The notebook only uses Procedures 1.1–1.5: load, filter, group, derive a
 - Foundation models go further: general enough for many tasks.
 - The rest is engineering.
 
+Note: **Say:** Data science is applied statistics with better compute and worse theory. Machine learning fits functions to data. Deep learning is very large functions trained on very large data. Foundation models go further, general enough for many tasks.
+
+**Say:** Keep this deflationary framing. It stops you being intimidated by jargon that's implementation detail.
+
+**Ask:** "AI, machine learning and deep learning. Are they the same thing?" *Listen for:* they nest. AI contains ML, and ML contains deep learning.
+
+**Next:** Chapter 2, framing the problem.
+
 ---
 
 # Chapter 2: Business problem framing
 
 Write the contract before building anything.
+
+Note: **Time:** about 20 minutes for this chapter, then 10 for the exercise.
+
+**Say:** ML projects often fail because they solved the wrong problem, not because the model was bad. A customer asks for "AI to improve operations". Six months later a churn model scores customers well. Nobody plugged it into a workflow. Nothing changed.
+
+**Key line:** write the contract before building anything.
+
+**Next:** the three steps from a vague ask to an ML task.
 
 ---
 
@@ -217,6 +351,14 @@ Three steps, before touching data:
 
 Most projects skip or rush all three.
 
+Note: **Say:** Three steps before you touch data. Understand the business goal. Define the ML problem. Define success as a number. They sound obvious. Most projects skip or rush all three.
+
+**Say:** The stated ask is usually a solution, not a need. "We want a recommendation engine" describes software. The need is one level up: increase conversion. The engine is one way there, and maybe not the best.
+
+**Ask:** "What's an ask you've heard at work that was really a solution?"
+
+**Next:** who to talk to.
+
 ---
 
 ## Who you're working for
@@ -226,6 +368,14 @@ Most projects skip or rush all three.
 - **The users** touch the model's output every day.
 
 The stated ask is almost never the right ML problem. This is a translation problem. Requirements engineering solved a version of it decades ago.
+
+Note: **Say:** Most projects interview whoever asked and call it the requirements. There are usually three groups, and they rarely agree. The sponsor pays and owns the outcome, say a VP with a revenue target. The customer accepts the deliverable. The users touch the output every day.
+
+**Say:** Skip the users and you miss what makes the model usable. Retention agents often ignore a bare risk score. They need a reason and a suggested next action.
+
+**Key line:** an accurate model can ship and change nothing if the users were never asked.
+
+**Next:** writing the goal down.
 
 ---
 
@@ -237,6 +387,14 @@ The stated ask is almost never the right ML problem. This is a translation probl
 
 If nobody can state a number, the goal isn't defined yet.
 
+Note: **Say:** Purpose, advantage, measurement. Purpose is what the project does, in plain words. Advantage ties it to money or a metric leadership already tracks. Measurement is a number.
+
+**Say:** Purpose and advantage are easy to agree on. Measurement is where vague projects get caught. If nobody can state a number, the goal isn't defined, however much everyone nodded in the kickoff.
+
+**Ask:** "Turn 'improve customer satisfaction' into a measurement." *Listen for* a count, a rate and a time window.
+
+**Next:** five questions that turn the goal into an ML problem.
+
 ---
 
 ## Five questions to define the ML problem
@@ -246,6 +404,12 @@ If nobody can state a number, the goal isn't defined yet.
 3. **What features exist at prediction time?**
 4. **What is the prediction horizon?** 30 days ahead is a different problem from 3.
 5. **Is ML the right tool?** Often a simple rule is enough.
+
+Note: **Say:** The label must be a real event you can observe: "submits a cancellation request within 30 days", not "dissatisfaction". The unit is what one row stands for. Features must exist at prediction time, or the model can't run. The horizon must leave time to act. And ask whether ML is needed at all. Often a simple rule is enough.
+
+**Say:** The common mistake is a label with no time window. "Customer churns" isn't a label. "Cancels within 30 days of the billing date" is.
+
+**Next:** why accuracy is the wrong success measure.
 
 ---
 
@@ -258,6 +422,14 @@ If nobody can state a number, the goal isn't defined yet.
 
 Success metrics should tie model output to business outcomes. For example: catch 80% of fraud while reviewing at most 2% of transactions.
 
+Note: **Say:** If 95% of transactions are legitimate, a model that says "legitimate" every time scores 95% accuracy. It catches no fraud at all.
+
+**Say:** Success metrics tie model output to business outcomes. Catch 80% of fraud while reviewing at most 2% of transactions. Prevent 1,500 cancellations a month. Lift click-through from 1.2% to 1.8% in an A/B test.
+
+**Ask:** "When would accuracy be fine?" *Listen for:* balanced classes, and errors that matter equally. That's Exercise 2.5.
+
+**Next:** where the threshold comes from.
+
 ---
 
 ## The threshold is a business decision
@@ -269,6 +441,14 @@ $$\text{Recall} = \frac{TP}{TP + FN}$$
 - Lower the threshold: catch more, with more false alarms.
 - Raise it: fewer false alarms, more misses.
 - The right point depends on what each mistake costs.
+
+Note: **Say:** A classifier gives a probability. You choose the threshold where you act. Precision asks: of the cases we flagged, how many were real? Recall asks: of the real cases, how many did we flag?
+
+**Say:** Lower the threshold and you catch more, with more false alarms. Raise it and you get fewer false alarms but miss more. Which is right isn't a data science decision. It depends on what each mistake costs, and the business owns that answer.
+
+**Key line:** if a miss is the expensive mistake, lower the threshold. If a false alarm is, raise it.
+
+**Next:** naming the problem type.
 
 ---
 
@@ -283,7 +463,13 @@ $$\text{Recall} = \frac{TP}{TP + FN}$$
 | Anomaly detection | Rare or none | Find unusual cases |
 | Forecasting | Future values | Predict the next N values |
 
-Note: Picking the wrong type builds the wrong thing. "Customer segments" sounds like clustering, but if churn labels exist, supervised classification finds segments that differ in churn rate.
+Note: **Say:** Name the type before you choose a model. Will it happen: classification. How much: regression. In what order: ranking. What groups exist: clustering. Is this unusual: anomaly detection. What comes next: forecasting.
+
+**Say:** The wrong type builds the wrong thing. "Customer segments" sounds like clustering. If churn labels exist, a supervised classifier finds segments that differ in churn rate. That's far more useful.
+
+**Ask:** "A retailer wants to personalise its home page. Which type?" *Listen for:* ranking items for each user.
+
+**Next:** three ways framing fails.
 
 ---
 
@@ -295,6 +481,14 @@ Note: Picking the wrong type builds the wrong thing. "Customer segments" sounds 
 
 None of these is a modelling failure.
 
+Note: **Say:** The label problem: the team predicts the engagement score on the dashboard, but the business needs renewals. The leakage problem: 99% in testing and 60% in production, because a feature was only filled in after the customer had churned. The model learned the symptom. The horizon problem: churn predicted 3 days ahead, when the intervention takes 5.
+
+**Key line:** none of these is a modelling failure. Each one happens before any model is chosen.
+
+**Ask:** "How would you catch the leakage before it ships?" *Listen for:* ask of every feature whether it exists at prediction time (Procedure 2.5).
+
+**Next:** choosing a threshold with real costs.
+
 ---
 
 ## Worked example: picking a churn threshold
@@ -304,7 +498,13 @@ None of these is a modelling failure.
 - A full sweep finds the cheapest point at **0.345**: \$9,185.
 - At 0.7 it misses 123 of the 131 churners.
 
-Note: Use this to show that the "best" threshold falls out of the cost of each error, not out of the model.
+Note: **Say:** A false alarm costs \$5. A missed churner costs \$200. At 0.3 the model flags nearly everyone. Its probabilities never drop below about 0.32. It still catches all 131 churners, and flagging everyone costs less than missing anyone. The full sweep finds the cheapest point at 0.345, \$9,185. At 0.7 it misses 123 of the 131.
+
+**Key line:** the best threshold comes from the cost of each error, not from the model.
+
+**Ask:** "What changes if a false alarm costs \$150, say a free month of service?" *Listen for:* the best threshold moves up.
+
+**Next:** the chapter in one idea.
 
 ---
 
@@ -315,6 +515,12 @@ Note: Use this to show that the "best" threshold falls out of the cost of each e
 It fixes the target, the unit of analysis, the features available at prediction time, the horizon and the success metrics.
 
 If any one of them is vague, the project fails. Not from bad algorithms. From misaligned expectations.
+
+Note: **Say:** The ML problem statement is a contract. It fixes the label, the unit, the features available at prediction time, the horizon and the success metrics. Leave any one vague and the project fails. Not from bad algorithms. From misaligned expectations.
+
+**Say:** Procedure 2.1 has a template in Appendix A. A blank field means the framing isn't finished.
+
+**Next:** you write one.
 
 ---
 
@@ -331,4 +537,10 @@ Each store orders every Monday. Deliveries take 3 days. In pairs, write:
 - **features:** what do you know on Monday morning?
 - **the success metric:** a number the business would sign off.
 
-Note: Ten minutes. Collect two or three versions and compare the labels people chose. Different labels mean different projects. One good answer: the label is "this product sells out at this store in the 7 days after this order arrives". So the horizon runs from 3 to 10 days ahead. One row is one product at one store on one order day. Features are stock on hand, recent sales, planned promotions, holidays and the day of the week. Next week's actual sales is leakage: it isn't known on Monday. Success: cut stock-outs on the top 500 products by half, without holding more than 5% extra stock. Ask whether ML is the right tool. A simple reorder-point rule is the baseline to beat.
+Note: **Time:** ten minutes. Pairs.
+
+**Do:** collect two or three versions and compare the labels people chose. Different labels mean different projects.
+
+**One good answer:** the label is "this product sells out at this store in the 7 days after this order arrives". So the horizon runs from 3 to 10 days ahead. One row is one product at one store on one order day. Features are stock on hand, recent sales, planned promotions, holidays and the day of the week. Next week's actual sales is leakage: it isn't known on Monday. Success: halve stock-outs on the top 500 products without holding more than 5% extra stock.
+
+**Ask:** "Is ML the right tool?" A simple reorder-point rule is the baseline to beat.

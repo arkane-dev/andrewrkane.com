@@ -35,6 +35,7 @@ export const site = {
 		{ label: 'Projects', zh: '项目', href: '/projects' },
 		{ label: 'Tools', zh: '工具', href: '/tools' },
 		{ label: 'Books', zh: '书籍', href: '/books' },
+		{ label: 'Teaching', zh: '课程', href: '/teaching' },
 		{ label: 'Lab', zh: '实验室', href: '/lab' },
 		{ label: 'About', zh: '关于', href: '/about' }
 	]

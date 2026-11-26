@@ -18,7 +18,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<AppShell brand={site.brand} railCaption="{site.domain.replace('https://', '')} // v{site.version}" {nav}>
+<AppShell brand={site.brand} railCaption="{site.domain.replace('https://', '')} // v{site.version}" {nav} menuBelow="lg">
 	{#snippet actions()}
 		<Button size="sm" arrow href="/work">Work with me</Button>
 	{/snippet}

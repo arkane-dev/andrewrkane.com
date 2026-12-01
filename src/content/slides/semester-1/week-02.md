@@ -331,7 +331,11 @@ $$w = (X^\top X)^{-1} X^\top y$$
 
 Not an approximation. The exact minimiser. sklearn returns the same answer with a more stable solver.
 
-Note: **Say:** Predictions are X times w: one dot product per row. Learning means finding the w that minimises squared error, a statistics objective. That minimum has an exact formula, the normal equations.
+Note: **Say:** Read the symbols first. w is the weights: one coefficient per feature. ŷ, said "y-hat", is the predictions. The hat means estimated. y is the true values from the data.
+
+**Say:** The gap between y and ŷ, row by row, is the error, also called the residual. Least squares squares each gap and adds them up. Squaring makes every gap count as positive, so misses above and below can't cancel out. It also weighs big misses much more than small ones. Training picks the w that makes that sum as small as possible.
+
+**Say:** Predictions are X times w: one dot product per row. Learning means finding the w that minimises squared error, a statistics objective. That minimum has an exact formula, the normal equations.
 
 **Say:** It's not an approximation or an iteration. It's the exact answer. sklearn gets the same answer with a more stable method than inverting X-transpose-X.
 
@@ -345,20 +349,29 @@ Note: **Say:** Predictions are X times w: one dot product per row. Learning mean
 
 ---
 
-## Worked example, part 1: coins and Bayes
+## Worked example, part 1: more data helps slowly
 
-- Simulate 10,000 fair coin flips.
-- The running share of heads converges on 0.5. After 10,000 flips: **0.4924**.
-- The gap shrinks roughly as $1/\sqrt{n}$. That's the law of large numbers.
-- The disease example, computed in code, gives the same 16.7%.
+The error of an average shrinks as $1/\sqrt{n}$.
 
-Note: **Say:** The notebook checks claims by computing them. Flip a fair coin 10,000 times and the share of heads ends at 0.4924. Closer to 0.5 than after a handful of flips. The gap shrinks roughly as one over the square root of n.
+| Fair coin flips | Typical gap from 0.5 |
+|---|---|
+| 100 | 0.05 |
+| 10,000 | 0.005 |
+| 1,000,000 | 0.0005 |
 
-**Say:** It also computes the disease example in code and gets the same 16.7%. Then it simulates 100,000 people and counts the positives directly. Three routes, one answer.
+**100 times the data gives 10 times the precision.**
 
-**Key line:** when you're unsure of the algebra, simulate it.
+Note: **Say:** The notebook flips a fair coin 10,000 times and gets 0.4924 heads. That's 0.0076 from 0.5, about 1.5 typical gaps. Normal for chance. The law of large numbers says the average closes in on the truth. This slide is about how slowly.
 
-**GenAI link:** LLM output is sampled, so the same prompt can give different answers. The law of large numbers says how to evaluate it: run each prompt many times and average. The noise shrinks as $1/\sqrt{n}$, so four times the runs halves it.
+**Say:** The typical gap is the standard error: 0.5 divided by the square root of n for a fair coin. To cut it by 10, you need 100 times the flips. To halve it, four times. That rule holds for any average: polls, A/B tests, model accuracy on a test set.
+
+**Ask:** "An A/B test can detect a 1-point lift with 10,000 users per group. How many to detect a 0.5-point lift?" *Listen for:* about 40,000. Half the effect needs four times the data.
+
+**Say:** The notebook also checks the disease example by simulating 100,000 people and counting positives. It gets 16.7% again. When you're unsure of the algebra, simulate it.
+
+**GenAI link:** the same rule sets how many prompts an LLM evaluation needs. Doubling the test set doesn't halve the noise. Quadrupling it does. Scaling laws for LLMs show a similar pattern of slow returns: test loss falls as a power of data and compute, so each tenfold increase gives a similar, modest step.
+
+**Key line:** precision grows with the square root of the data. Plan for that before you collect it.
 
 **Next:** describing a real dataset.
 

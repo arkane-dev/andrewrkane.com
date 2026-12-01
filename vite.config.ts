@@ -11,6 +11,9 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter({ fallback: '404.html' }), // static hosts serve this for unknown paths
+			// Check for a new deploy every 5 minutes. Once one lands, the next link click loads the page fresh,
+			// so an open tab never mixes new content with old styles.
+			version: { pollInterval: 300_000 },
 			prerender: {
 				// Tools are separate projects deployed under /tools/<slug>/, so this build can't see them.
 				// Ignore 404s there only; every other broken link still fails the build.

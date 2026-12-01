@@ -103,11 +103,23 @@ Note: **Definition:** Bayes' theorem says how to update a belief when new eviden
 - The test catches 99% of cases and has a 5% false positive rate.
 - Someone tests positive. How likely are they to have it?
 
+Note: **Do:** read the setup, then ask the room to guess before you move on. Take a show of hands: above 90%? 50 to 90%? Below 50%? Most people say about 95%.
+
+**Next:** the answer.
+
+---
+
+## Worked example: a positive test
+
+- A disease affects 1% of people.
+- The test catches 99% of cases and has a 5% false positive rate.
+- Someone tests positive. How likely are they to have it?
+
 $$P(\text{disease} \mid +) = \frac{0.99 \times 0.01}{(0.99 \times 0.01) + (0.05 \times 0.99)} \approx 0.167$$
 
 **Only 16.7%.** The base rate dominates.
 
-Note: **Do:** read the setup, then ask the room to guess before you show the answer. Most people say about 95%. Work it on the board.
+Note: **Do:** reveal the answer, then work it on the board.
 
 **Say:** Picture 10,000 people. 100 have the disease, and 99 of them test positive. 9,900 are healthy, and 5% of them, 495, also test positive. So 99 of 594 positives are real. That's 16.7%.
 
@@ -137,6 +149,8 @@ Note: **Say:** A distribution describes which values are likely and how spread o
 **Ask:** "Which fits: tickets per hour, whether one email is spam, heads in 50 flips?" *Listen for:* Poisson, Bernoulli, Binomial.
 
 **Say:** Picking the wrong one is a common modelling error, such as ordinary regression on skewed counts.
+
+**Central Limit Theorem:** add up or average many independent random values, and the result tends towards a Gaussian as the count grows. That holds almost whatever shape the original values have. One die roll is flat: each face is equally likely. The average of 30 rolls is bell-shaped around 3.5. It's why sample means, error bars, and A/B tests can use the Gaussian. It needs the values to be independent and their spread to be finite. Very heavy-tailed data, where single extreme values dominate, can break it.
 
 **GenAI link:** An LLM's output is a categorical distribution: the Bernoulli extended to one outcome per token in the vocabulary. Image diffusion models start from Gaussian noise and learn to remove it step by step.
 
@@ -204,13 +218,25 @@ Correlation measures **linear** association only.
 
 Note: **Say:** The mean is pulled by outliers. The median isn't. When they differ a lot, the data is skewed or mixed. Standard deviation is spread in the original units. Correlation rescales covariance to between −1 and 1, so you can compare across units.
 
+**Covariance:** how two variables move together. For each row, take how far X is from its mean and how far Y is from its mean, and multiply the two. Then average across rows. It's positive when they rise together, negative when one rises as the other falls, and near zero when there's no straight-line link. Its units are X's units times Y's, so its size is hard to read. Correlation divides by both standard deviations to fix that.
+
 **Say:** Correlation only measures straight-line association. A strong curved relationship can have r near zero. Always plot the scatter.
 
 **Ask:** "House prices in a city. Mean or median?" *Listen for:* median, because a few very expensive houses pull the mean up.
 
 **Say:** This week's lab hides a trap here. Let them find it.
 
-**GenAI link:** Embeddings are compared with cosine similarity, a close relative of correlation. Correlation is the cosine similarity of two vectors after each is centred on its mean. Retrieval in RAG ranks documents by cosine similarity to the question.
+**GenAI link:** An LLM is a description of its training data, the same as a mean or a correlation, at a much larger scale. It learns which words and ideas go together in the text it saw. So it models what is likely to be said, not what is true. The two overlap when the training text is mostly right and agrees with itself. They split in three ways.
+
+**GenAI link, common errors:** if a false claim is common in the training text, the model learns it as likely. TruthfulQA, a 2021 benchmark, asked questions where popular misconceptions are the likely answer. Larger models of that time were often less truthful, not more. They had learned the misconceptions better.
+
+**GenAI link, rare facts:** facts that appear rarely in training are in the long tail. A 2023 study found that how well a model answers a question tracks how many training documents mention its subject. Where the data is thin, the model still produces fluent, likely-sounding text. That's a hallucination: typical wording with nothing behind it.
+
+**GenAI link, confidence:** fluency is not evidence. A model sounds as sure about a rare fact as a common one. Base models are fairly well calibrated: their token probabilities track how often they're right. Fine-tuning a model to be a helpful assistant can weaken that.
+
+**Key line for GenAI:** association is not truth. Correlation can't tell you why two variables move together, and an LLM's fluency can't tell you whether a claim is true. Grounding answers in sources, as RAG does, helps. Checking the source is still your job.
+
+**GenAI link, tools:** embeddings are compared with cosine similarity, a close relative of correlation. Correlation is the cosine similarity of two vectors after each is centred on its mean. RAG ranks documents by cosine similarity to the question.
 
 **Next:** is a pattern real?
 
@@ -227,6 +253,14 @@ Treating $p < 0.05$ as a finish line is one of the most common mistakes in indus
 Note: **Say:** Assume no effect. Ask how surprising the data would be if that were true. That's the p-value. It is not the probability that the null is true.
 
 **Say:** Test enough things and something crosses 0.05 by chance. That's p-hacking, and it's usually not deliberate. In 2015, a replication of 100 psychology studies found only 36% significant again.
+
+**P-hacking:** trying analyses until one gives p < 0.05, then reporting only that one. It's rarely fraud. It grows from small, reasonable-looking choices. Drop some outliers. Try another metric. Split by region. Stop collecting data the moment the result looks good. Each choice is another test, and each test is another chance of a false positive.
+
+**Say:** The maths is simple. At a 0.05 threshold, one test of a true null has a 5% chance of a false positive. Run 20 independent tests and the chance that at least one comes up significant is 1 − 0.95²⁰, about 64%. Report only that one and it looks like a discovery.
+
+**Say:** The defences: decide the test, the metric, and the sample size before you look at the data. Report every test you ran, not only the winners. When you run many tests, raise the bar for each one. The Bonferroni correction divides 0.05 by the number of tests. Check a surprising result on fresh data before you trust it.
+
+**Ask:** "An A/B test tracks 15 metrics. One improves with p = 0.04. Ship it?" *Listen for:* not yet. With 15 metrics and no real effect, the chance of at least one p < 0.05 is about 54%. Retest that metric on new traffic.
 
 **Key line:** significant is not the same as important. With enough data, 0.9000 to 0.9001 accuracy can be "significant". Always report an effect size.
 

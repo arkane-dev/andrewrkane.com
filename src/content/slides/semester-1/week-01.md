@@ -501,14 +501,25 @@ Note: **Say:** The label problem: the team predicts the engagement score on the 
 
 ## Worked example: picking a churn threshold
 
-- A false alarm costs \$5. A missed churner costs \$200.
-- At a threshold of 0.3, the model flags nearly everyone and catches all 131 churners.
-- A full sweep finds the cheapest point at **0.345**: \$9,185.
-- At 0.7 it misses 123 of the 131 churners.
+A false alarm costs \$5. A missed churner costs \$200.
 
-Note: **Say:** A false alarm costs \$5. A missed churner costs \$200. At 0.3 the model flags nearly everyone. Its probabilities never drop below about 0.32. It still catches all 131 churners, and flagging everyone costs less than missing anyone. The full sweep finds the cheapest point at 0.345, \$9,185. At 0.7 it misses 123 of the 131.
+$$\text{Cost} = 5 \times \text{false alarms} + 200 \times \text{misses}$$
+
+| Threshold | False alarms | Misses | Cost |
+|---|---|---|---|
+| 0.3 | 1,869 × \$5 = \$9,345 | 0 × \$200 = \$0 | \$9,345 |
+| 0.5 | 651 × \$5 = \$3,255 | 75 × \$200 = \$15,000 | \$18,255 |
+| 0.7 | 37 × \$5 = \$185 | 123 × \$200 = \$24,600 | \$24,785 |
+
+A full sweep finds the cheapest point at **0.345**: \$9,185.
+
+Note: **Say:** A false alarm costs \$5. A missed churner costs \$200. Each threshold's cost is its false alarms times \$5 plus its misses times \$200. At 0.5: 651 false alarms come to \$3,255 and 75 misses to \$15,000, so \$18,255 in all.
+
+**Say:** At 0.3 the model flags nearly everyone. Its probabilities never drop below about 0.32. It still catches all 131 churners, and flagging everyone costs less than missing anyone. The full sweep finds the cheapest point at 0.345, \$9,185. At 0.7 it misses 123 of the 131.
 
 **Key line:** the best threshold comes from the cost of each error, not from the model.
+
+**If asked "is the threshold the F1 score?":** no. The threshold is the probability cutoff for flagging a customer. F1 is a score you compute at a threshold, from its precision and recall. The two can disagree. At 0.3, precision is 131 / 2,000 = 0.066 and recall is 1.00, so F1 is 0.123. At 0.5, precision is 56 / 707 = 0.079 and recall 56 / 131 = 0.43, so F1 is 0.134. At 0.7, F1 is 0.091. F1 picks 0.5, at twice the cost of 0.3. F1 treats a false alarm and a miss as roughly equal. Here a miss costs 40 times as much.
 
 **Ask:** "What changes if a false alarm costs \$150, say a free month of service?" *Listen for:* the best threshold moves up.
 

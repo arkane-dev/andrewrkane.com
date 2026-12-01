@@ -307,13 +307,13 @@ Note: **Say:** A vector is an ordered list of numbers. One customer with seven f
 
 $$\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix} = \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix}$$
 
-Note: **Say:** A dot product multiplies matching elements and adds. A linear model's prediction is the dot product of features and weights. Matrix multiplication is many dot products at once: row of the first times column of the second. Work the top-left entry: 1×5 + 2×7 = 19.
+Note: **Say:** A dot product multiplies matching elements and adds. A linear model's prediction is the dot product of features and weights. Matrix multiplication is many dot products at once: row of the first times column of the second. Work the top-left entry: 1×5 + 2×7 = 19. Then the top-right entry: the same first row, times the second column. 1×6 + 2×8 = 22. The row picks the output's row, and the column picks its column.
 
 **Say:** Eigenvectors are directions a matrix only stretches. PCA in Chapter 15 uses them.
 
 **Say:** In numpy, `*` multiplies element by element. `@` is matrix multiplication. On square matrices both run without error, and only one is right.
 
-**GenAI link:** Attention is built on dot products. Each token's query vector is dotted with every other token's key vector, and the scores say how much attention it pays to each one. Rank returns in LoRA, which fine-tunes a large model by learning small low-rank updates instead of changing every weight.
+**GenAI link:** Attention is built on dot products. Each token's query vector is dotted with every other token's key vector, and the scores say how much attention it pays to each one. Matrix rank returns in LoRA, a common way to fine-tune LLMs. A matrix's rank is how many independent directions it holds. LoRA freezes each large weight matrix $W$ and learns only a change to it. That change is the product of two thin matrices, $B$ and $A$, with a small inner size $r$, often 8 or 16. Their product $BA$ is the same size as $W$, but its rank is at most $r$. For a 4,096 by 4,096 matrix, a full update has about 16.8 million numbers. A rank-8 update has 65,536, about 0.4%. It works because the changes fine-tuning needs seem to lie in a few directions. Each task's update is small enough to store and swap on its own.
 
 **Next:** where all three meet.
 

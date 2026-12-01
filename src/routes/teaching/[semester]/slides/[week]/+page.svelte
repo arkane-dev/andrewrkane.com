@@ -236,6 +236,14 @@
 	.body :global(.targets .bull) { fill: color-mix(in srgb, var(--nd-accent) 35%, transparent); stroke: var(--nd-accent); stroke-width: 1.5; }
 	.body :global(.targets .dot) { fill: var(--nd-accent-2); stroke: var(--nd-surface-1); stroke-width: 1; }
 
+	/* Photo pair with verdict labels, stacked down the right of a slide. */
+	.body :global(.verdicts) { float: right; display: flex; flex-direction: column; gap: 1.6cqi; width: 20cqi; margin: -1cqi 0 0 3cqi; }
+	.body :global(.verdicts figure) { margin: 0; }
+	.body :global(.verdicts img) { width: 100%; max-height: none; margin: 0; padding: 0; }
+	.body :global(.verdicts figcaption) { padding: 0.5cqi; font-family: var(--nd-font-mono); font-size: 1.5cqi; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; color: var(--nd-bg); }
+	.body :global(.verdicts .yes figcaption) { background: var(--nd-success); }
+	.body :global(.verdicts .no figcaption) { background: var(--nd-danger); }
+
 	.section { display: flex; align-items: center; }
 	.section .body :global(h1) { font-size: 6.4cqi; }
 	.section .body :global(p) { color: var(--nd-text-dim); font-size: 2.6cqi; margin-top: 2cqi; }
@@ -295,6 +303,9 @@
 		.deck:not(.full) .section .body :global(p) { font-size: var(--nd-text-lg); }
 		.deck:not(.full) .body :global(.targets) { float: none; flex-direction: row; width: auto; gap: var(--nd-space-4); margin: 0 0 var(--nd-space-4); }
 		.deck:not(.full) .body :global(.targets figure) { flex: 1; }
+		.deck:not(.full) .body :global(.verdicts) { float: none; flex-direction: row; width: auto; gap: var(--nd-space-4); margin: 0 0 var(--nd-space-4); }
+		.deck:not(.full) .body :global(.verdicts figure) { flex: 1; }
+		.deck:not(.full) .body :global(.verdicts figcaption) { font-size: var(--nd-text-sm); }
 		.deck:not(.full) .body :global(.targets svg) { width: 72px; height: 72px; }
 		.deck:not(.full) .body :global(.targets figcaption) { font-size: var(--nd-text-sm); }
 	}

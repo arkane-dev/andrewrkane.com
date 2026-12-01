@@ -114,13 +114,13 @@ Note: **Say:** Four blocks. Weeks 1 to 4 frame the problem and build the maths. 
 
 # Chapter 1: History and landscape
 
-Almost every technique in this book has a simpler ancestor.
+Almost every technique in this course has a simpler ancestor.
 
 Note: **Time:** about 15 minutes for this chapter, through its mental model slide.
 
 **Say:** This chapter is a map. Where the field came from, what it looks like now, and how the roles fit together. There's no code to learn tonight beyond the notebook's first steps.
 
-**Key line:** almost every technique in this book has a simpler ancestor. When something looks new, ask what it extends.
+**Key line:** almost every technique in this course has a simpler ancestor. When something looks new, ask what it extends.
 
 **Next:** the three fields data science grew from.
 
@@ -153,6 +153,12 @@ Note: **Say:** Data science isn't one discipline. It's three older ones meeting.
 | Deep learning and foundation models | 2012–now | Scale neural nets on huge data | Dominates unstructured data |
 
 Note: **Say:** Era 1 wrote the rules by hand: if symptom A and B, then diagnosis C. DENDRAL, MYCIN, and XCON worked in narrow domains. They failed on knowledge acquisition. Writing down everything an expert knows takes longer than training the expert.
+
+**DENDRAL (chemistry):** started at Stanford in the mid-1960s, written in Lisp. It identified unknown organic molecules from mass spectrometry data and chemical rules. It's widely considered the first expert system. It introduced the plan, generate, and test approach, and the idea of knowledge engineering.
+
+**MYCIN (medicine):** built at Stanford in the 1970s, written in Interlisp. It diagnosed bacterial infections such as bacteremia and meningitis. It recommended antibiotics, with doses adjusted for the patient's weight. It reasoned backwards from a goal and used certainty factors to handle medical uncertainty. It could explain its reasoning. It did well in tests, but was never used in clinics, because of ethical, legal, and practical hurdles.
+
+**XCON, also called R1 (computer hardware):** built around 1978 at Carnegie Mellon for Digital Equipment Corporation (DEC), written in OPS5. It configured DEC computer orders, such as VAX systems, to meet each customer's requirements. It was one of the first big commercial successes for expert systems. It grew to thousands of rules and saved DEC millions of dollars a year.
 
 **Say:** Era 2 learned patterns from labelled data. The work moved to choosing features. Era 3 learns its own features from raw pixels and tokens, given enough data and compute.
 
@@ -284,28 +290,38 @@ Note: **Say:** Reaching for the biggest solution when a simpler one works. A fou
 
 **Say:** Each approach has a ceiling. Deep learning needs compute and data. Without both, a big network won't beat a simple one. Classical ML is only as good as the features a person builds. Foundation models are general, so they need prompting, retrieval, or fine-tuning before they do one task well.
 
+**Say:** You may hear that a neural network can learn anything. The real claim is the universal approximation theorem, from Cybenko and from Hornik, Stinchcombe, and White, both in 1989. A network with one hidden layer and enough units can approximate any continuous function on a bounded range of inputs, as closely as you like. It's about functions, not algorithms.
+
+**Say:** It says a good network exists. It doesn't say how many units that takes, that training will find it, or that it will generalise from the data you have. So it doesn't mean a network will beat XGBoost on your table. That depends on data, compute, and the problem.
+
 **Key line:** judging which situation you're in runs through the whole course.
 
-**Next:** the chapter's worked example.
+**Next:** how an LLM connects to this course.
 
 ---
 
-## Worked example: research trends
+## An LLM is a very large classifier
 
-The chapter notebook counts ML papers by year.
+| | Logistic regression | An LLM |
+|---|---|---|
+| Input | A row of features | The text so far |
+| Output | A probability for each class | A probability for each possible next token |
+| Classes | Usually 2 to 10 | 50,000 to over 250,000 |
+| Loss | Cross-entropy | Cross-entropy |
 
-- Deep learning overtakes classical ML in **2015**: 933 papers to 794.
-- That's three years after AlexNet.
-- By 2020 it's more than 5 to 1. In 2024, 4.8 to 1.
+Generating text is classify, pick a token, append it, repeat.
 
-Note: **Say:** The chapter notebook counts arXiv papers by subfield and year, from 1993 to 2024. Each count is papers whose abstract mentions the subfield's key phrases. Then it asks a question instead of only plotting: when did deep learning overtake classical ML? In 2015, three years after AlexNet.
+Note: **Say:** Here's the link between this course and generative AI. An LLM is a classifier. At each step it outputs a probability for every token in its vocabulary, and the next token is the class. GPT-2 had 50,257 tokens. Llama 3 has 128,256.
 
-**Say:** Classical ML kept growing the whole time. Language models more than doubled in both 2023 and 2024.
+**Say:** The output layer is a softmax, the same as multiclass logistic regression in week 8. Training minimises cross-entropy, the loss from week 4. What changed is where the features come from. In classical ML, a person builds them. In an LLM, the transformer's layers learn them.
 
-**Say:** The notebook only uses Procedures 1.1 to 1.5: load, filter, group, derive a column, and plot. A gentle start in pandas.
+**Say:** Generation is a loop. Classify the next token, pick one, append it, and classify again. Temperature changes how the pick is made: low sticks close to the likeliest token, high samples more widely.
+
+**Ask:** "If an LLM is a classifier, who labelled its training data?" *Listen for:* nobody. The label is the next word in the text, so any text is training data. That's self-supervised learning, and it's why LLMs can train on so much of the web.
+
+**Key line:** generative AI is built from the parts in this course.
 
 **Next:** the chapter in one idea.
-
 ---
 
 ## Mental model
@@ -343,6 +359,11 @@ Note: **Time:** about 20 minutes for this chapter, then 10 for the exercise.
 
 ## From "we want AI" to an ML task
 
+<div class="verdicts">
+<figure class="yes"><img src="/images/teaching/semester-1/hotdog.webp" alt="A hot dog in a bun with a line of yellow mustard." width="480" height="360"><figcaption>✓ Hotdog</figcaption></figure>
+<figure class="no"><img src="/images/teaching/semester-1/not-hotdog-pizza.webp" alt="A slice of sausage and cheese pizza." width="480" height="360"><figcaption>✗ Not hotdog</figcaption></figure>
+</div>
+
 Three steps, before touching data:
 
 1. Understand the business goal.
@@ -354,6 +375,8 @@ Most projects skip or rush all three.
 Note: **Say:** Three steps before you touch data. Understand the business goal. Define the ML problem. Define success as a number. They sound obvious. Most projects skip or rush all three.
 
 **Say:** The stated ask is usually a solution, not a need. "We want a recommendation engine" describes software. The need is one level up: increase conversion. The engine is one way there, and maybe not the best.
+
+**Say:** The pictures nod to the TV show *Silicon Valley*. A startup promises an app that identifies any food. What ships can only say "hotdog" or "not hotdog". It works, and nobody needs it. That's what happens when the ML task comes before the business goal.
 
 **Ask:** "What's an ask you've heard at work that was a solution in disguise?"
 

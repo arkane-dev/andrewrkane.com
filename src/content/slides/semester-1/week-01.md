@@ -434,6 +434,12 @@ Note: **Say:** If 95% of transactions are legitimate, a model that says "legitim
 
 ## The threshold is a business decision
 
+<div class="targets">
+<figure><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="ring" r="46"/><circle class="ring" r="34"/><circle class="ring" r="22"/><circle class="bull" r="10"/><circle class="dot" cx="18" cy="-22" r="3.6"/><circle class="dot" cx="23" cy="-19" r="3.6"/><circle class="dot" cx="20" cy="-15" r="3.6"/><circle class="dot" cx="25" cy="-24" r="3.6"/><circle class="dot" cx="16" cy="-18" r="3.6"/><circle class="dot" cx="21" cy="-21" r="3.6"/><circle class="dot" cx="19" cy="-26" r="3.6"/></svg><figcaption>Precise, not accurate</figcaption></figure>
+<figure><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="ring" r="46"/><circle class="ring" r="34"/><circle class="ring" r="22"/><circle class="bull" r="10"/><circle class="dot" cx="-25" cy="10" r="3.6"/><circle class="dot" cx="18" cy="22" r="3.6"/><circle class="dot" cx="-8" cy="-28" r="3.6"/><circle class="dot" cx="28" cy="-12" r="3.6"/><circle class="dot" cx="5" cy="30" r="3.6"/><circle class="dot" cx="-30" cy="-15" r="3.6"/><circle class="dot" cx="12" cy="-7" r="3.6"/></svg><figcaption>Accurate, not precise</figcaption></figure>
+<figure><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="ring" r="46"/><circle class="ring" r="34"/><circle class="ring" r="22"/><circle class="bull" r="10"/><circle class="dot" cx="-3" cy="1" r="3.6"/><circle class="dot" cx="2" cy="-2" r="3.6"/><circle class="dot" cx="0" cy="3" r="3.6"/><circle class="dot" cx="3" cy="2" r="3.6"/><circle class="dot" cx="-1" cy="-3" r="3.6"/><circle class="dot" cx="4" cy="-1" r="3.6"/><circle class="dot" cx="-4" cy="-1" r="3.6"/></svg><figcaption>Precise and accurate</figcaption></figure>
+</div>
+
 $$\text{Precision} = \frac{TP}{TP + FP}$$
 
 $$\text{Recall} = \frac{TP}{TP + FN}$$
@@ -445,6 +451,8 @@ $$\text{Recall} = \frac{TP}{TP + FN}$$
 Note: **Say:** A classifier gives a probability. You choose the threshold where you act. Precision asks: of the cases we flagged, how many were real? Recall asks: of the real cases, how many did we flag?
 
 **Say:** Lower the threshold and you catch more, with more false alarms. Raise it and you get fewer false alarms but miss more. Which is right isn't a data science decision. It depends on what each mistake costs, and the business owns that answer.
+
+**Say:** The targets show the everyday meaning of the words. Precise means the shots land close together. Accurate means they centre on the bullseye. A model can be consistent and still wrong, or right on average and scattered. In classification, precision has the narrower meaning in the formula: of the cases we flagged, how many were real.
 
 **Key line:** if a miss is the expensive mistake, lower the threshold. If a false alarm is, raise it.
 

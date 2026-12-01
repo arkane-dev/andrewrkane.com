@@ -227,6 +227,15 @@
 	/* Book figures are dark-on-white charts: show them on a white card, sized to leave room for the title and one line. */
 	.body :global(img) { display: block; max-width: 100%; max-height: 26cqi; width: auto; height: auto; margin: 0 auto 1.6cqi; padding: 1cqi; background: #fff; border: 1px solid var(--nd-line); }
 
+	/* Small diagrams stacked down the right of a slide, beside the text. */
+	.body :global(.targets) { float: right; display: flex; flex-direction: column; gap: 1.4cqi; width: 12cqi; margin: -1cqi 0 0 3cqi; }
+	.body :global(.targets figure) { margin: 0; text-align: center; }
+	.body :global(.targets svg) { display: block; width: 9cqi; height: 9cqi; margin: 0 auto 0.5cqi; }
+	.body :global(.targets figcaption) { font-size: 1.3cqi; line-height: 1.2; color: var(--nd-text-dim); }
+	.body :global(.targets .ring) { fill: none; stroke: var(--nd-line-strong, var(--nd-line)); stroke-width: 1.5; }
+	.body :global(.targets .bull) { fill: color-mix(in srgb, var(--nd-accent) 35%, transparent); stroke: var(--nd-accent); stroke-width: 1.5; }
+	.body :global(.targets .dot) { fill: var(--nd-accent-2); stroke: var(--nd-surface-1); stroke-width: 1; }
+
 	.section { display: flex; align-items: center; }
 	.section .body :global(h1) { font-size: 6.4cqi; }
 	.section .body :global(p) { color: var(--nd-text-dim); font-size: 2.6cqi; margin-top: 2cqi; }
@@ -284,6 +293,10 @@
 		.deck:not(.full) .kicker, .deck:not(.full) .note-tag { font-size: var(--nd-text-sm); }
 		.deck:not(.full) .title-slide { flex-direction: column; align-items: flex-start; }
 		.deck:not(.full) .section .body :global(p) { font-size: var(--nd-text-lg); }
+		.deck:not(.full) .body :global(.targets) { float: none; flex-direction: row; width: auto; gap: var(--nd-space-4); margin: 0 0 var(--nd-space-4); }
+		.deck:not(.full) .body :global(.targets figure) { flex: 1; }
+		.deck:not(.full) .body :global(.targets svg) { width: 72px; height: 72px; }
+		.deck:not(.full) .body :global(.targets figcaption) { font-size: var(--nd-text-sm); }
 	}
 	/* Print: every slide on its own 16:9 page (10 × 5.625 in), in the screen colours. */
 	@page deck { size: 254mm 142.875mm; margin: 0; }

@@ -365,7 +365,7 @@ Note: **Say:** The notebook flips a fair coin 10,000 times and gets 0.4924 heads
 
 **Say:** The typical gap is the standard error: 0.5 divided by the square root of n for a fair coin. To cut it by 10, you need 100 times the flips. To halve it, four times. That rule holds for any average: polls, A/B tests, model accuracy on a test set.
 
-**Ask:** "An A/B test can detect a 1-point lift with 10,000 users per group. How many to detect a 0.5-point lift?" *Listen for:* about 40,000. Half the effect needs four times the data.
+**Ask:** "An A/B test compares two versions of a sign-up page. With 10,000 users per version, it can detect a sign-up rate that rises from 10% to 11%. How many users to detect a rise from 10% to 10.5%?" *Listen for:* about 40,000. A change half the size needs four times the data.
 
 **Say:** The notebook also checks the disease example by simulating 100,000 people and counting positives. It gets 16.7% again. When you're unsure of the algebra, simulate it.
 

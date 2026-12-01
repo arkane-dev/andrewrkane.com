@@ -373,27 +373,33 @@ Note: **Say:** The notebook flips a fair coin 10,000 times and gets 0.4924 heads
 
 **Key line:** precision grows with the square root of the data. Plan for that before you collect it.
 
-**Next:** describing a real dataset.
+**Next:** when summary statistics mislead.
 
 ---
 
-## Worked example, part 2: iris statistics
+## Worked example, part 2: same statistics, different data
 
-- Petal length: mean **3.758** cm, median **4.350** cm.
-- The gap is the biggest of the four features. Three species mix into a bimodal shape.
-- Strongest correlation: petal length and petal width, **r = 0.963**.
+<div class="anscombe"><svg viewBox="-1 -1 216 160" width="300" height="236" role="img" aria-label="Four scatter plots with the same fitted line. I: points scattered around a straight line. II: points on a smooth curve. III: points on a straight line, with one outlier far above. IV: ten points stacked at the same x, and one far to the right."><rect class="frame" x="0" y="0" width="100" height="72" fill="none" stroke="#3d3d7a" stroke-width="0.8"/><line class="fit" x1="5.6" y1="57.0" x2="97.2" y2="7.5" stroke="#ff2bd6" stroke-width="1.2"/><circle class="pt" cx="44.4" cy="35.8" r="2.6" fill="#22e0f0"/><circle class="pt" cx="33.3" cy="42.3" r="2.6" fill="#22e0f0"/><circle class="pt" cx="61.1" cy="38.5" r="2.6" fill="#22e0f0"/><circle class="pt" cx="38.9" cy="31.1" r="2.6" fill="#22e0f0"/><circle class="pt" cx="50.0" cy="34.0" r="2.6" fill="#22e0f0"/><circle class="pt" cx="66.7" cy="24.2" r="2.6" fill="#22e0f0"/><circle class="pt" cx="22.2" cy="40.6" r="2.6" fill="#22e0f0"/><circle class="pt" cx="11.1" cy="58.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="55.6" cy="19.0" r="2.6" fill="#22e0f0"/><circle class="pt" cx="27.8" cy="55.1" r="2.6" fill="#22e0f0"/><circle class="pt" cx="16.7" cy="49.9" r="2.6" fill="#22e0f0"/><text class="lbl" x="4" y="10" font-size="8" fill="#a9a9d0">I</text><rect class="frame" x="114" y="0" width="100" height="72" fill="none" stroke="#3d3d7a" stroke-width="0.8"/><line class="fit" x1="119.6" y1="57.0" x2="211.2" y2="7.5" stroke="#ff2bd6" stroke-width="1.2"/><circle class="pt" cx="158.4" cy="29.2" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="35.2" r="2.6" fill="#22e0f0"/><circle class="pt" cx="175.1" cy="31.6" r="2.6" fill="#22e0f0"/><circle class="pt" cx="152.9" cy="31.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="164.0" cy="28.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="180.7" cy="35.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="136.2" cy="47.2" r="2.6" fill="#22e0f0"/><circle class="pt" cx="125.1" cy="65.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="169.6" cy="29.2" r="2.6" fill="#22e0f0"/><circle class="pt" cx="141.8" cy="40.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="130.7" cy="55.6" r="2.6" fill="#22e0f0"/><text class="lbl" x="118" y="10" font-size="8" fill="#a9a9d0">II</text><rect class="frame" x="0" y="86" width="100" height="72" fill="none" stroke="#3d3d7a" stroke-width="0.8"/><line class="fit" x1="5.6" y1="143.0" x2="97.2" y2="93.5" stroke="#ff2bd6" stroke-width="1.2"/><circle class="pt" cx="44.4" cy="125.2" r="2.6" fill="#22e0f0"/><circle class="pt" cx="33.3" cy="129.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="61.1" cy="93.6" r="2.6" fill="#22e0f0"/><circle class="pt" cx="38.9" cy="127.3" r="2.6" fill="#22e0f0"/><circle class="pt" cx="50.0" cy="123.1" r="2.6" fill="#22e0f0"/><circle class="pt" cx="66.7" cy="117.0" r="2.6" fill="#22e0f0"/><circle class="pt" cx="22.2" cy="133.5" r="2.6" fill="#22e0f0"/><circle class="pt" cx="11.1" cy="137.7" r="2.6" fill="#22e0f0"/><circle class="pt" cx="55.6" cy="121.1" r="2.6" fill="#22e0f0"/><circle class="pt" cx="27.8" cy="131.5" r="2.6" fill="#22e0f0"/><circle class="pt" cx="16.7" cy="135.6" r="2.6" fill="#22e0f0"/><text class="lbl" x="4" y="96" font-size="8" fill="#a9a9d0">III</text><rect class="frame" x="114" y="86" width="100" height="72" fill="none" stroke="#3d3d7a" stroke-width="0.8"/><line class="fit" x1="119.6" y1="143.0" x2="211.2" y2="93.5" stroke="#ff2bd6" stroke-width="1.2"/><circle class="pt" cx="147.3" cy="130.5" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="135.4" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="123.7" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="117.0" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="119.2" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="127.8" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="138.5" r="2.6" fill="#22e0f0"/><circle class="pt" cx="208.4" cy="95.0" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="136.6" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="122.5" r="2.6" fill="#22e0f0"/><circle class="pt" cx="147.3" cy="128.7" r="2.6" fill="#22e0f0"/><text class="lbl" x="118" y="96" font-size="8" fill="#a9a9d0">IV</text></svg></div>
 
-A mean far from the median is a flag to plot the distribution.
+Four datasets, published by Anscombe in 1973. All four have:
 
-Note: **Say:** Iris has 150 flowers from three species. Petal length has mean 3.758 cm and median 4.350 cm. The biggest gap of the four features. Not because of outliers. Three species cluster in different ranges, so the overall shape has two humps.
+- the same mean and variance of $x$ and of $y$
+- the same correlation, $r = 0.816$
+- the same regression line, $y = 3 + 0.5x$
 
-**Say:** Petal length and petal width correlate at 0.963. The strongest pair.
+Only the plots differ. **Summary statistics can't stand in for a plot.**
 
-**Key line:** a mean far from the median is a signal to plot the distribution before you summarise it.
+Note: **Say:** The notebook's iris summary hides a story. Petal length has mean 3.758 cm and median 4.350 cm. That gap comes from three species mixed together, and only a plot shows it. Anscombe built these four datasets in 1973 to make the same point as sharply as possible.
 
-**Ask:** "What would you check next?" *Listen for:* plot by species.
+**Do:** walk the four panels. I is a straight-line relationship with noise: the only one where the line fits. II is a smooth curve, so a straight line is the wrong model. III is a perfect line except one outlier, which tilts the fit. IV has no relationship at all: ten points share one x value, and one far point creates the whole correlation.
 
-**GenAI link:** Use the same check on LLM systems. Response times are usually skewed. A mean far above the median means a long tail of slow replies, and users notice the tail. Report the median and the 95th percentile, not only the mean.
+**Say:** In 2017, Matejka and Fitzmaurice took this further with the Datasaurus Dozen: 13 datasets with nearly identical summary statistics. One of them is a drawing of a dinosaur.
+
+**Ask:** "Which panel is linear regression right for?" *Listen for:* only I.
+
+**GenAI link:** a single benchmark score is a summary statistic too. Two models at 80% can fail on very different questions. One might be strong on common questions and weak on rare ones. Break evaluation results down by question type, the way you'd plot the data, before you trust the average.
+
+**Key line:** plot before you summarise. The same numbers can describe very different data.
 
 **Next:** regression by hand.
 

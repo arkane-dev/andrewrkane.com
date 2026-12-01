@@ -244,6 +244,14 @@
 	.body :global(.verdicts .yes figcaption) { background: var(--nd-success); }
 	.body :global(.verdicts .no figcaption) { background: var(--nd-danger); }
 
+	/* A small chart floated to the right of the slide text. */
+	.body :global(.anscombe) { float: right; width: 34cqi; margin: 0 0 1cqi 3cqi; }
+	.body :global(.anscombe svg) { display: block; width: 100%; height: auto; }
+	.body :global(.anscombe .frame) { stroke: var(--nd-line-strong, var(--nd-line)); }
+	.body :global(.anscombe .fit) { stroke: var(--nd-accent); }
+	.body :global(.anscombe .pt) { fill: var(--nd-accent-2); }
+	.body :global(.anscombe .lbl) { fill: var(--nd-text-dim); font-family: var(--nd-font-mono); }
+
 	.section { display: flex; align-items: center; }
 	.section .body :global(h1) { font-size: 6.4cqi; }
 	.section .body :global(p) { color: var(--nd-text-dim); font-size: 2.6cqi; margin-top: 2cqi; }
@@ -305,6 +313,7 @@
 		.deck:not(.full) .body :global(.targets figure) { flex: 1; }
 		.deck:not(.full) .body :global(.verdicts) { float: none; flex-direction: row; width: auto; gap: var(--nd-space-4); margin: 0 0 var(--nd-space-4); }
 		.deck:not(.full) .body :global(.verdicts figure) { flex: 1; }
+		.deck:not(.full) .body :global(.anscombe) { float: none; width: 100%; margin: 0 0 var(--nd-space-4); }
 		.deck:not(.full) .body :global(.verdicts figcaption) { font-size: var(--nd-text-sm); }
 		.deck:not(.full) .body :global(.targets svg) { width: 72px; height: 72px; }
 		.deck:not(.full) .body :global(.targets figcaption) { font-size: var(--nd-text-sm); }

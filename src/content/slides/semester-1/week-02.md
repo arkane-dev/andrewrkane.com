@@ -13,6 +13,8 @@ Note: **Time:** 50 minutes for one chapter. About 15 on probability, 10 on stati
 
 **Say:** One thread ties it together. Linear regression is a statistics problem, a matrix calculation, and the first model later chapters build on. We finish there.
 
+**GenAI link:** The same holds for an LLM. Its text becomes a matrix: each token is a row of numbers, called an embedding. Everything after that is matrix maths and probability.
+
 **Next:** why this matters.
 
 ---
@@ -32,6 +34,8 @@ Note: **Say:** Three fields. Probability is the calculus of uncertainty. Statist
 **Key line:** skipping the maths doesn't remove it. You meet it later, inside a library, without the words to reason about it.
 
 **Ask:** "Who feels rusty on maths?" Reassure them. The goal is literacy, not expertise.
+
+**GenAI link:** An LLM uses all three at once. Probability: it outputs a distribution over the next token. Statistics: its benchmark scores are samples, so they carry error bars. Linear algebra: nearly all its compute is matrix multiplication, which is why it runs on GPUs.
 
 **Next:** probability.
 
@@ -61,6 +65,8 @@ Note: **Say:** A probability runs from 0 to 1. 0.3 means 30% of the time over ma
 
 **Ask:** "What's the probability a random email is spam? What about given it contains 'winner'?" *Listen for:* the second is higher. The evidence changes the probability.
 
+**GenAI link:** An LLM computes P(next token | all the text so far). A reply is a chain of conditional probabilities, one per token. The prompt is the evidence it conditions on. That's why changing the prompt changes the answer.
+
 **Next:** the rule that links them.
 
 ---
@@ -75,11 +81,17 @@ $$P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)}$$
 | $P(B \mid A)$ likelihood | How likely the evidence is if $A$ is true |
 | $P(A \mid B)$ posterior | Updated belief after the evidence |
 
-Note: **Say:** Bayes' theorem turns one conditional probability into the other. In ML terms, B is the evidence, the features, and A is the label.
+Note: **Definition:** Bayes' theorem says how to update a belief when new evidence arrives. Start with how likely something was before the evidence. Multiply by how likely the evidence would be if it were true. Then divide by how likely the evidence is overall, from every cause. The result is the updated belief.
+
+**Base rate:** how common something is in the whole population, before you know anything about the case in front of you. If 1 person in 100 has a disease, the base rate is 1%. It's the prior when you know nothing else. When the base rate is low, even strong evidence often isn't enough to make the thing likely, because the many cases without it produce their own false signals.
+
+**Say:** Bayes' theorem turns one conditional probability into the other. In ML terms, B is the evidence, the features, and A is the label.
 
 **Say:** Walk the table. The prior is what you believed before the evidence: the base rate. The likelihood is how probable the evidence is if A is true. The posterior is what you want: the updated belief.
 
 **Key line:** the posterior depends on the prior. Ignore the base rate and you get the wrong answer.
+
+**GenAI link:** One way to read in-context learning is Bayesian. The model brings a prior from training. The examples in your prompt act as evidence and shift its answer. It's a useful lens, not a settled account of how LLMs work.
 
 **Next:** a worked example that shows how wrong.
 
@@ -103,6 +115,8 @@ Note: **Do:** read the setup, then ask the room to guess before you show the ans
 
 **Say:** This is the same trap as last week's 95%-accurate fraud model. Rare classes make every evaluation a Bayes calculation.
 
+**GenAI link:** AI-text detectors fall into this trap. Say 2% of essays are AI-written, and a detector catches 99% of them with a 5% false positive rate. Of every 10,000 essays, it flags 198 AI essays and 490 human ones. So only about 29% of flagged essays are AI-written. Content filters that look for rare harmful prompts face the same maths.
+
 **Next:** the shapes randomness takes.
 
 ---
@@ -124,6 +138,8 @@ Note: **Say:** A distribution describes which values are likely and how spread o
 
 **Say:** Picking the wrong one is a common modelling error, such as ordinary regression on skewed counts.
 
+**GenAI link:** An LLM's output is a categorical distribution: the Bernoulli extended to one outcome per token in the vocabulary. Image diffusion models start from Gaussian noise and learn to remove it step by step.
+
 **Next:** the Gaussian in detail.
 
 ---
@@ -141,6 +157,8 @@ Note: **Say:** Don't memorise the formula. Notice it has two knobs: the mean set
 
 **Say:** De Moivre showed in 1733 that a Binomial looks Gaussian once there are enough trials. One of the oldest results still in daily use.
 
+**GenAI link:** The Gaussian runs through generative models. Network weights usually start as small random Gaussian draws. Diffusion models add Gaussian noise to images in training, then learn to reverse it. Variational autoencoders describe each input as a Gaussian in a small hidden space.
+
 **Next:** what it looks like.
 
 ---
@@ -156,6 +174,8 @@ Note: **Say:** Symmetric around the mean. Most values sit near the middle, and t
 **Ask:** "Name something you measure that is not bell-shaped." *Listen for:* incomes, waiting times, counts, anything with a long right tail.
 
 **Key line:** the distribution is a claim about how the data was made. The model inherits that claim, right or wrong.
+
+**GenAI link:** Word frequencies are not bell-shaped. A few words are very common and most are rare: a long tail, known as Zipf's law. That's one reason LLMs split rare words into smaller pieces called tokens. A model sees "the" constantly, but might meet a rare name only a few times.
 
 **Next:** statistics.
 
@@ -190,6 +210,8 @@ Note: **Say:** The mean is pulled by outliers. The median isn't. When they diffe
 
 **Say:** This week's lab hides a trap here. Let them find it.
 
+**GenAI link:** Embeddings are compared with cosine similarity, a close relative of correlation. Correlation is the cosine similarity of two vectors after each is centred on its mean. Retrieval in RAG ranks documents by cosine similarity to the question.
+
 **Next:** is a pattern real?
 
 ---
@@ -207,6 +229,8 @@ Note: **Say:** Assume no effect. Ask how surprising the data would be if that we
 **Say:** Test enough things and something crosses 0.05 by chance. That's p-hacking, and it's usually not deliberate. In 2015, a replication of 100 psychology studies found only 36% significant again.
 
 **Key line:** significant is not the same as important. With enough data, 0.9000 to 0.9001 accuracy can be "significant". Always report an effect size.
+
+**GenAI link:** LLM leaderboards are hypothesis tests, whether people say so or not. On a 500-question benchmark at 80% accuracy, the standard error is about 1.8 points. A one-point lead can be chance. Prompt tuning invites p-hacking: try enough prompts on the same test set and one will win by luck.
 
 **Next:** linear algebra.
 
@@ -234,6 +258,8 @@ Note: **Say:** A vector is an ordered list of numbers. One customer with seven f
 
 **Ask:** "A dataset has 500 customers and 12 features. What shape is X?" *Listen for:* 500 by 12.
 
+**GenAI link:** An embedding is a vector. An LLM turns each token into a vector of hundreds to thousands of numbers. Meaning becomes geometry: related words point in similar directions. A prompt of n tokens becomes an n by d matrix, the same shape as a dataset.
+
 **Next:** the operations models use.
 
 ---
@@ -252,6 +278,8 @@ Note: **Say:** A dot product multiplies matching elements and adds. A linear mod
 **Say:** Eigenvectors are directions a matrix only stretches. PCA in Chapter 15 uses them.
 
 **Say:** In numpy, `*` multiplies element by element. `@` is matrix multiplication. On square matrices both run without error, and only one is right.
+
+**GenAI link:** Attention is built on dot products. Each token's query vector is dotted with every other token's key vector, and the scores say how much attention it pays to each one. Rank returns in LoRA, which fine-tunes a large model by learning small low-rank updates instead of changing every weight.
 
 **Next:** where all three meet.
 
@@ -277,6 +305,8 @@ Note: **Say:** Predictions are X times w: one dot product per row. Learning mean
 
 **Say:** Next week covers what to do when no formula like this exists: gradient descent.
 
+**GenAI link:** A transformer is mostly layers of $Xw$, with simple nonlinear steps between them. Its last layer, which turns a vector into a score for every token, is a linear model. There's no normal-equation shortcut for billions of weights. That's why it's trained by gradient descent, next week's topic.
+
 **Next:** the worked example.
 
 ---
@@ -293,6 +323,8 @@ Note: **Say:** The notebook checks claims by computing them. Flip a fair coin 10
 **Say:** It also computes the disease example in code and gets the same 16.7%. Then it simulates 100,000 people and counts the positives directly. Three routes, one answer.
 
 **Key line:** when you're unsure of the algebra, simulate it.
+
+**GenAI link:** LLM output is sampled, so the same prompt can give different answers. The law of large numbers says how to evaluate it: run each prompt many times and average. The noise shrinks as $1/\sqrt{n}$, so four times the runs halves it.
 
 **Next:** describing a real dataset.
 
@@ -314,6 +346,8 @@ Note: **Say:** Iris has 150 flowers from three species. Petal length has mean 3.
 
 **Ask:** "What would you check next?" *Listen for:* plot by species.
 
+**GenAI link:** Use the same check on LLM systems. Response times are usually skewed. A mean far above the median means a long tail of slow replies, and users notice the tail. Report the median and the 95th percentile, not only the mean.
+
 **Next:** regression by hand.
 
 ---
@@ -333,6 +367,8 @@ Note: **Say:** Predict petal width from petal length with the normal equations i
 
 **Key line:** leave able to read the normal equations without flinching.
 
+**GenAI link:** "The library and the equation are the same computation" holds for LLMs too. A forward pass is a sequence of matrix products you could write in numpy. Small teaching versions of GPT-2 do exactly that in under 100 lines.
+
 **Next:** the chapter in one idea.
 
 ---
@@ -351,6 +387,8 @@ Note: **Say:** A dataset is a matrix. A model turns it into predictions. An obje
 
 **Say:** You don't need to be a mathematician. You need to read these equations and reason about what changing an input does to the output.
 
+**GenAI link:** The same five lines describe an LLM. The dataset is text turned into a matrix of token vectors. The model is a very large function. The objective is cross-entropy on the next token. Probability is its output. Statistics says how far to trust its evaluations.
+
 **Next:** check yourself.
 
 ---
@@ -368,3 +406,5 @@ Note: **Do:** give pairs three minutes, then take answers.
 **Answers:** 1. The base rate dominates: healthy people far outnumber sick ones, so false positives swamp true ones. 2. When the data is skewed or has outliers. 3. No straight-line association. There may still be a curved one. 4. The probability of data at least this extreme if the null were true. 5. d by d.
 
 **Lab:** the penguins lab hides Simpson's paradox. A correlation flips sign within each species. Let learners find it before you explain it.
+
+**GenAI link:** a bonus question. "An AI-text detector flags an essay. What do you need to know before acting on it?" *Listen for:* how common AI essays are, and the detector's false positive rate. It's question 1 again.

@@ -401,26 +401,31 @@ Note: **Say:** The notebook's iris summary hides a story. Petal length has mean 
 
 **Key line:** plot before you summarise. The same numbers can describe very different data.
 
-**Next:** regression by hand.
+**Next:** why it's called regression.
 
 ---
 
-## Worked example, part 3: regression by hand
+## Worked example, part 3: why it's called regression
 
-Predict petal width from petal length with the normal equations.
+- In 1886, Galton found that very tall parents tend to have children shorter than themselves, and very short parents taller ones. He called it regression towards mediocrity. Today it's called regression to the mean.
+- In standard units, the regression line's slope is $r$. Unless $r$ is exactly 1 or −1, every prediction sits closer to the mean than its input.
+- Iris: $r = 0.963$. A flower 2 standard deviations above average in petal length is predicted 1.93 above average in width.
 
-- numpy: `w = [-0.3631, 0.4158]`
-- sklearn: intercept `-0.363076`, coefficient `0.415755`
-- They agree to six decimal places.
-- $R^2 = 0.9271$, RMSE = 0.2051 cm.
+**Least squares predicts the average outcome. Expect it to be less extreme than reality.**
 
-Note: **Say:** Predict petal width from petal length with the normal equations in numpy. Then fit sklearn's LinearRegression. They agree to six decimal places. The library and the equation are the same computation.
+Note: **Say:** First, the notebook's result. It fits petal width from petal length with the normal equations in numpy, then with sklearn. They agree to six decimal places, with R² of 0.927. For one feature, R² is r squared: 0.963² ≈ 0.927.
 
-**Say:** R² is 0.9271. Petal length explains about 93% of the variance in petal width, with errors around 2 mm. For one feature, R² is exactly r squared: 0.963² ≈ 0.927.
+**Say:** Now the name. Galton measured parents and children in 1886. Children of very tall parents were tall, but less tall than their parents on average. The line he fitted pulled every prediction back towards the average. That's where the word regression comes from.
 
-**Key line:** leave able to read the normal equations without flinching.
+**Say:** It isn't a force. It happens whenever two measurements are imperfectly correlated. An extreme value is partly skill and partly luck, and the luck doesn't repeat.
 
-**GenAI link:** "The library and the equation are the same computation" holds for LLMs too. A forward pass is a sequence of matrix products you could write in numpy. Small teaching versions of GPT-2 do exactly that in under 100 lines.
+**Say:** Kahneman tells of flight instructors who believed praise made pilots worse and shouting made them better. After a great landing, the next one was usually worse. After a terrible one, it was usually better. Regression to the mean, whatever the instructor said.
+
+**Ask:** "The worst sales region gets a new manager, and sales rise next quarter. Was it the manager?" *Listen for:* maybe, but the worst region would likely improve anyway. You need a comparison group. That's why medical trials have one.
+
+**GenAI link:** least squares predicts the average of all plausible outcomes. When many outcomes are plausible, the average is a blur. Early image models trained on squared error made blurry pictures: the mean of many possible images. GANs and diffusion models were built partly to produce one sharp, plausible image instead of the average. LLMs face a related pull. At low temperature, their answers drift towards the most typical wording.
+
+**Key line:** least squares predicts the average. Real outcomes are more extreme than its predictions.
 
 **Next:** the chapter in one idea.
 

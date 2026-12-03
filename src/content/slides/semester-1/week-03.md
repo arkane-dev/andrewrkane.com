@@ -239,6 +239,16 @@ Note: **Say:** A convex loss is a single bowl. With a small enough step, gradien
 
 **Key line:** for large networks, the minima found tend to generalise well. That's an observation, not a theorem.
 
+**Common question:** "Why is a bowl called convex, not concave?" The intuition is right about the shape. The name comes from a different viewpoint.
+
+- **Everyday "concave" describes a surface from where you look.** The inside of a bowl curves away from you, so it's concave from above. A concave lens is the same idea.
+- **Mathematical "convex" describes a set: the region on or above the graph.** A set is convex if the straight line between any two points in it stays inside it. Fill a bowl with water and that region has no dents: any two points in the water join by a line through the water. So the function whose graph is the bowl is called convex.
+- **An equivalent test on the curve itself.** Pick any two points on the graph and draw the straight line between them. For a convex function, the line always sits on or above the curve. For $x^2$, the line from $(-1, 1)$ to $(1, 1)$ sits at height 1, above the curve's bottom at 0.
+- **Concave is the upside-down version.** It's a hill, like $-x^2$, and the region below the graph is the convex set. Maximising a concave function is the same problem as minimising a convex one. That's why optimisation books mostly talk about convex losses.
+- **School calculus adds to the confusion.** It calls a bowl "concave up" and a hill "concave down". Concave up is the same as convex.
+
+A memory aid: con**v**ex has a **v** in it, and a v is a bowl shape. Some teachers use "concave down looks like a cave" for the hill.
+
 **GenAI link:** An LLM's loss surface is non-convex, with billions of dimensions. Research suggests a surprise: in very high dimensions, most points where the gradient is zero are saddle points, not poor local minima. Some direction almost always still goes down. That's part of why gradient descent works on such large models at all.
 
 **Next:** what that looks like.

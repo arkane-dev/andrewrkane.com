@@ -138,7 +138,11 @@ $$\frac{d}{dx}\big[f(g(x))\big] = f'(g(x)) \cdot g'(x)$$
 - The chain rule, applied layer by layer, gives the gradient for every weight.
 - That's **backpropagation**.
 
-Note: **Say:** A neural network is functions inside functions. The loss depends on the last layer, which depends on the one before, back to the first weight.
+Note: **Definition:** the chain rule gives the rate of change of a function inside another function. Multiply the outer function's rate of change, taken at the inner value, by the inner function's rate of change.
+
+**Example:** $y = (3x + 1)^2$. Two stages. The inner stage is $u = 3x + 1$, which changes 3 times as fast as $x$. The outer stage is $y = u^2$, which changes $2u$ times as fast as $u$. Chain them: $dy/dx = 2u \times 3 = 6(3x + 1)$. At $x = 1$, $u = 4$, so the outer stage gives 8, the inner gives 3, and $dy/dx = 24$. Check it: nudge $x$ from 1 to 1.001, and $y$ moves from 16 to about 16.024. That's 24 times the nudge.
+
+**Say:** A neural network is functions inside functions. The loss depends on the last layer, which depends on the one before, back to the first weight.
 
 **Say:** Think of gears. Turn the first and the last turns at the product of every ratio in between. Derivatives chain the same way: multiply each layer's local rate of change.
 

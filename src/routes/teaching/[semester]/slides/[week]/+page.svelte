@@ -218,6 +218,8 @@
 	.body :global(table) { border-collapse: collapse; font-size: 1.8cqi; margin: 0 0 1.6cqi; }
 	.body :global(th), .body :global(td) { padding: 0.6cqi 1.4cqi; border-bottom: 1px solid var(--nd-line); text-align: left; vertical-align: top; }
 	.body :global(th) { color: var(--nd-accent); font-family: var(--nd-font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85em; }
+	/* Headers are upper-cased: keep maths as written, or α becomes a capital alpha that reads as A. */
+	.body :global(th .katex) { text-transform: none; letter-spacing: normal; }
 	.body :global(blockquote) { margin: 0 0 1.6cqi; padding-left: 2cqi; border-left: 3px solid var(--nd-accent); color: var(--nd-text-dim); }
 	/* Padding keeps tall fractions inside the box: overflow-y is hidden, so KaTeX's glyphs would clip without it. */
 	.body :global(.katex-display) { margin: 2cqi 0 1.6cqi; padding: 0.35em 0; overflow-x: auto; overflow-y: hidden; }

@@ -201,7 +201,13 @@ Note: **Say:** Plain gradient descent forgets each step. It crawls across flat g
 - Its L-BFGS-B solver uses curvature, not only slope.
 - It doesn't replace mini-batch gradient descent for neural networks. It needs exact, low-noise gradients.
 
-Note: **Say:** For small, smooth problems on the full dataset, use `scipy.optimize.minimize`. Its L-BFGS-B solver uses curvature as well as slope, so it takes far fewer steps. Curve fitting, statistical models, a handful of parameters.
+Note: **Background, the problem:** every training problem tonight has the same shape. Find the parameter values that make one number, the loss, as small as possible. In the worked example later, the parameters are a regression's two weights. The loss is the mean squared error of the predictions against the data.
+
+**Background, what `minimize` does:** you give it three things. A Python function that takes the parameters and returns the loss. A starting guess. And, ideally, a function that returns the gradient. If you leave the gradient out, it estimates one by nudging each parameter in turn, which is slower. It searches for the lowest loss and returns the best parameters it found, the loss there, the number of iterations, and whether it succeeded.
+
+**Background, L-BFGS-B:** plain gradient descent only knows the slope, so you must choose a step size. L-BFGS-B also estimates the curvature, how fast the slope is changing, from its last few gradients. Curvature tells it how far away the bottom is, so it chooses its own step sizes. There's no learning rate to tune. "Limited memory" means it keeps only those last few gradients, so it works with thousands of parameters. The "B" means it accepts bounds, such as a weight that must stay positive. On the worked example's bowl-shaped loss, it reaches the bottom in 2 iterations.
+
+**Say:** For small, smooth problems on the full dataset, use `scipy.optimize.minimize`. Its L-BFGS-B solver uses curvature as well as slope, so it takes far fewer steps. Curve fitting, statistical models, a handful of parameters.
 
 **Say:** It doesn't replace mini-batch descent for neural networks. It needs exact gradients, and mini-batch gradients are noisy. The noise also helps neural networks escape saddle points. And the data rarely fits in memory.
 
@@ -273,10 +279,11 @@ Note: **Say:** The simplest case. f(x) = x², starting at 3, learning rate 0.2. 
 ## Worked example, stage 2: real regression
 
 - 200 rows, one feature, full-batch gradient descent at $\alpha = 0.1$.
-- The loss falls from 6934.10 to **406.52** by epoch 40.
-- Gradient descent, the normal equations, and sklearn all give $\mathbf{w} = [-0.690, 80.790]$.
+- The loss falls from 6934.10 to **406.52** by epoch 40, then stops.
+- Gradient descent, the normal equations, and sklearn all give $\mathbf{w} = [-0.690, 80.790]$. Convexity guarantees they agree.
+- Why not 0? The data was made with noise of standard deviation 20, and $20^2 = 400$.
 
-Iterative search and closed-form algebra find the same optimum. Convexity guarantees it.
+**The lowest loss is the noise floor, not zero.**
 
 Note: **Say:** 200 rows, one feature, standardised, with a bias column. Full-batch gradient descent at 0.1. The loss falls from 6934.10 to 406.52 by epoch 40, and stays there.
 
@@ -284,7 +291,15 @@ Note: **Say:** 200 rows, one feature, standardised, with a bias column. Full-bat
 
 **Key line:** iterative search and exact algebra find the same optimum. Convexity guarantees it.
 
-**GenAI link:** Convexity is why the three methods agree here. An LLM has no such guarantee. Two runs with different seeds end at different weights, though they often reach a similar loss.
+**Say:** Now the question most people skip. Why does the loss stop at 406.52 and not 0? The dataset was generated with random noise of standard deviation 20. Squared, that's 400. Take the square root of 406.52 and you get about 20.2. The model's typical error is the noise. No straight line through this feature can predict the noise, so no line can do better.
+
+**Key line:** every problem has a floor set by what the features can't explain. Knowing roughly where it is tells you when to stop improving the model.
+
+**Ask:** "A more flexible model gets the training loss down to 150 on this data. Good news?" *Listen for:* no. It's fitting the noise, so it will do worse on new data. That's overfitting, later in the course.
+
+**Say:** One more detail made this run smooth: the feature was standardised. That makes the loss bowl round, so one learning rate suits every direction. The lab shows what happens without it.
+
+**GenAI link:** Convexity is why the three methods agree here. An LLM has no such guarantee. Two runs with different seeds end at different weights, though they often reach a similar loss. LLMs have a loss floor too. The scaling-law fits in DeepMind's 2022 Chinchilla paper include a fixed term that no amount of model size or data removes: the uncertainty in text itself. A next word is often not predictable, even in principle.
 
 **Next:** what the learning rate does.
 
@@ -298,11 +313,13 @@ Note: **Say:** 200 rows, one feature, standardised, with a bias column. Full-bat
 | 0.1 | 406.53 by epoch 30 |
 | 1.5 | Past $10^8$ by epoch 10. Diverged |
 
-scipy's L-BFGS-B reaches the same answer in **2 iterations**.
+scipy's L-BFGS-B reaches the same answer in **2 iterations**: 5 gradient evaluations against gradient descent's 30, and about 0.16 ms against 0.3 ms.
 
 Note: **Say:** Same problem, three learning rates, 100 epochs. At 0.001 the loss has only crawled to 4797.88. Too small isn't safe. It's slow. At 0.1 it's converged by epoch 30. At 1.5 it's past 10⁸ by epoch 10. Divergence, not a bug.
 
-**Say:** scipy's L-BFGS-B gets the same answer in 2 iterations. For a 2-parameter smooth problem, use the curvature-aware solver.
+**Say:** scipy's L-BFGS-B gets the same answer in 2 iterations. For a 2-parameter smooth problem, use the curvature-aware solver. Those 2 iterations used 5 gradient evaluations. Gradient descent used about 30 to get within 0.01 of the lowest loss.
+
+**Say:** On the clock, both finish in under a millisecond: about 0.16 ms for scipy and 0.3 ms for 30 epochs, measured on one desktop CPU. Times vary by machine. The gradient count doesn't. The clock gap, about 2 times, is smaller than the gradient gap, 6 times, because scipy has a fixed setup time per call. On data this small, neither matters. When one gradient takes minutes over a large dataset, 5 against 30 is the difference that counts.
 
 **Lab:** check your gradient numerically before training. A sign error otherwise costs an hour. Also watch what happens without feature scaling.
 

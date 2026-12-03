@@ -39,11 +39,7 @@ Note: **Say:** Shannon, 1948. A fair coin landing heads isn't surprising. A coin
 - **An information bit is a measure:** how much uncertainty an outcome removes. A fair coin flip carries exactly 1 bit.
 - **How they connect:** one stored bit holds at most one bit of information. It holds the full bit only when 0 and 1 are equally likely. A stored bit that is almost always 0 carries almost no information.
 
-**Compression is where the two meet.** Shannon's source coding theorem says entropy is the lowest average number of storage bits per symbol that any lossless compression can reach. English text is stored at 8 bits per character in ASCII. Shannon estimated its entropy at roughly 1 bit per letter. That gap is why zip files shrink text so well. It's also why compressed or encrypted files barely compress again: their bits are already close to 50/50.
-
 **Networking uses the same unit.** Shannon's channel capacity is the maximum rate a noisy link can carry reliably, in bits per second. Modern Wi-Fi and 5G codes get close to that limit.
-
-**Also a GenAI link:** a good language model is a good compressor. Its cross-entropy in bits is the number of bits per token an encoder using the model would need. DeepMind made this point in a 2023 paper, "Language Modeling Is Compression".
 
 **Ask:** "An event with probability 1/8. How many bits?" *Listen for:* 3.
 
@@ -68,11 +64,15 @@ Note: **Say:** Entropy is the average surprise. It measures how spread out a dis
 
 **Say:** Decision trees use it. At a node, entropy says how mixed the classes are. A good split makes children purer than the parent. The drop in entropy is the information gain.
 
+**Entropy is the limit on compression.** This is where information bits meet storage bits. Shannon's source coding theorem says entropy is the lowest average number of storage bits per symbol that any lossless compression can reach. English text is stored at 8 bits per character in ASCII. Shannon estimated its entropy at roughly 1 bit per letter. That gap is why zip files shrink text so well. It's also why compressed or encrypted files barely compress again: their bits are already close to 50/50.
+
 **The quote:** Shannon needed a name for his measure of uncertainty. The story goes that von Neumann told him to call it entropy, for two reasons. The formula already had that name in statistical mechanics. And no one knows what entropy is, so he'd always win a debate. Shannon told it to Myron Tribus, who published it in Scientific American in 1971. It's a story told years later, not a written record, so treat it as a good anecdote. The first reason holds: Shannon's formula has the same form as Gibbs's entropy in physics.
 
 **Ask:** "Which has more entropy: a 50/50 class split or 95/5?" *Listen for:* 50/50.
 
 **GenAI link:** Sampling temperature sets the entropy of an LLM's next-token distribution. Below 1, the distribution sharpens and entropy falls: more predictable text. Above 1, it flattens and entropy rises: more varied text, and more mistakes. Entropy also flags uncertainty. A 2024 Nature paper detected hallucinations with "semantic entropy": sample several answers, group the ones that mean the same thing, and measure the entropy over meanings. High entropy means the model is guessing.
+
+**Also a GenAI link:** a good language model is a good compressor. Its cross-entropy in bits is the number of bits per token an encoder using the model would need. DeepMind made this point in a 2023 paper, "Language Modeling Is Compression".
 
 **Next:** the other impurity measure.
 

@@ -13,6 +13,8 @@ Note: **Time:** 50 minutes for one chapter. About 20 on gradients and the update
 
 **Key line:** training a model is a search for the bottom of a valley. Tonight is how that search works.
 
+**GenAI link:** Every LLM was trained this way. GPT-3's 175 billion weights were all found by the search covered tonight.
+
 **Next:** training as optimisation.
 
 ---
@@ -34,6 +36,8 @@ Note: **Say:** A loss function scores how wrong the predictions are. Every setti
 
 **Ask:** "Why not try every combination of weights?" *Listen for:* far too many, even for a small model.
 
+**GenAI link:** The same loop trains an LLM. The loss is cross-entropy on the next token. Pretraining a large model is one long gradient descent run over trillions of tokens.
+
 **Next:** how we find "down".
 
 ---
@@ -53,6 +57,8 @@ Note: **Say:** A derivative is a rate of change. Your speedometer shows one: the
 
 **Ask:** "The derivative is positive. Do you increase or decrease the weight?" *Listen for:* decrease.
 
+**GenAI link:** In an LLM, the gradient has one entry per weight: billions of numbers every step. Holding the gradients and the optimiser's running averages is why training needs several times the GPU memory of running the model.
+
 **Next:** the update rule.
 
 ---
@@ -69,6 +75,8 @@ Note: **Say:** One line. New weights equal old weights minus learning rate times
 **Key line:** every model trained by gradient descent in this course, and the next three, runs this line.
 
 **Do:** if the room is unsure, act it out on a 1D parabola on the board: slope positive, move left. Slope negative, move right.
+
+**GenAI link:** Fine-tuning is this same line, started from pretrained weights instead of random ones, usually with a much smaller learning rate. LoRA runs it on the small low-rank matrices only, from week 2.
 
 **Next:** choosing the step size.
 
@@ -92,6 +100,8 @@ Note: **Say:** Too large and you overshoot the bottom, land higher on the other 
 
 **Ask:** "Your loss goes up every epoch. What's your first fix?" *Listen for:* lower the learning rate.
 
+**GenAI link:** LLM training uses a schedule. Warm-up raises the learning rate from near zero over the first steps. Then it decays slowly, often along a cosine curve. Large runs sometimes hit sudden loss spikes. The team behind Google's PaLM handled them by restarting from an earlier checkpoint and skipping the batches around the spike.
+
 **Next:** what the loss measures.
 
 ---
@@ -106,11 +116,15 @@ Note: **Say:** Too large and you overshoot the bottom, land higher on the other 
 
 Choosing the loss is a modelling decision, made when you design the solution.
 
-Note: **Say:** The loss defines what "good" means. MSE squares errors, so big ones dominate, and it's smooth everywhere. MAE treats every error linearly, so a few outliers can't dominate. Binary cross-entropy is for classification. It comes from the Bernoulli likelihood in Chapter 3. It's zero for a perfect prediction and grows without limit for a confident wrong one.
+Note: **Definitions:** Mean Absolute Error (MAE) averages the absolute differences between actual and predicted values. Mean Squared Error (MSE) averages the squared differences. An error of 2 adds 2 to MAE's total but 4 to MSE's. An error of 10 adds 10 to MAE's but 100 to MSE's.
+
+**Say:** The loss defines what "good" means. MSE squares errors, so big ones dominate, and it's smooth everywhere. MAE treats every error linearly, so a few outliers can't dominate. Binary cross-entropy is for classification. It comes from the Bernoulli likelihood in Chapter 3. It's zero for a perfect prediction and grows without limit for a confident wrong one.
 
 **Key line:** choosing the loss is a modelling decision, made when you design the solution. Not a default to accept.
 
 **Ask:** "Delivery times with a few lost parcels in the data. MSE or MAE?" *Listen for:* MAE, because the outliers would swamp MSE.
+
+**GenAI link:** An LLM's pretraining loss is cross-entropy over the next token: the many-class version of the binary loss here. Perplexity, a number in many LLM papers, is the exponential of that average loss. A perplexity of 10 means the model is as unsure, on average, as picking between 10 equally likely tokens. Fine-tuning with RLHF or DPO changes the loss, and so changes what "good" means: from likely text to text people prefer.
 
 **Next:** gradients through many layers.
 
@@ -130,6 +144,8 @@ Note: **Say:** A neural network is functions inside functions. The loss depends 
 
 **Key line:** backpropagation is the chain rule applied from the loss back to every weight. PyTorch automates it, but this is what it automates.
 
+**GenAI link:** Backpropagation through a transformer is the chain rule through dozens of layers. Multiplying many small factors can shrink the gradient to almost nothing before it reaches the early layers: the vanishing gradient problem. Residual connections add each layer's input to its output, which gives the gradient a direct path back. Every transformer uses them.
+
 **Next:** how much data each step uses.
 
 ---
@@ -147,6 +163,8 @@ Note: **Say:** Batch gradient descent uses every row for each step. An exact gra
 **Key line:** mini-batch is the standard in practice.
 
 **Ask:** "Your data doesn't fit in memory. Which variant?" *Listen for:* mini-batch or stochastic.
+
+**GenAI link:** LLMs train with very large batches, often millions of tokens per step, spread across thousands of GPUs. Each GPU computes a gradient on its own slice, then the gradients are averaged. It's mini-batch gradient descent at scale.
 
 **Next:** giving the search a memory.
 
@@ -166,6 +184,8 @@ Note: **Say:** Plain gradient descent forgets each step. It crawls across flat g
 **Say:** Adam adds a step size per parameter. Weights with big recent gradients take smaller steps. Weights with small ones take bigger steps. That makes it less sensitive to the starting learning rate.
 
 **Key line:** Adam is the default for neural networks.
+
+**GenAI link:** Adam, and its variant AdamW, train almost every LLM. AdamW applies weight decay separately from the gradient step. Adam keeps two running averages per weight, so its state is twice the size of the model. That's a large part of the training memory.
 
 **Next:** when not to write the loop yourself.
 
@@ -199,6 +219,8 @@ Note: **Say:** A convex loss is a single bowl. With a small enough step, gradien
 
 **Key line:** for large networks, the minima found tend to generalise well. That's an observation, not a theorem.
 
+**GenAI link:** An LLM's loss surface is non-convex, with billions of dimensions. Research suggests a surprise: in very high dimensions, most points where the gradient is zero are saddle points, not poor local minima. Some direction almost always still goes down. That's part of why gradient descent works on such large models at all.
+
 **Next:** what that looks like.
 
 ---
@@ -214,6 +236,8 @@ Note: **Say:** Two valleys. The deep one on the left is the global minimum. Star
 **Key line:** on a non-convex surface, the starting point decides the answer.
 
 **Ask:** "How would you guard against this?" *Listen for:* random restarts from several starting points, and momentum to roll through small bumps.
+
+**GenAI link:** Random restarts don't scale to LLMs. One training run can take months. Careful starting weights, momentum, and mini-batch noise keep the search moving instead. Runs with different random seeds still end at different weights, with slightly different behaviour.
 
 **Next:** the worked example.
 
@@ -256,6 +280,8 @@ Note: **Say:** 200 rows, one feature, standardised, with a bias column. Full-bat
 
 **Key line:** iterative search and exact algebra find the same optimum. Convexity guarantees it.
 
+**GenAI link:** Convexity is why the three methods agree here. An LLM has no such guarantee. Two runs with different seeds end at different weights, though they often reach a similar loss.
+
 **Next:** what the learning rate does.
 
 ---
@@ -276,6 +302,8 @@ Note: **Say:** Same problem, three learning rates, 100 epochs. At 0.001 the loss
 
 **Lab:** check your gradient numerically before training. A sign error otherwise costs an hour. Also watch what happens without feature scaling.
 
+**GenAI link:** At LLM scale, you can't try three learning rates on the full model. One run is too slow to repeat. Teams tune the learning rate on small models and carry it over to the large one, using methods designed so the best value transfers across sizes.
+
 **Next:** the chapter in one idea.
 
 ---
@@ -294,6 +322,8 @@ Note: **Say:** Training is hiking downhill in the dark. You only know which way 
 
 **Key line:** gradient descent is how we minimise. The loss is what we minimise. Don't mix them up.
 
+**GenAI link:** Training an LLM is the same hike, in billions of directions at once, for months.
+
 **Next:** check yourself.
 
 ---
@@ -310,3 +340,5 @@ Note: **Do:** pairs, three minutes, then take answers.
 **Answers:** 1. Lower the learning rate. 2. Cross-entropy matches the Bernoulli likelihood and punishes confident mistakes hard. MSE doesn't (more next week). 3. The gradient of the loss for every weight, using the chain rule. 4. Small, smooth problems that fit in memory.
 
 **Lab:** make the numerical gradient check the first checkpoint. Learners who skip it lose an hour to a sign error. Let them see unscaled features make gradient descent diverge before you explain why.
+
+**GenAI link:** a bonus question. "Your fine-tuning loss suddenly jumps. What do you check first?" *Listen for:* the learning rate. Lower it, or add a warm-up.

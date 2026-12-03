@@ -239,6 +239,10 @@
 	.body :global(.targets .dot) { fill: var(--nd-accent-2); stroke: var(--nd-surface-1); stroke-width: 1; }
 
 	/* Photo pair with verdict labels, stacked down the right of a slide. */
+	.body :global(.quip) { float: right; width: 24cqi; margin: 0 1cqi 2cqi 4cqi; padding: 1.8cqi 2cqi; transform: rotate(2.5deg); box-shadow: 0.4cqi 0.6cqi 1.4cqi rgb(0 0 0 / 0.45); background-color: #ece4cf; color: #121214; }
+	.body :global(.quip p) { margin: 0 0 1cqi; font-size: 1.7cqi; line-height: 1.35; font-style: italic; color: var(--nd-ink); }
+	.body :global(.quip cite) { display: block; font-family: var(--nd-font-mono); font-size: 1.2cqi; font-style: normal; letter-spacing: 0.04em; color: var(--nd-cinnabar); }
+
 	.body :global(.verdicts) { float: right; display: flex; flex-direction: column; gap: 1.6cqi; width: 20cqi; margin: -1cqi 0 0 3cqi; }
 	.body :global(.verdicts figure) { margin: 0; }
 	.body :global(.verdicts img) { width: 100%; max-height: none; margin: 0; padding: 0; }
@@ -313,6 +317,9 @@
 		.deck:not(.full) .section .body :global(p) { font-size: var(--nd-text-lg); }
 		.deck:not(.full) .body :global(.targets) { float: none; flex-direction: row; width: auto; gap: var(--nd-space-4); margin: 0 0 var(--nd-space-4); }
 		.deck:not(.full) .body :global(.targets figure) { flex: 1; }
+		.deck:not(.full) .body :global(.quip) { float: none; width: auto; margin: 0 var(--nd-space-2) var(--nd-space-4); padding: var(--nd-space-3) var(--nd-space-4); transform: rotate(1deg); }
+		.deck:not(.full) .body :global(.quip p) { font-size: var(--nd-text-sm); }
+		.deck:not(.full) .body :global(.quip cite) { font-size: var(--nd-text-xs); }
 		.deck:not(.full) .body :global(.verdicts) { float: none; flex-direction: row; width: auto; gap: var(--nd-space-4); margin: 0 0 var(--nd-space-4); }
 		.deck:not(.full) .body :global(.verdicts figure) { flex: 1; }
 		.deck:not(.full) .body :global(.anscombe) { float: none; width: 100%; margin: 0 0 var(--nd-space-4); }

@@ -13,6 +13,8 @@ Note: **Time:** 50 minutes for one chapter. About 25 on the four ideas, 15 on th
 
 **Key line:** one idea, four angles. How surprising is an event?
 
+**GenAI link:** The same ideas run an LLM. Its loss is cross-entropy on the next token. Its evaluation number, perplexity, comes from that loss. Its alignment step keeps it close to the base model with a KL penalty.
+
 **Next:** measuring surprise.
 
 ---
@@ -33,11 +35,15 @@ Note: **Say:** Shannon, 1948. A fair coin landing heads isn't surprising. A coin
 
 **Ask:** "An event with probability 1/8. How many bits?" *Listen for:* 3.
 
+**GenAI link:** An LLM's loss on one token is its surprise at the real next token: minus the log of the probability it gave that token. Training lowers the average surprise. A surprise for the history: in 1951, Shannon estimated the entropy of English by asking people to guess the next letter of a text. That's next-token prediction, 70 years before ChatGPT.
+
 **Next:** averaging surprise over a distribution.
 
 ---
 
 ## Entropy: how uncertain is a distribution?
+
+<aside class="quip nd-paper"><p>“You should call it entropy… no one really knows what entropy really is, so in a debate you will always have the advantage.”</p><cite>Von Neumann to Shannon, as Shannon told it</cite></aside>
 
 $$H(P) = -\sum_{x} P(x) \log P(x)$$
 
@@ -50,7 +56,11 @@ Note: **Say:** Entropy is the average surprise. It measures how spread out a dis
 
 **Say:** Decision trees use it. At a node, entropy says how mixed the classes are. A good split makes children purer than the parent. The drop in entropy is the information gain.
 
+**The quote:** Shannon needed a name for his measure of uncertainty. The story goes that von Neumann told him to call it entropy, for two reasons. The formula already had that name in statistical mechanics. And no one knows what entropy is, so he'd always win a debate. Shannon told it to Myron Tribus, who published it in Scientific American in 1971. It's a story told years later, not a written record, so treat it as a good anecdote. The first reason holds: Shannon's formula has the same form as Gibbs's entropy in physics.
+
 **Ask:** "Which has more entropy: a 50/50 class split or 95/5?" *Listen for:* 50/50.
+
+**GenAI link:** Sampling temperature sets the entropy of an LLM's next-token distribution. Below 1, the distribution sharpens and entropy falls: more predictable text. Above 1, it flattens and entropy rises: more varied text, and more mistakes. Entropy also flags uncertainty. A 2024 Nature paper detected hallucinations with "semantic entropy": sample several answers, group the ones that mean the same thing, and measure the entropy over meanings. High entropy means the model is guessing.
 
 **Next:** the other impurity measure.
 
@@ -89,6 +99,8 @@ Note: **Say:** Cross-entropy compares a predicted distribution Q with the truth 
 
 **Key line:** a small penalty for being unsure. A large one for being confidently wrong.
 
+**GenAI link:** This is an LLM's pretraining loss, with one class per token in the vocabulary. The truth P puts all its probability on the token that came next, so the sum collapses to one term: minus the log of the probability given to that token. The original transformer paper softened that target with label smoothing: 90% on the real token, 10% spread over the rest. It stops the model growing overconfident.
+
 **Next:** why not MSE.
 
 ---
@@ -106,6 +118,8 @@ Note: **Say:** Cross-entropy comes straight from the likelihood of a Bernoulli o
 **Key line:** use cross-entropy for classification. Reaching for MSE is a common, avoidable mistake.
 
 **Ask:** "A fraud model says 99% fraud and it's wrong. Which loss punishes that harder?" *Listen for:* cross-entropy.
+
+**GenAI link:** Cross-entropy rewards honest probabilities, so a pretrained LLM tends to be well calibrated: when it says 70%, it's right about 70% of the time. The GPT-4 technical report showed this, and showed that post-training made calibration worse. The loss shapes what the probabilities mean.
 
 **Next:** measuring the gap between two distributions.
 
@@ -127,6 +141,8 @@ Note: **Say:** KL divergence measures how different Q is from a reference P. It'
 
 **Key line:** be explicit about which argument is the truth.
 
+**GenAI link:** In RLHF, the reward is the human-preference score minus a KL penalty between the tuned model and the base model. Without it, the model drifts to odd text that games the reward. The direction matters. RLHF uses KL(tuned ‖ base), which lets the tuned model drop options the base model had. That's one explanation for why tuned models give less varied answers.
+
 **Next:** how the three link up.
 
 ---
@@ -144,6 +160,8 @@ Note: **Say:** Cross-entropy equals entropy plus KL divergence. The entropy of t
 **Key line:** when the loss reaches H(P), the model has learned everything the data holds. More training can't close a gap that isn't there.
 
 **Ask:** "Your validation loss stops falling. Is the model done?" *Listen for:* maybe. It may have reached the data's entropy, or it may be stuck. Check the loss against H(P) if you can compute it.
+
+**GenAI link:** This identity sets the floor for every LLM. Its loss can't fall below the entropy of text itself. DeepMind's Chinchilla scaling law estimated that floor at about 1.69 nats per token on its data. More parameters and more data shrink only the KL part.
 
 **Next:** relationships between two variables.
 
@@ -164,6 +182,8 @@ Note: **Say:** Mutual information asks how much knowing X reduces uncertainty ab
 
 **Say:** It has no fixed scale. Its ceiling is the label's entropy, which changes from dataset to dataset. Use it to rank features within one dataset, not as a portable threshold.
 
+**GenAI link:** Mutual information sits under the image side of GenAI. CLIP learns to match images with their captions using a contrastive loss that is a lower bound on the mutual information between them. Stable Diffusion's first versions used CLIP's text encoder to turn a prompt into the vector that steers the image.
+
 **Next:** the four side by side.
 
 ---
@@ -183,6 +203,8 @@ Note: **Say:** Read down the table. Entropy is how hard the problem is before an
 
 **Ask:** "Which would you use to check if a feature's distribution has drifted since training?" *Listen for:* KL divergence, with the training distribution as the reference.
 
+**GenAI link:** Read an LLM training run with this table. H(P) is the entropy of text: unknown, but a floor. Cross-entropy is the loss on the training chart. KL is the gap between the two. Scaling laws predict how fast that gap closes as models and data grow.
+
 **Next:** the worked example.
 
 ---
@@ -198,6 +220,8 @@ Note: **Say:** Read down the table. Entropy is how hard the problem is before an
 Note: **Say:** A fair four-sided die has exactly 2 bits, log₂ 4, the maximum for four outcomes. A biased die drops to 1.3568 bits, because one face dominates. A die that always lands on one face has 0. Nothing left to be uncertain about.
 
 **Ask:** "Rank these before I show the numbers." Most people get it right. The point is that entropy matches intuition about uncertainty.
+
+**GenAI link:** Scale the fair die up to GPT-2's vocabulary of 50,257 tokens. A uniform guess over all of them is about 15.6 bits: log₂ 50,257. That's the entropy of a model that knows nothing. A trained model's loss sits far below it, because most tokens are unlikely in any given context.
 
 **Next:** what confidence does to the loss.
 
@@ -221,6 +245,8 @@ Note: **Say:** True label 1. Predict 0.99: loss 0.0101 nats. Predict 0.5: 0.6931
 
 **Say:** A rule of thumb for reading loss in nats. Around 0.69 on a balanced binary problem is no better than chance. Below 0.1 is confident and mostly right. Above 2 means confident mistakes on a meaningful share of examples.
 
+**GenAI link:** Perplexity is e raised to the loss in nats. A loss of 0.6931 is a perplexity of 2: a coin flip. A loss of 4.6052 is a perplexity of 100: as unsure as picking from 100 equally likely tokens. When an LLM paper reports perplexity, this is the conversion behind it.
+
 **Next:** checking the identity with numbers.
 
 ---
@@ -235,6 +261,8 @@ $P = [0.50, 0.30, 0.15, 0.05]$, $Q = [0.30, 0.30, 0.20, 0.20]$
 Note: **Say:** Two four-outcome distributions. KL of P from Q is 0.2062 bits. Reverse it and you get 0.2619. Different numbers, so KL is asymmetric.
 
 **Say:** Entropy of P is 1.6477 bits. Add KL and you get 1.8540. Compute cross-entropy directly: 1.8540. It matches exactly. Not an approximation.
+
+**GenAI link:** The same identity explains distillation, which trains small models from large ones. The student matches the teacher's full distribution, not only the one correct token, by minimising KL to the teacher. The teacher's probabilities on the wrong answers carry information too. Hinton, Vinyals, and Dean called it "dark knowledge" in 2015.
 
 **Next:** where correlation goes blind.
 
@@ -277,6 +305,8 @@ Note: **Say:** Entropy is the baseline: how hard is the problem before any model
 
 **Say:** Don't confuse entropy with cross-entropy. Entropy is about the truth alone. Cross-entropy is the price of using your prediction in its place.
 
+**GenAI link:** For an LLM: the entropy of text is the floor, the training loss is the scorecard, and KL is the gap. RLHF adds one more KL term, which keeps the tuned model close to where it started.
+
 **Next:** check yourself.
 
 ---
@@ -293,3 +323,5 @@ Note: **Do:** pairs, three minutes, then take answers.
 **Answers:** 1. Much less, about 0.08 bits. 2. The log of a small probability is a large negative number. 3. No. It's asymmetric and fails the triangle inequality. 4. When the relationship may not be a straight line.
 
 **Lab:** watch for bits against nats. scikit-learn's mutual information is in nats. The mushroom lab has one feature that almost solves the problem. Use it to talk about a dataset that's too easy, and what that means for a capstone.
+
+**GenAI link:** a bonus question. "Two LLMs report perplexity 8 and 10, with different tokenisers. Which is better?" *Listen for:* you can't tell. Perplexity is per token, and each tokeniser splits text into different tokens. Compare bits per character or per byte instead.

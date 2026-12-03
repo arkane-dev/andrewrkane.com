@@ -55,6 +55,14 @@ Note: **Say:** A derivative is a rate of change. Your speedometer shows one: the
 
 **Say:** With many weights, the gradient lists one partial derivative per weight. Each says how the loss responds to that weight alone. Together they point uphill, the steepest way up. So we step the opposite way.
 
+**Three ways to get a derivative.** Take $f(x) = 3x^2 - 4x + 5$ at $x = 3$, where $f = 20$.
+
+- **Symbolic:** apply the calculus rules on paper. $f'(x) = 6x - 4$, so the slope at 3 is 14. Nobody does this for a neural network. Written out, the formula would run to tens of thousands of terms.
+- **Numerical, rise over run:** nudge $x$ by a small $h$ and measure the change. With $h = 0.001$, $f$ rises by about 0.050, and $0.050 / 0.001 \approx 14$. It's the definition of the derivative, so it builds intuition. But it's an estimate, and if $h$ gets too small, floating-point rounding gives wrong answers. It also needs one extra run of the model per weight.
+- **Automatic, backpropagation:** each small operation knows its own local derivative, and the chain rule combines them. Exact, with no formula written out. This is what PyTorch does, and it's the next slide.
+
+Andrej Karpathy's micrograd video walks this path: rise over run for intuition, then backpropagation built from scratch. It's on the reading list.
+
 **Ask:** "The derivative is positive. Do you increase or decrease the weight?" *Listen for:* decrease.
 
 **GenAI link:** In an LLM, the gradient has one entry per weight: billions of numbers every step. Holding the gradients and the optimiser's running averages is why training needs several times the GPU memory of running the model.
@@ -147,6 +155,8 @@ Note: **Definition:** the chain rule gives the rate of change of a function insi
 **Say:** Think of gears. Turn the first and the last turns at the product of every ratio in between. Derivatives chain the same way: multiply each layer's local rate of change.
 
 **Key line:** backpropagation is the chain rule applied from the loss back to every weight. PyTorch automates it, but this is what it automates.
+
+**Common question:** "Do real models estimate the gradient with rise over run?" No. Rise over run would need one extra run of the model per weight: 70 billion runs per step for a 70-billion-weight model. Backpropagation runs the model forward once and keeps each layer's results. Then it runs the chain rule backwards from the loss. That gives the exact gradient for every weight in roughly two to three times the work of one forward pass, however many weights there are. Rise over run appears only as a check: the lab's numerical gradient check compares the two on a small model. The approximation in real training is elsewhere. Each gradient is exact for its mini-batch, but only an estimate for the whole dataset.
 
 **GenAI link:** Backpropagation through a transformer is the chain rule through dozens of layers. Multiplying many small factors can shrink the gradient to almost nothing before it reaches the early layers: the vanishing gradient problem. Residual connections add each layer's input to its output, which gives the gradient a direct path back. Every transformer uses them.
 

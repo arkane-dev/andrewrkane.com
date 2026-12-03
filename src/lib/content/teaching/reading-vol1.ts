@@ -98,6 +98,12 @@ export const readingVol1: ReadingSection[] = [
 						url: 'https://www.3blue1brown.com/lessons/backpropagation'
 					},
 					{
+						cite: 'Karpathy, "The spelled-out intro to neural networks and backpropagation: building micrograd" (video, 2022)',
+						note: 'Chapter 4. Starts from rise over run to show what a derivative measures, then builds backpropagation from scratch in Python.',
+						chapters: [4],
+						url: 'https://www.youtube.com/watch?v=VMj-3S1tku0'
+					},
+					{
 						cite: 'Goh, "Why Momentum Really Works", *Distill* (2017)',
 						note: 'Chapter 4.',
 						chapters: [4],

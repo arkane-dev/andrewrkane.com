@@ -33,6 +33,18 @@ Note: **Say:** Shannon, 1948. A fair coin landing heads isn't surprising. A coin
 
 **Say:** The log base only sets the unit. Base 2 gives bits. Natural log gives nats. scikit-learn's mutual information reports nats, which trips people up.
 
+**Common question:** "Are these the same bits as in data storage and networking?" Yes. Shannon's 1948 paper is where the word "bit" first appeared in print. He credited John Tukey for it, as short for "binary digit". The two uses measure slightly different things.
+
+- **A storage bit is a container:** one binary digit, a 0 or a 1. A 1 GB drive has room for 8 billion of them.
+- **An information bit is a measure:** how much uncertainty an outcome removes. A fair coin flip carries exactly 1 bit.
+- **How they connect:** one stored bit holds at most one bit of information. It holds the full bit only when 0 and 1 are equally likely. A stored bit that is almost always 0 carries almost no information.
+
+**Compression is where the two meet.** Shannon's source coding theorem says entropy is the lowest average number of storage bits per symbol that any lossless compression can reach. English text is stored at 8 bits per character in ASCII. Shannon estimated its entropy at roughly 1 bit per letter. That gap is why zip files shrink text so well. It's also why compressed or encrypted files barely compress again: their bits are already close to 50/50.
+
+**Networking uses the same unit.** Shannon's channel capacity is the maximum rate a noisy link can carry reliably, in bits per second. Modern Wi-Fi and 5G codes get close to that limit.
+
+**Also a GenAI link:** a good language model is a good compressor. Its cross-entropy in bits is the number of bits per token an encoder using the model would need. DeepMind made this point in a 2023 paper, "Language Modeling Is Compression".
+
 **Ask:** "An event with probability 1/8. How many bits?" *Listen for:* 3.
 
 **GenAI link:** An LLM's loss on one token is its surprise at the real next token: minus the log of the probability it gave that token. Training lowers the average surprise. A surprise for the history: in 1951, Shannon estimated the entropy of English by asking people to guess the next letter of a text. That's next-token prediction, 70 years before ChatGPT.

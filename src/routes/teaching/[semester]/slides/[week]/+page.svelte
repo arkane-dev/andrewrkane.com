@@ -240,7 +240,7 @@
 
 	/* Photo pair with verdict labels, stacked down the right of a slide. */
 	.body :global(.cube) { float: right; width: 16cqi; margin: 0 2cqi 1cqi 4cqi; text-align: center; }
-	.body :global(.cube svg) { display: block; width: 12cqi; height: 12cqi; margin: 0 auto 0.8cqi; filter: drop-shadow(0.3cqi 0.5cqi 0.8cqi rgb(0 0 0 / 0.55)); }
+	.body :global(.cube img) { display: block; width: 13cqi; height: auto; max-height: none; padding: 0; border: 0; background: none; margin: 0 auto 0.8cqi; filter: drop-shadow(0.3cqi 0.5cqi 0.8cqi rgb(0 0 0 / 0.55)); }
 	.body :global(.cube figcaption) { font-size: 1.3cqi; line-height: 1.25; font-style: italic; color: var(--nd-text-dim); }
 
 	.body :global(.quip) { float: right; width: 24cqi; margin: 0 1cqi 2cqi 4cqi; padding: 1.8cqi 2cqi; transform: rotate(2.5deg); box-shadow: 0.4cqi 0.6cqi 1.4cqi rgb(0 0 0 / 0.45); background-color: #ece4cf; color: #121214; }
@@ -322,7 +322,7 @@
 		.deck:not(.full) .body :global(.targets) { float: none; flex-direction: row; width: auto; gap: var(--nd-space-4); margin: 0 0 var(--nd-space-4); }
 		.deck:not(.full) .body :global(.targets figure) { flex: 1; }
 		.deck:not(.full) .body :global(.cube) { float: right; width: 96px; margin: 0 0 var(--nd-space-3) var(--nd-space-3); }
-		.deck:not(.full) .body :global(.cube svg) { width: 72px; height: 72px; }
+		.deck:not(.full) .body :global(.cube img) { width: 80px; }
 		.deck:not(.full) .body :global(.cube figcaption) { font-size: var(--nd-text-xs); }
 		.deck:not(.full) .body :global(.quip) { float: none; width: auto; margin: 0 var(--nd-space-2) var(--nd-space-4); padding: var(--nd-space-3) var(--nd-space-4); transform: rotate(1deg); }
 		.deck:not(.full) .body :global(.quip p) { font-size: var(--nd-text-sm); }

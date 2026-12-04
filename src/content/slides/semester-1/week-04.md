@@ -21,6 +21,8 @@ Note: **Time:** 50 minutes for one chapter. About 25 on the four ideas, 15 on th
 
 ## Surprise, measured
 
+<figure class="cube"><svg viewBox="-46 -46 92 92" width="120" height="120" role="img" aria-label="A chance cube with red and blue faces"><polygon fill="#3b6fe0" stroke="#0d0d1a" stroke-width="1.5" stroke-linejoin="round" points="0,-40 36,-20 0,0 -36,-20"/><polygon fill="#b3262e" stroke="#0d0d1a" stroke-width="1.5" stroke-linejoin="round" points="-36,-20 0,0 0,40 -36,20"/><polygon fill="#24479a" stroke="#0d0d1a" stroke-width="1.5" stroke-linejoin="round" points="0,0 36,-20 36,20 0,40"/><polygon fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" points="0,-33 28,-20 0,-7 -28,-20"/><polygon fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1" points="-30,-12 -6,2 -6,30 -30,16"/><polygon fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" points="6,2 30,-12 30,16 6,30"/></svg><figcaption>Blue, the boy. Red, the mother.</figcaption></figure>
+
 Shannon, 1948. The information content of an event with probability $p$:
 
 $$I(p) = -\log_2(p)$$
@@ -40,6 +42,10 @@ Note: **Say:** Shannon, 1948. A fair coin landing heads isn't surprising. A coin
 - **How they connect:** one stored bit holds at most one bit of information. It holds the full bit only when 0 and 1 are equally likely. A stored bit that is almost always 0 carries almost no information.
 
 **Networking uses the same unit.** Shannon's channel capacity is the maximum rate a noisy link can carry reliably, in bits per second. Modern Wi-Fi and 5G codes get close to that limit.
+
+**The cube:** in *Star Wars: Episode I – The Phantom Menace*, Watto rolls a chance cube to decide which slave Qui-Gon wins. Blue, the boy. Red, the mother. It lands blue, and the film hints that Qui-Gon nudged it with the Force.
+
+**Ask:** "How many bits of surprise is that roll for Watto? For Qui-Gon?" *Listen for:* Watto thinks the cube is fair, so blue has probability 1/2: 1 bit. Qui-Gon knows how it will land, so blue has probability 1: 0 bits. Same event, different surprise. Information depends on the probabilities the observer holds, not on the event alone.
 
 **Ask:** "An event with probability 1/8. How many bits?" *Listen for:* 3.
 

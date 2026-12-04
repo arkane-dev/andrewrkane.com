@@ -240,7 +240,7 @@
 
 	/* Photo pair with verdict labels, stacked down the right of a slide. */
 	.body :global(.cube) { float: right; width: 16cqi; margin: 0 2cqi 1cqi 4cqi; text-align: center; }
-	.body :global(.cube svg) { display: block; width: 12cqi; height: 12cqi; margin: 0 auto 0.8cqi; filter: drop-shadow(0 0 1.2cqi rgb(59 111 224 / 0.35)); }
+	.body :global(.cube svg) { display: block; width: 12cqi; height: 12cqi; margin: 0 auto 0.8cqi; filter: drop-shadow(0.3cqi 0.5cqi 0.8cqi rgb(0 0 0 / 0.55)); }
 	.body :global(.cube figcaption) { font-size: 1.3cqi; line-height: 1.25; font-style: italic; color: var(--nd-text-dim); }
 
 	.body :global(.quip) { float: right; width: 24cqi; margin: 0 1cqi 2cqi 4cqi; padding: 1.8cqi 2cqi; transform: rotate(2.5deg); box-shadow: 0.4cqi 0.6cqi 1.4cqi rgb(0 0 0 / 0.45); background-color: #ece4cf; color: #121214; }

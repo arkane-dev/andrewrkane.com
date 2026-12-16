@@ -35,11 +35,7 @@
 				{#if meta.quizHref}<Button variant="ghost" href={meta.quizHref}>Chapter quizzes</Button>{/if}
 				{#if meta.courseHref}<Button variant="ghost" href={meta.courseHref}>Course materials</Button>{/if}
 			</div>
-			{#if meta.payHref}
-				<p class="pay">
-					Free to read, here and as a PDF. If it helped, <a href={meta.payHref}>pay what you want</a>. The print and Kindle editions are on Amazon.
-				</p>
-			{:else if meta.pdfHref && meta.buyHref}
+			{#if meta.pdfHref && meta.buyHref}
 				<p class="pay">Free to read, here and as a PDF. The print and Kindle editions are on Amazon.</p>
 			{:else if meta.pdfHref}
 				<p class="pay">Free to read, here and as a PDF. The print and Kindle editions are coming soon.</p>
@@ -89,7 +85,6 @@
 	.buy { position: relative; display: inline-flex; }
 	.paid { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; text-align: center; white-space: nowrap; }
 	.pay { max-width: 60ch; margin-top: var(--nd-space-6); }
-	.pay a { color: var(--nd-ink); font-weight: 600; }
 	.toc { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--nd-space-10); }
 	.row { display: flex; gap: var(--nd-space-3); align-items: baseline; padding: var(--nd-space-2) 0; border-bottom: 1px solid var(--nd-line); break-inside: avoid; }
 	.num { color: var(--nd-accent); min-width: 2ch; }

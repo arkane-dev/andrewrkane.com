@@ -9,7 +9,6 @@ import type { Book } from './types';
 //   buyHref: a universal Amazon link that sends each reader to their local store. It is an
 //            affiliate link, so the pages show "paid link" next to it.
 //   pdfHref: the PDF, in static/pdf/ (the importer clears static/books/, so not there)
-//   payHref: the pay-what-you-want page (Ko-fi, Gumroad, Stripe Payment Link, …)
 //   courseHref: the course semester that teaches this volume (src/lib/content/teaching/)
 export const series = {
 	title: "A Solutions Architect's Field Guide",

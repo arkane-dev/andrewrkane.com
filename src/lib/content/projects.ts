@@ -109,19 +109,35 @@ export const projects: Project[] = [
 		]
 	},
 	{
-		slug: 'research-companion',
-		name: 'Research Companion',
+		slug: 'construct-lab',
+		name: 'Construct Lab',
 		zh: '研究',
 		kind: 'desktop',
-		status: 'idea',
-		summary: 'A research assistant for academics, with the model you choose.',
+		status: 'beta',
+		summary: 'One desktop app for a research project, from the first paper you read to the PDF you submit.',
 		description: [
-			'A desktop library for your papers. Import PDFs, read and annotate, and link each note back to the passage it came from. Ask questions across your library and get answers that cite the source.',
-			'You choose the model, local or hosted. Claude comes first. ChatGPT, anything on OpenRouter, or any OpenAI-compatible API also work.',
-			'Open research gets the best Claude model you can access. Secure research stays on your machine.'
+			'A library for your papers. Import PDFs, match them to Crossref, arXiv or OpenAlex, then read and annotate them. Ask questions across the library and get answers that cite the passage. Each claim is checked against its source and marked, never dropped.',
+			'Code and runs in one place. An editor, terminals and Jupyter kernels in each project\'s own environment. Experiments are tracked by an MLflow-compatible server built into the app, and run locally or on a Slurm cluster over SSH.',
+			'Analysis that keeps you honest. Lock your hypotheses before you look at the data, with a git tag, an optional OSF registration and an optional OpenTimestamps proof. Blind analysis keeps the condition shuffled until the lock. 29 tests without code, from t-tests to linear mixed models, frequentist and Bayesian, each checked against R. Every analysis is recorded with a script that reruns it, and deviations from the plan are listed.',
+			'The paper, built by Tectonic. SyncTeX both ways, citations checked against your library, and figures and tables that know when the run behind them changed. AI edits show as a diff that flags dropped citations and numbers.',
+			'You choose the model: Claude, Amazon Bedrock, any OpenAI-compatible API, or Ollama for work that stays on your machine. Install uv first: the app uses it for its Python service.'
 		],
-		stack: ['Wails', 'Go', 'SvelteKit'],
-		downloads: []
+		stack: ['Wails', 'Go', 'SvelteKit', 'Python', 'FastAPI', 'NEONDECK'],
+		featured: true,
+		started: '2026-12',
+		screenshots: [
+			{ src: '/images/construct-lab/tests.webp', alt: 'The Tests tab: a linear mixed model of trust by week, with an APA summary, fixed and random effects tables, and its assumption checks.' },
+			{ src: '/images/construct-lab/report.webp', alt: 'The Report tab: hypothesis H1 judged against the locked plan, crossing an O\'Brien-Fleming boundary at the first look, above the list of deviations from the plan with their reasons.' }
+		],
+		changelog: [
+			{ version: '0.1.0', date: '2026-12-20', notes: 'First release. Library and cited Q&A, code and tracked runs, preregistered analysis with 29 tests checked against R, and LaTeX papers built by Tectonic. Linux and Windows. The macOS build is untested.' }
+		],
+		repo: 'https://github.com/arkane-dev/construct-lab',
+		downloadsLinks: [{ label: 'Release notes on GitHub', href: 'https://github.com/arkane-dev/construct-lab/releases/tag/v0.1.0' }],
+		downloads: [
+			{ platform: 'linux', arch: 'amd64', file: 'construct-lab-0.1.0-linux-amd64.tar.gz', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-linux-amd64.tar.gz', size: '45.0 MB', version: '0.1.0' },
+			{ platform: 'windows', arch: 'amd64', file: 'construct-lab-0.1.0-windows-amd64.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-windows-amd64.zip', size: '45.5 MB', version: '0.1.0' }
+		]
 	},
 	{
 		slug: 'genai-writer',

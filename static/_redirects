@@ -1,3 +1,5 @@
 # Cloudflare Pages redirects. Short links go here.
 /quiz/vol1   /books/classical-data-science/quiz  302
 /quiz/vol1/  /books/classical-data-science/quiz  302
+/projects/research-companion   /projects/construct-lab  301
+/projects/research-companion/  /projects/construct-lab  301

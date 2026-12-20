@@ -130,13 +130,14 @@ export const projects: Project[] = [
 			{ src: '/images/construct-lab/report.webp', alt: 'The Report tab: hypothesis H1 judged against the locked plan, crossing an O\'Brien-Fleming boundary at the first look, above the list of deviations from the plan with their reasons.' }
 		],
 		changelog: [
-			{ version: '0.1.0', date: '2026-12-20', notes: 'First release. Library and cited Q&A, code and tracked runs, preregistered analysis with 29 tests checked against R, and LaTeX papers built by Tectonic. Linux and Windows. The macOS build is untested.' }
+			{ version: '0.1.0', date: '2026-12-20', notes: 'First release. Library and cited Q&A, code and tracked runs, preregistered analysis with 29 tests checked against R, and LaTeX papers built by Tectonic. Linux and Windows. The macOS build is unsigned and untested.' }
 		],
 		repo: 'https://github.com/arkane-dev/construct-lab',
 		downloadsLinks: [{ label: 'Release notes on GitHub', href: 'https://github.com/arkane-dev/construct-lab/releases/tag/v0.1.0' }],
 		downloads: [
 			{ platform: 'linux', arch: 'amd64', file: 'construct-lab-0.1.0-linux-amd64.tar.gz', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-linux-amd64.tar.gz', size: '45.0 MB', version: '0.1.0' },
-			{ platform: 'windows', arch: 'amd64', file: 'construct-lab-0.1.0-windows-amd64.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-windows-amd64.zip', size: '45.5 MB', version: '0.1.0' }
+			{ platform: 'windows', arch: 'amd64', file: 'construct-lab-0.1.0-windows-amd64.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-windows-amd64.zip', size: '45.5 MB', version: '0.1.0' },
+			{ platform: 'macos', arch: 'universal', file: 'construct-lab-0.1.0-macos-universal.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-macos-universal.zip', size: '89.7 MB', version: '0.1.0' }
 		]
 	},
 	{

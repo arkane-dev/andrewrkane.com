@@ -37,7 +37,7 @@ export const about = {
 		{ when: 'After hours', what: 'Netrunner', zh: '网络黑客', note: 'Jacking in after the shift. World models, robots and this site.' }
 	],
 	// Technologies in real use. Add each new one used in a project or the Lab (see cyberpunk_apps/CLAUDE.md).
-	stack: ['Python', 'TypeScript', 'Go', 'Svelte', 'Wails', 'FastAPI', 'SQLite', 'CodeMirror', 'pdf.js', 'Obsidian', 'Jupyter', 'pandas', 'pingouin', 'R', 'AWS', 'PyTorch', 'CUDA', 'Slurm', 'Whisper', 'C/C++', 'Quarto', 'LaTeX', 'Tectonic'],
+	stack: ['Python', 'TypeScript', 'Go', 'Svelte', 'Wails', 'FastAPI', 'SQLite', 'CodeMirror', 'pdf.js', 'Obsidian', 'Jupyter', 'pandas', 'pingouin', 'matplotlib', 'R', 'AWS', 'PyTorch', 'CUDA', 'Slurm', 'Whisper', 'C/C++', 'Quarto', 'LaTeX', 'Tectonic'],
 	// Required by the Amazon Associates program. The book pages also label each Amazon link.
 	affiliate: 'As an Amazon Associate I earn from qualifying purchases.',
 	colophon: 'Built with SvelteKit and NEONDECK. Prerendered to static HTML. Hosted on Cloudflare.'

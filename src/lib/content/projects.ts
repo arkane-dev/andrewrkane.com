@@ -119,7 +119,7 @@ export const projects: Project[] = [
 			'A library for your papers. Import PDFs, match them to Crossref, arXiv or OpenAlex, then read and annotate them. Ask questions across the library and get answers that cite the passage. Each claim is checked against its source and marked, never dropped.',
 			'Code and runs in one place. An editor, terminals and Jupyter kernels in each project\'s own environment. Experiments are tracked by an MLflow-compatible server built into the app, and run locally or on a Slurm cluster over SSH.',
 			'Analysis that keeps you honest. Lock your hypotheses before you look at the data, with a git tag, an optional OSF registration and an optional OpenTimestamps proof. Blind analysis keeps the condition shuffled until the lock. 29 tests without code, from t-tests to linear mixed models, frequentist and Bayesian, each checked against R. Every analysis is recorded with a script that reruns it, and deviations from the plan are listed.',
-			'The paper, built by Tectonic. SyncTeX both ways, citations checked against your library, and figures and tables that know when the run behind them changed. AI edits show as a diff that flags dropped citations and numbers.',
+			'The paper, built by Tectonic. SyncTeX both ways, citations checked against your library, and figures and tables that know when the run behind them changed. Import a journal\'s template, keep several side by side, and build them all from one shared text. AI edits show as a diff that flags dropped citations and numbers.',
 			'You choose the model: Claude, Amazon Bedrock, any OpenAI-compatible API, or Ollama for work that stays on your machine. Install uv first: the app uses it for its Python service.'
 		],
 		stack: ['Wails', 'Go', 'SvelteKit', 'Python', 'FastAPI', 'NEONDECK'],
@@ -130,14 +130,15 @@ export const projects: Project[] = [
 			{ src: '/images/construct-lab/report.webp', alt: 'The Report tab: hypothesis H1 judged against the locked plan, crossing an O\'Brien-Fleming boundary at the first look, above the list of deviations from the plan with their reasons.' }
 		],
 		changelog: [
+			{ version: '0.2.0', date: '2026-12-21', notes: 'Journal templates side by side, each in its own folder, built from one shared text with "Build all". Clear results when a template is imported. Styles in a template\'s subfolders are found, and EPS figures convert to PDF. Bayes factors for repeated measures, ANCOVA and up to four factors, checked against R.' },
 			{ version: '0.1.0', date: '2026-12-20', notes: 'First release. Library and cited Q&A, code and tracked runs, preregistered analysis with 29 tests checked against R, and LaTeX papers built by Tectonic. Linux and Windows. The macOS build is unsigned and untested.' }
 		],
 		repo: 'https://github.com/arkane-dev/construct-lab',
-		downloadsLinks: [{ label: 'Release notes on GitHub', href: 'https://github.com/arkane-dev/construct-lab/releases/tag/v0.1.0' }],
+		downloadsLinks: [{ label: 'Release notes on GitHub', href: 'https://github.com/arkane-dev/construct-lab/releases/tag/v0.2.0' }],
 		downloads: [
-			{ platform: 'linux', arch: 'amd64', file: 'construct-lab-0.1.0-linux-amd64.tar.gz', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-linux-amd64.tar.gz', size: '45.0 MB', version: '0.1.0' },
-			{ platform: 'windows', arch: 'amd64', file: 'construct-lab-0.1.0-windows-amd64.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-windows-amd64.zip', size: '45.5 MB', version: '0.1.0' },
-			{ platform: 'macos', arch: 'universal', file: 'construct-lab-0.1.0-macos-universal.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.1.0/construct-lab-0.1.0-macos-universal.zip', size: '89.7 MB', version: '0.1.0' }
+			{ platform: 'linux', arch: 'amd64', file: 'construct-lab-0.2.0-linux-amd64.tar.gz', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.2.0/construct-lab-0.2.0-linux-amd64.tar.gz', size: '45.0 MB', version: '0.2.0' },
+			{ platform: 'windows', arch: 'amd64', file: 'construct-lab-0.2.0-windows-amd64.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.2.0/construct-lab-0.2.0-windows-amd64.zip', size: '45.5 MB', version: '0.2.0' },
+			{ platform: 'macos', arch: 'universal', file: 'construct-lab-0.2.0-macos-universal.zip', href: 'https://github.com/arkane-dev/construct-lab/releases/download/v0.2.0/construct-lab-0.2.0-macos-universal.zip', size: '89.8 MB', version: '0.2.0' }
 		]
 	},
 	{
